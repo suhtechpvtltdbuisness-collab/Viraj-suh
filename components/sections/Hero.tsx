@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
@@ -28,9 +27,11 @@ interface MarketRate {
   trend: string;
 }
 
+const HERO_TRUST_SUMMARY =
+  "✓ Rate basis to confirm • ✓ Reference valuation • ✓ Doorstep enquiries";
+
 export default function Hero({ scrollY }: HeroProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const router = useRouter();
   const [marketRates, setMarketRates] = useState<MarketRate[]>([
     { metal: "Gold (24K)", rate: "₹10,609", change: "+0.68%", trend: "up" },
     { metal: "Gold (22K)", rate: "₹9,725", change: "+0.68%", trend: "up" },
@@ -40,11 +41,12 @@ export default function Hero({ scrollY }: HeroProps) {
   const [pricesLoading, setPricesLoading] = useState(true);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
 
-  // Jewelry images for sliding background
+  // Keep first-paint imagery local so the hero does not depend on a remote
+  // image request.
   const jewelryImages = [
-    "https://images.pexels.com/photos/1232931/pexels-photo-1232931.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "https://images.pexels.com/photos/1454171/pexels-photo-1454171.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "images/gold.jpeg",
+    "/images/cash-for-gold-lajpat-nagar.jpg",
+    "/images/gold-jewellery-evaluation.jpg",
+    "/images/cash-for-gold-payment.jpg",
   ];
 
   // Auto-slide effect
@@ -213,28 +215,28 @@ export default function Hero({ scrollY }: HeroProps) {
                   Lajpat Nagar, Delhi
                 </span>
                 <span className="block text-yellow-300 font-extrabold">
-                  Best Rates • Instant Payment
+                  Clear Evaluation • Flexible Payment
                 </span>
               </h1>
 
               <p className="text-base sm:text-lg md:text-xl text-amber-100 leading-relaxed max-w-md sm:max-w-lg mx-auto lg:mx-0">
-                Premium cash for gold with transparent XRF testing, same-day
-                payout, and best market-linked rates in Lajpat Nagar.
+                Gold evaluation in Lajpat Nagar with an explanation of purity,
+                weight, rate basis, and available payment options.
               </p>
               <ul className="mt-2 text-amber-100/90 text-sm sm:text-base space-y-1 max-w-lg mx-auto lg:mx-0">
                 <li>• On-spot purity testing in your presence</li>
                 <li>• Instant cash / UPI / bank transfer</li>
-                <li>• Trusted since 1985 • Licensed & secure</li>
+                <li>• Transparent process • Secure evaluation</li>
               </ul>
             </div>
 
             {/* Trust Indicators */}
             <div className="flex flex-wrap gap-3 sm:gap-4 justify-center lg:justify-start">
-              <Link href="">
+              <Link href="/about">
                 <div className="flex items-center space-x-2 bg-white/30 backdrop-blur-md rounded-full px-3 py-1.5 sm:px-4 sm:py-2 border border-yellow-300/50 shadow-lg hover:bg-white/40 hover:scale-105 transition-all duration-300 cursor-pointer group">
                   <Shield className="h-5 w-5 text-yellow-300 group-hover:text-blue-400 transition-colors" />
                   <span className="text-xs sm:text-sm font-medium drop-shadow-sm group-hover:text-blue-900 transition-colors">
-                    Authorized SBI Approver
+                    Transparent evaluation
                   </span>
                 </div>
               </Link>
@@ -242,14 +244,14 @@ export default function Hero({ scrollY }: HeroProps) {
               <div className="flex items-center space-x-2 bg-white/30 backdrop-blur-md rounded-full px-3 py-1.5 sm:px-4 sm:py-2 border border-yellow-300/50 shadow-lg">
                 <Clock className="h-5 w-5 text-yellow-300" />
                 <span className="text-xs sm:text-sm font-medium drop-shadow-sm">
-                  15 Min Processing
+                  Clear next steps
                 </span>
               </div>
 
               <div className="flex items-center space-x-2 bg-white/30 backdrop-blur-md rounded-full px-3 py-1.5 sm:px-4 sm:py-2 border border-yellow-300/50 shadow-lg">
                 <Award className="h-5 w-5 text-yellow-300" />
                 <span className="text-xs sm:text-sm font-medium drop-shadow-sm">
-                  40+ Years Legacy
+                  Local service
                 </span>
               </div>
             </div>
@@ -409,10 +411,7 @@ export default function Hero({ scrollY }: HeroProps) {
                 </div>
 
                 <div className="text-center text-xs sm:text-sm text-gray-600 pt-2">
-                  <p>
-                    ✓ Best market rates • ✓ Instant valuation • ✓ Doorstep
-                    service
-                  </p>
+                  <p>{HERO_TRUST_SUMMARY}</p>
                 </div>
 
                 {/* Real-time update indicator */}
@@ -432,20 +431,20 @@ export default function Hero({ scrollY }: HeroProps) {
           {[
             {
               icon: "🏆",
-              title: "Best Rates",
-              desc: "Up to 85% of market value",
+              title: "Rate basis",
+              desc: "Confirm the rate and deductions",
               section: "loan-calculator",
             },
             {
               icon: <Clock className="w-5 sm:w-6 h-5 sm:h-6" />,
-              title: "Quick Processing",
-              desc: "Get cash in 15 minutes",
+              title: "Expected timing",
+              desc: "Confirm the expected timing",
               section: "sell-gold",
             },
             {
               icon: <Shield className="w-5 sm:w-6 h-5 sm:h-6" />,
-              title: "100% Secure",
-              desc: "Authorize SBI Approval & insured",
+              title: "Clear process",
+              desc: "Review documents and payment terms",
               section: "gold-check",
             },
             {

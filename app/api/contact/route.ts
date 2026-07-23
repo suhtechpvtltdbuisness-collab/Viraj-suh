@@ -1,12 +1,24 @@
 import { UserInquiry } from '@/lib/models';
 import connectDB from '@/lib/mongodb';
+import { contactSchema, validationError } from '@/lib/validation';
+import { allowRequest, requestKey } from '@/lib/rate-limit';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function POST(request: NextRequest) {
   try {
+    if (!allowRequest(requestKey(request, "contact"))) {
+      return NextResponse.json({ error: "Too many requests. Please try again later." }, { status: 429 });
+    }
+    const parsed = contactSchema.safeParse(await request.json());
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: validationError(parsed.error.issues) },
+        { status: 400 },
+      );
+    }
+
     await connectDB();
 
-    const body = await request.json();
     const {
       name,
       email,
@@ -14,54 +26,18 @@ export async function POST(request: NextRequest) {
       subject,
       message,
       preferredContact,
-      inquiryType
-    } = body;
-
-    // Validate required fields
-    if (!name || !email || !phone || !subject || !message) {
-      return NextResponse.json(
-        { error: 'Missing required fields' },
-        { status: 400 }
-      );
-    }
-
-    // Basic email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      return NextResponse.json(
-        { error: 'Invalid email format' },
-        { status: 400 }
-      );
-    }
+      inquiryType,
+    } = parsed.data;
 
     // Generate contact ID
     const contactId = `CT-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
-
-    // Create contact record
-    const contactData = {
-      contactId,
-      customerInfo: {
-        name,
-        email,
-        phone,
-        preferredContact: preferredContact || 'email',
-        inquiryType: inquiryType || 'general'
-      },
-      message: {
-        subject,
-        message,
-        timestamp: new Date()
-      },
-      status: 'new',
-      priority: inquiryType === 'urgent' ? 'high' : 'normal'
-    };
 
     // Save to MongoDB
     const userInquiryData = {
       name,
       phone,
       email,
-      inquiryType: inquiryType || 'general',
+      inquiryType,
       message: `${subject}: ${message}`,
       timestamp: new Date(),
       status: 'new'
@@ -71,7 +47,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      data: savedUserInquiry,
+      data: { contactId, status: savedUserInquiry.status },
       message: 'Contact form submitted successfully and saved to database',
       nextSteps: [
         'We will respond within 24 hours',

@@ -10,6 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Calendar, CheckCircle, Clock, Home, MapPin } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
+import { trackDoorstepRequest } from '@/lib/analytics';
 
 interface DoorStepServiceResult {
   _id: string;
@@ -69,6 +70,7 @@ export default function DoorStepService() {
       const data = await response.json();
 
       if (data.success) {
+        trackDoorstepRequest(formData.serviceType);
         setResult(data.data);
         toast.success('Door-step service request submitted successfully!');
       } else {
@@ -97,15 +99,15 @@ export default function DoorStepService() {
   };
 
   return (
-    <section id='doorstep-service' className="py-16 bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50">
+    <section className="py-16 bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">
             Door-Step Gold Services
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Get our expert services at your doorstep! Schedule a home visit for gold testing,
-            selling, or cash for gold applications. No need to visit our store.
+            Ask whether appointment-based home service is available for gold
+            testing, selling, or cash-for-gold enquiries in your area.
           </p>
         </div>
 

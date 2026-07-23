@@ -1,74 +1,42 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Customer Testimonials | Viraj Jewellers Cash for Gold Lajpat Nagar",
+export const metadata: Metadata = pageMetadata({
+  title: "What to Check Before Selling Gold | Viraj Jewellers",
   description:
-    "Read real customer testimonials of Viraj Jewellers — trusted cash for gold buyer in Lajpat Nagar. Instant payment, transparent testing, best rates in South Delhi.",
-  alternates: { canonical: "https://virajjewellers.com/testimonials" },
-};
+    "Use this customer-focused checklist to review testing, rate explanations, documents, payment, and privacy before a gold evaluation.",
+  path: "/testimonials",
+});
+
+const checks = [
+  ["Testing in your presence", "Ask whether you can observe the purity and weight checks and how the result is recorded."],
+  ["A complete calculation", "Confirm the rate source, purity, net weight, deductions, and final amount before approving the transaction."],
+  ["Clear documentation", "Request a receipt or agreement that identifies the items, payment method, and next steps."],
+  ["Time to decide", "You should be able to ask questions and compare the information without pressure to accept immediately."],
+];
 
 export default function TestimonialsPage() {
   return (
     <main className="min-h-screen bg-white">
       <section className="mx-auto max-w-5xl px-4 py-12">
-        <h1 className="text-3xl font-bold text-gray-900">
-          Customer Testimonials — Cash for Gold in Lajpat Nagar
-        </h1>
-        <p className="mt-4 text-gray-700">
-          At <strong>Viraj Jewellers</strong>, we take pride in being the most
-          trusted <strong>Cash for Gold buyer in Lajpat Nagar</strong> and
-          across South Delhi. Our customers value our honesty, instant payments,
-          and fair evaluations. Here’s what they have to say:
+        <h1 className="text-3xl font-bold text-gray-900">What to look for in a gold-buying experience</h1>
+        <p className="mt-4 text-lg leading-8 text-gray-700">
+          Published customer reviews should be verified and current. Until the
+          business supplies approved review evidence, use this checklist to
+          evaluate the process and compare providers fairly.
         </p>
-
-        <div className="mt-8 space-y-8">
-          <div className="rounded-lg border border-gray-200 bg-gray-50 p-6 shadow-sm">
-            <p className="italic text-gray-800">
-              “I visited Viraj Jewellers to sell my gold and was amazed by their
-              transparent testing process. They gave me the best market price
-              instantly. Truly the most reliable place for{" "}
-              <strong>cash for gold in Delhi NCR</strong>.”
-            </p>
-            <p className="mt-4 font-semibold text-gray-900">— Ankit Sharma</p>
-          </div>
-
-          <div className="rounded-lg border border-gray-200 bg-gray-50 p-6 shadow-sm">
-            <p className="italic text-gray-800">
-              “If you are looking for genuine{" "}
-              <strong>cash for gold in Lajpat Nagar</strong>, Viraj Jewellers is
-              the only name you can trust. They made the whole process smooth
-              and paid me instantly via UPI.”
-            </p>
-            <p className="mt-4 font-semibold text-gray-900">— Priya Malhotra</p>
-          </div>
-
-          <div className="rounded-lg border border-gray-200 bg-gray-50 p-6 shadow-sm">
-            <p className="italic text-gray-800">
-              “Best experience ever! Viraj Jewellers not only gave me{" "}
-              <strong>instant cash for gold</strong> but also explained the
-              purity testing process step by step. Highly recommended.”
-            </p>
-            <p className="mt-4 font-semibold text-gray-900">— Rohit Verma</p>
-          </div>
-
-          <div className="rounded-lg border border-gray-200 bg-gray-50 p-6 shadow-sm">
-            <p className="italic text-gray-800">
-              “I had some old gold jewellery and wanted to exchange it for cash.
-              Viraj Jewellers provided me the best rate compared to other buyers
-              in Delhi. Definitely the top place for{" "}
-              <strong>cash against gold</strong>.”
-            </p>
-            <p className="mt-4 font-semibold text-gray-900">— Neha Kapoor</p>
-          </div>
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          {checks.map(([title, text]) => (
+            <div key={title} className="rounded-lg border border-amber-200 bg-amber-50 p-6">
+              <h2 className="text-xl font-semibold text-gray-900">{title}</h2>
+              <p className="mt-3 leading-7 text-gray-700">{text}</p>
+            </div>
+          ))}
         </div>
-
-        <div className="mt-10">
-          <a
-            href="/contact"
-            className="rounded bg-yellow-600 px-5 py-3 font-medium text-white hover:bg-yellow-700"
-          >
-            Sell Your Gold Today — Get Instant Cash
-          </a>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Link href="/contact" className="rounded bg-yellow-600 px-5 py-3 font-medium text-white hover:bg-yellow-700">Contact and directions</Link>
+          <Link href="/faq" className="rounded border border-yellow-600 px-5 py-3 font-medium text-yellow-800 hover:bg-yellow-50">Read FAQs</Link>
         </div>
       </section>
     </main>

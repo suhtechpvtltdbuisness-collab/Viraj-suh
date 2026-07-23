@@ -9,6 +9,16 @@ import { Textarea } from '@/components/ui/textarea';
 import { Building, Car, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
+import { trackContactForm, trackPhoneClick } from '@/lib/analytics';
+import {
+  BUSINESS_ADDRESS,
+  BUSINESS_EMAIL,
+  BUSINESS_HOURS,
+  BUSINESS_MAP_URL,
+  BUSINESS_PHONE_DISPLAY,
+  mailHref,
+  telHref,
+} from '@/lib/site-config';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -21,24 +31,25 @@ export default function Contact() {
     inquiryType: 'general'
   });
   const [loading, setLoading] = useState(false);
+  const [consent, setConsent] = useState(false);
 
   const contactInfo = [
     {
       icon: <Phone className="h-6 w-6 text-amber-600" />,
       title: "Phone",
-      details: ["+91-9810100561", "+91-9810100561"],
+      details: [BUSINESS_PHONE_DISPLAY],
       action: "Call Now"
     },
     {
       icon: <Mail className="h-6 w-6 text-amber-600" />,
       title: "Email",
-      details: ["cashforgolddelhi@gmail.com", "cashforgolddelhi@gmail.com"],
+      details: [BUSINESS_EMAIL],
       action: "Send Email"
     },
     {
       icon: <MapPin className="h-6 w-6 text-amber-600" />,
       title: "Office Address",
-      details: ["C-159,Roxy chowk, Veer Savarkar Marg, near Chicago-Pizza, near Chicago- Pizza, Lajpat Nagar II, New Delhi, Delhi 110024"],
+      details: [BUSINESS_ADDRESS],
       action: "Get Directions"
     }
   ];
@@ -48,13 +59,13 @@ export default function Contact() {
       icon: <Building className="h-8 w-8 text-amber-600" />,
       title: "Visit Our Office",
       description: "Come to our secure office location for jewelry evaluation and cash for gold processing.",
-      timing: "Mon-Sat: 10:00 AM - 7:00 PM"
+      timing: BUSINESS_HOURS
     },
     {
       icon: <Car className="h-8 w-8 text-amber-600" />,
       title: "Doorstep Service",
       description: "We come to your location for convenient and secure jewelry evaluation.",
-      timing: "Mon-Sat: 11:00 AM - 6:00 PM"
+      timing: "Confirm appointment hours with the team"
     }
   ];
 
@@ -78,6 +89,7 @@ export default function Contact() {
       const data = await response.json();
 
       if (data.success) {
+        trackContactForm(formData.inquiryType);
         toast.success('Contact form submitted successfully!');
         setFormData({
           name: '',
@@ -88,6 +100,7 @@ export default function Contact() {
           preferredContact: 'email',
           inquiryType: 'general'
         });
+        setConsent(false);
       } else {
         toast.error(data.error || 'Failed to submit contact form');
       }
@@ -99,7 +112,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 bg-gradient-to-b from-amber-50 to-amber-100">
+    <section className="py-20 bg-gradient-to-b from-amber-50 to-amber-100">
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-16">
@@ -107,7 +120,8 @@ export default function Contact() {
             Get In <span className="bg-gradient-to-r from-amber-600 to-yellow-600 bg-clip-text text-transparent">Touch</span>
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Ready to get instant cash for your jewelry? Contact us today for a free evaluation and quote.
+            Contact us to confirm the current evaluation process, documents,
+            rate source, and payment options.
           </p>
         </div>
 
@@ -116,7 +130,7 @@ export default function Contact() {
           <Card className="bg-white border-2 border-amber-200 hover:border-amber-300 transition-colors duration-300 shadow-xl">
             <CardHeader className="bg-gradient-to-r from-amber-500 to-yellow-600 text-white">
               <CardTitle className="text-2xl font-bold">Get Free Quote</CardTitle>
-              <p className="text-amber-100">Fill out the form and we'll contact you within 30 minutes</p>
+              <p className="text-amber-100">Share your question and the team will respond according to current service availability.</p>
             </CardHeader>
             <CardContent className="p-8">
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -198,11 +212,25 @@ export default function Contact() {
                   />
                 </div>
 
+                <label className="flex items-start gap-3 text-sm text-gray-600">
+                  <input
+                    type="checkbox"
+                    required
+                    checked={consent}
+                    onChange={(event) => setConsent(event.target.checked)}
+                    className="mt-1 h-4 w-4 accent-amber-600"
+                  />
+                  <span>
+                    I agree that the team may use these details to respond to
+                    my enquiry. See the <a href="/privacy-policy" className="text-amber-700 underline">privacy policy</a>.
+                  </span>
+                </label>
+
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Button
                     type="submit"
                     className="flex-1 bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-white font-bold py-3 rounded-full transform transition-all duration-300 hover:scale-105"
-                    disabled={loading}
+                    disabled={loading || !consent}
                   >
                     {loading ? 'Sending...' : 'Send Message'}
                   </Button>
@@ -210,7 +238,10 @@ export default function Contact() {
                     type="button"
                     variant="outline"
                     className="flex-1 border-2 border-amber-500 text-amber-700 hover:bg-amber-500 hover:text-white font-bold py-3 rounded-full transition-all duration-300"
-                    onClick={() => window.open('tel:+919350564449')}
+                    onClick={() => {
+                      trackPhoneClick();
+                      window.location.href = telHref;
+                    }}
                   >
                     Call for Instant Quote
                   </Button>
@@ -240,11 +271,11 @@ export default function Contact() {
                           className="text-amber-600 hover:text-amber-700 p-0 h-auto font-semibold"
                           onClick={() => {
                             if (info.title === 'Phone') {
-                              window.open('tel:+919350564449');
+                              window.location.href = telHref;
                             } else if (info.title === 'Email') {
-                              window.open('mailto:info@virajjewellers.com');
+                              window.location.href = mailHref;
                             } else if (info.title === 'Office Address') {
-                              window.open('https://maps.google.com/?q=Lajpat+Nagar+Delhi');
+                              window.open(BUSINESS_MAP_URL, '_blank', 'noopener,noreferrer');
                             }
                           }}
                         >
@@ -284,13 +315,13 @@ export default function Contact() {
             {/* Emergency Contact */}
             <Card className="bg-gradient-to-r from-red-500 to-red-600 text-white border-none">
               <CardContent className="p-6 text-center">
-                <h4 className="font-bold text-xl mb-2">Emergency cash for gold Service</h4>
-                <p className="text-red-100 mb-4">Need urgent cash? We're available 24/7 for emergency cash for gold sevice</p>
+                <h4 className="font-bold text-xl mb-2">Need to speak with the team?</h4>
+                <p className="text-red-100 mb-4">Call to confirm current hours, service coverage, and the next available appointment.</p>
                 <Button
                   className="bg-white text-red-600 hover:bg-red-50 font-bold rounded-full"
-                  onClick={() => window.open('tel:+919350564449')}
+                  onClick={() => { window.location.href = telHref; }}
                 >
-                  Call Emergency Line
+                  Call {BUSINESS_PHONE_DISPLAY}
                 </Button>
               </CardContent>
             </Card>

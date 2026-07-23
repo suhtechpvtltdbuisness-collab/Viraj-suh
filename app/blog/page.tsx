@@ -1,12 +1,13 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Blog | Cash for Gold Lajpat Nagar & Delhi NCR",
+export const metadata: Metadata = pageMetadata({
+  title: "Gold-Selling Guides for Delhi | Viraj Jewellers Blog",
   description:
-    "Tips to sell gold for best price in Delhi, guides for Lajpat Nagar sellers, and more.",
-  alternates: { canonical: "https://virajjewellers.com/blog" },
-};
+    "Practical guides to gold rates, purity, documents, buyers, silver, diamonds, and selling gold in Delhi.",
+  path: "/blog",
+});
 
 const posts = [
   { slug: "how-to-get-best-price-for-gold-in-delhi", title: "How to Get Best Price for Gold in Delhi" },
@@ -22,6 +23,22 @@ const posts = [
 ];
 
 export default function BlogIndexPage() {
+  const collectionLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Gold-Selling Guides for Delhi",
+    url: absoluteUrl("/blog"),
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: posts.map((post, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: post.title,
+        url: absoluteUrl(`/blog/${post.slug}`),
+      })),
+    },
+  };
+
   return (
     <main className="min-h-screen bg-white">
       <section className="mx-auto max-w-5xl px-4 py-12">
@@ -35,9 +52,8 @@ export default function BlogIndexPage() {
             </li>
           ))}
         </ul>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }} />
       </section>
     </main>
   );
 }
-
-

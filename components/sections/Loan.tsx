@@ -20,8 +20,9 @@ import {
   RefreshCw,
   TrendingUp,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
+import { trackLoanCalculation } from "@/lib/analytics";
 
 interface LoanResult {
   transactionId: string;
@@ -60,7 +61,7 @@ export default function LoanCalculatorPage() {
     "18": 4650,
   };
 
-  const calculateValues = () => {
+  const calculateValues = useCallback(() => {
     if (
       formData.goldWeight &&
       formData.goldPurity &&
@@ -83,11 +84,11 @@ export default function LoanCalculatorPage() {
         }));
       }
     }
-  };
+  }, [formData.currentGoldPrice, formData.goldPurity, formData.goldWeight, formData.loanAmount]);
 
   useEffect(() => {
     calculateValues();
-  }, [formData.goldWeight, formData.goldPurity, formData.currentGoldPrice]);
+  }, [calculateValues]);
 
   const handleInputChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -117,6 +118,7 @@ export default function LoanCalculatorPage() {
       const data = await response.json();
 
       if (data.success) {
+        trackLoanCalculation(parseFloat(formData.loanAmount));
         setResult(data.data);
         toast.success("Loan calculation completed successfully!");
       } else {
@@ -148,7 +150,6 @@ export default function LoanCalculatorPage() {
 
   return (
     <div
-      id="loan-calculator"
       className="py-16 bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50"
     >
       <div className="container mx-auto px-4">
@@ -159,7 +160,8 @@ export default function LoanCalculatorPage() {
             Cash For Gold Calculator
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Calculate your cash for gold amount, EMI, and get instant approval for cash for gold
+            Use the calculator as an illustrative estimate for amount, EMI, and
+            repayment questions. It is not a loan approval or offer.
           </p>
         </div>
 

@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { CheckCircle, Gem, Scale } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
+import { trackGoldCheck } from '@/lib/analytics';
 
 interface GoldCheckResult {
   transactionId: string;
@@ -38,7 +39,7 @@ export default function GoldCheck() {
   });
   const [result, setResult] = useState<GoldCheckResult | null>(null);
   const [loading, setLoading] = useState(false);
-  const [currentGoldPrice, setCurrentGoldPrice] = useState(65000); // Default price per gram
+  const [currentGoldPrice] = useState(6500); // Fallback price per gram; live pricing is confirmed separately.
 
   const goldTypes = [
     { value: '24k', label: '24 Karat (Pure Gold)', purity: 99.9 },
@@ -55,7 +56,11 @@ export default function GoldCheck() {
     if (field === 'goldType') {
       const selectedType = goldTypes.find(type => type.value === value);
       if (selectedType) {
-        setFormData(prev => ({ ...prev, purity: selectedType.purity.toString() }));
+        setFormData(prev => ({
+          ...prev,
+          purity: selectedType.purity.toString(),
+          currentPrice: Math.round(currentGoldPrice * (selectedType.purity / 99.9)).toString(),
+        }));
       }
     }
   };
@@ -81,6 +86,7 @@ export default function GoldCheck() {
       const data = await response.json();
 
       if (data.success) {
+        trackGoldCheck(formData.goldType, parseFloat(formData.weight));
         setResult(data.data);
         toast.success('Gold check completed successfully!');
       } else {
@@ -116,7 +122,8 @@ export default function GoldCheck() {
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
             Get your gold tested for purity and receive an accurate market valuation.
-            Our certified experts use advanced testing methods to ensure precise results.
+            Enter reference details to understand how purity, weight, and rate
+            affect an estimate. Confirm the final evaluation with the team.
           </p>
         </div>
 
@@ -323,15 +330,15 @@ export default function GoldCheck() {
                 <div className="flex items-start gap-3">
                   <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
                   <div>
-                    <h4 className="font-medium">Certified Testing</h4>
-                    <p className="text-sm text-gray-600">ISO certified testing methods for accurate results</p>
+                    <h4 className="font-medium">Understand the inputs</h4>
+                    <p className="text-sm text-gray-600">Review purity, weight, price basis, and any deductions.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
                   <div>
-                    <h4 className="font-medium">Instant Results</h4>
-                    <p className="text-sm text-gray-600">Get your gold value calculated in real-time</p>
+                    <h4 className="font-medium">Reference estimate</h4>
+                    <p className="text-sm text-gray-600">This calculator is an estimate, not a guaranteed offer.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">

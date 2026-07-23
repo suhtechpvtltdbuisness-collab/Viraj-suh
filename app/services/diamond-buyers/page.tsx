@@ -1,5 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
+import {
+  BUSINESS_ADDRESS,
+  BUSINESS_EMAIL,
+  BUSINESS_HOURS,
+  BUSINESS_MAP_URL,
+  BUSINESS_PHONE_DISPLAY,
+  telHref,
+} from "@/lib/site-config";
 import {
   MapPin,
   Clock,
@@ -10,38 +19,27 @@ import {
   TrendingUp,
 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Diamond Buyers in Delhi | Expert Valuation | Viraj Jewellers",
   description:
-    "Trusted diamond buyers in Delhi offering expert gemologist evaluation, instant payment, and fair market pricing for certified & non-certified diamonds. Call: +91-9810100561",
-  alternates: {
-    canonical: "https://virajjewellers.com/services/diamond-buyers",
-  },
-  keywords:
-    "diamond buyers delhi, sell diamond delhi, diamond buyer near me, cash for diamond delhi, diamond valuation delhi, certified diamond buyers, solitaire buyers delhi",
-  openGraph: {
-    title: "Diamond Buyers in Delhi | Expert Valuation | Viraj Jewellers",
-    description:
-      "Trusted diamond buyers with expert evaluation and instant payment",
-    url: "https://virajjewellers.com/services/diamond-buyers",
-    type: "website",
-  },
-};
+    "Understand diamond valuation, certification, the 4Cs, documents, and secure payment before requesting an evaluation in Delhi.",
+  path: "/services/diamond-buyers",
+});
 
 export default function DiamondBuyersPage() {
   const benefits = [
-    "Expert gemologist evaluation using 4Cs grading standards",
-    "Fair market pricing for certified and non-certified diamonds",
-    "Instant payment via Cash, UPI, or Bank Transfer",
-    "Complete confidentiality and secure transactions",
-    "40+ years of trusted service since 1985",
-    "Full KYC compliance and legal documentation",
+    "Evaluation explained using the 4Cs",
+    "Bring certificates and purchase documents if available",
+    "Ask about payment methods and timing",
+    "Discuss privacy and transaction documentation",
+    "Compare more than one written valuation",
+    "Confirm the current service and KYC process",
   ];
 
   const diamondTypes = [
     {
       title: "Certified Diamonds",
-      description: "GIA, IGI, HRD certified diamonds with grading reports",
+      description: "Diamonds with available grading reports or purchase documentation",
       icon: Award,
     },
     {
@@ -60,22 +58,22 @@ export default function DiamondBuyersPage() {
     {
       question: "How do you evaluate diamonds?",
       answer:
-        "Our experienced gemologists assess each diamond using the 4Cs - Cut, Clarity, Color, and Carat weight. We examine brilliance, symmetry, polish, and overall condition using professional grading tools. The evaluation is transparent and explained in detail to ensure you understand how the value is determined.",
+        "Ask how the 4Cs - Cut, Clarity, Color, and Carat weight - plus condition, documentation, and market demand are considered. Request an explanation of the calculation.",
     },
     {
       question: "Do you buy non-certified diamonds?",
       answer:
-        "Yes, we purchase both certified and non-certified diamonds. For non-certified diamonds, our gemologists conduct thorough in-house evaluation using the same grading standards. While certified diamonds often command higher prices due to third-party verification, we ensure fair market pricing for all diamond types.",
+        "Ask whether both certified and non-certified diamonds can be evaluated, what documentation is useful, and how the absence of a third-party report affects the calculation.",
     },
     {
       question: "What documents do I need to sell diamonds in Delhi?",
       answer:
-        "To sell diamonds, you need a valid government ID (Aadhar, PAN, Driving License) for KYC compliance. If you have diamond certificates (GIA, IGI, etc.) or original purchase bills, please bring them as they help in valuation. However, certificates are not mandatory - we can evaluate diamonds without documentation.",
+        "Confirm which identity documents are required. Bring certificates, purchase bills, and grading reports if available, and ask whether an item can be reviewed without them.",
     },
     {
       question: "How is the payment processed?",
       answer:
-        "Once the diamond valuation is approved, payment is processed immediately. You can choose your preferred payment method: instant cash (up to applicable limits), UPI transfer, or direct bank transfer. All transactions are documented with proper receipts and KYC records for legal compliance.",
+        "Confirm the payment methods, timing, applicable limits, and transaction documentation before approving a diamond valuation.",
     },
   ];
 
@@ -88,18 +86,17 @@ export default function DiamondBuyersPage() {
             Diamond Buyers in Delhi
           </h1>
           <p className="text-xl text-gray-700 mb-6 max-w-3xl">
-            <strong>Viraj Jewellers</strong> - Professional diamond buyers
-            offering expert gemologist evaluation, transparent 4Cs grading, and
-            instant payment at fair market prices for certified and
-            non-certified diamonds.
+            <strong>Viraj Jewellers</strong> provides information about diamond
+            evaluation, the 4Cs, documentation, and questions to ask before a
+            transaction. Confirm current service availability with the team.
           </p>
           <div className="flex flex-wrap gap-4">
             <a
-              href="tel:+919810100561"
+              href={telHref}
               className="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition"
             >
               <Phone className="h-5 w-5" />
-              Call: +91-9810100561
+              Call: {BUSINESS_PHONE_DISPLAY}
             </a>
             <a
               href="/contact"
@@ -140,7 +137,7 @@ export default function DiamondBuyersPage() {
 
           <div className="mt-12 bg-blue-50 rounded-xl p-8">
             <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">
-              We Buy All Types of Diamonds
+              Diamond items to ask about
             </h3>
             <div className="grid md:grid-cols-2 gap-6">
               <ul className="space-y-3">
@@ -207,10 +204,9 @@ export default function DiamondBuyersPage() {
             Expert Diamond Evaluation - The 4Cs
           </h2>
           <p className="text-center text-gray-700 mb-12 max-w-3xl mx-auto">
-            Our certified gemologists evaluate every diamond using
-            internationally recognized grading standards. We assess each stone
-            based on the 4Cs - the universal method for evaluating diamond
-            quality.
+            Ask how the 4Cs - the common framework for describing diamond
+            quality - are considered alongside condition, documentation, and
+            current market demand.
           </p>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -220,7 +216,7 @@ export default function DiamondBuyersPage() {
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-3">Cut</h3>
               <p className="text-gray-700">
-                Evaluates the diamond's proportions, symmetry, and polish. A
+                Evaluates the diamond&apos;s proportions, symmetry, and polish. A
                 well-cut diamond maximizes brilliance and sparkle.
               </p>
             </div>
@@ -242,7 +238,7 @@ export default function DiamondBuyersPage() {
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-3">Color</h3>
               <p className="text-gray-700">
-                Grades the diamond's color from D (colorless) to Z (light
+                Grades the diamond&apos;s color from D (colorless) to Z (light
                 color). Colorless diamonds are rarer and more valuable.
               </p>
             </div>
@@ -253,7 +249,7 @@ export default function DiamondBuyersPage() {
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-3">Carat</h3>
               <p className="text-gray-700">
-                Measures the diamond's weight. One carat equals 200 milligrams.
+                Measures the diamond&apos;s weight. One carat equals 200 milligrams.
                 Larger diamonds are rarer and command higher prices.
               </p>
             </div>
@@ -357,15 +353,15 @@ export default function DiamondBuyersPage() {
             Ready to Sell Your Diamonds?
           </h2>
           <p className="text-xl mb-8 opacity-90">
-            Get expert evaluation and instant payment at fair market prices
+            Review the evaluation questions and confirm payment terms before proceeding
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <a
-              href="tel:+919810100561"
+              href={telHref}
               className="inline-flex items-center gap-2 bg-white text-blue-700 px-8 py-4 rounded-lg font-bold hover:bg-gray-100 transition text-lg"
             >
               <Phone className="h-6 w-6" />
-              Call: +91-9810100561
+              Call: {BUSINESS_PHONE_DISPLAY}
             </a>
             <a
               href="/contact"
@@ -392,11 +388,7 @@ export default function DiamondBuyersPage() {
                     Address
                   </h3>
                   <p className="text-gray-700">
-                    SHOP: O-14, LAJPAT NAGAR - II
-                    <br />
-                    NEAR GOLDEN DRAGON RESTAURANT
-                    <br />
-                    NEW DELHI - 110024
+                    {BUSINESS_ADDRESS}
                   </p>
                 </div>
               </div>
@@ -407,9 +399,7 @@ export default function DiamondBuyersPage() {
                     Business Hours
                   </h3>
                   <p className="text-gray-700">
-                    Monday to Saturday: 10:00 AM - 7:00 PM
-                    <br />
-                    Sunday: Closed
+                    {BUSINESS_HOURS}
                   </p>
                 </div>
               </div>
@@ -420,21 +410,21 @@ export default function DiamondBuyersPage() {
                     Contact
                   </h3>
                   <p className="text-gray-700">
-                    Phone: +91-9810100561
+                    Phone: {BUSINESS_PHONE_DISPLAY}
                     <br />
-                    Email: cashforgolddelhi@gmail.com
+                    Email: {BUSINESS_EMAIL}
                   </p>
                 </div>
               </div>
             </div>
             <div className="h-96 rounded-xl overflow-hidden shadow-lg">
               <iframe
-                src="https://www.google.com/maps?q=Viraj+Jewellers+Lajpat+Nagar&output=embed"
+                src={`${BUSINESS_MAP_URL}&output=embed`}
                 width="100%"
                 height="100%"
                 loading="lazy"
                 style={{ border: 0 }}
-                aria-label="Map of Viraj Jewellers Location"
+                title="Map showing Viraj Jewellers in Lajpat Nagar Delhi"
               />
             </div>
           </div>

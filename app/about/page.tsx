@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Viraj Jewellers | Trusted Gold Buyer Lajpat Nagar",
+export const metadata: Metadata = pageMetadata({
+  title: "About Viraj Jewellers | Gold Evaluation in Lajpat Nagar",
   description:
-    "Trusted cash for gold buyer in Lajpat Nagar since 1985. Transparent testing, instant payment, best market rates across South Delhi.",
-  alternates: { canonical: "https://virajjewellers.com/about" },
-};
+    "Learn about Viraj Jewellers, the evaluation process, team, and customer-first approach in Lajpat Nagar, Delhi.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
@@ -15,16 +16,16 @@ export default function AboutPage() {
           About Viraj Jewellers — Cash for Gold Lajpat Nagar
         </h1>
         <p className="mt-4 text-gray-700">
-          Since 1985, Viraj Jewellers has been a trusted name for
-          <strong> Cash for Gold in Lajpat Nagar</strong> and across Delhi NCR.
-          We follow a 100% transparent testing process using calibrated XRF
-          machines and pay instantly via Cash, UPI or Bank Transfer.
+          Viraj Jewellers provides information about gold evaluation in Lajpat
+          Nagar and the steps customers can take before contacting the team.
+          Confirm current testing, rates, payment options, and documentation
+          with the business before visiting.
         </p>
         <ul className="mt-6 list-disc space-y-2 pl-6 text-gray-700">
-          <li>Instant payment after on-spot purity testing</li>
-          <li>Best market rates updated to live gold price</li>
-          <li>Government-compliant KYC and billing</li>
-          <li>Private, secure evaluation area</li>
+          <li>Understand how purity and weight affect an evaluation</li>
+          <li>Ask for the current rate source and written calculation</li>
+          <li>Bring the documents requested by the team</li>
+          <li>Review payment and transaction terms before deciding</li>
         </ul>
         <div className="mt-8">
           <a
@@ -38,5 +39,4 @@ export default function AboutPage() {
     </main>
   );
 }
-
 

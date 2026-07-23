@@ -74,7 +74,7 @@ POST /api/gold-check
   "goldType": "22k",
   "weight": 10.5,
   "purity": 91.7,
-  "currentPrice": 65000
+  "currentPrice": 6500
 }
 ```
 
@@ -87,7 +87,7 @@ POST /api/gold-sell
   "goldType": "18k",
   "weight": 8.2,
   "purity": 75.0,
-  "currentPrice": 65000,
+  "currentPrice": 6500,
   "sellingPrice": 85000
 }
 ```
@@ -98,7 +98,7 @@ POST /api/loan-calculator
 {
   "goldWeight": 15.0,
   "goldPurity": 91.7,
-  "currentGoldPrice": 65000,
+  "currentGoldPrice": 6500,
   "loanAmount": 50000,
   "interestRate": 12.5,
   "tenureMonths": 12
@@ -168,7 +168,7 @@ npm start
 ## 🔒 Security Features
 
 - Input validation and sanitization
-- Rate limiting (can be implemented)
+- Rate limiting on public POST endpoints
 - Secure API endpoints
 - Data encryption (for production)
 
@@ -194,10 +194,16 @@ npm start
 ## 🔧 Configuration
 
 ### Environment Variables
+
+Copy `.env.local.example` to `.env.local`. Set `MONGODB_URI` for form
+submissions and confirm the canonical business contact values before launch.
+Analytics, advertising, Search Console, Bing, Clarity, and Meta integrations
+are optional and activate only when their IDs are configured.
+
 ```env
-NEXT_PUBLIC_API_URL=your-api-url
-DATABASE_URL=your-database-url
-GOLD_PRICE_API_KEY=your-api-key
+NEXT_PUBLIC_SITE_URL=https://virajjewellers.com
+MONGODB_URI=mongodb+srv://...
+NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX
 ```
 
 ### Customization
@@ -232,9 +238,8 @@ This project is licensed under the MIT License.
 ## 📞 Support
 
 For support and questions:
-- Email: support@virajjewellers.com
-- Phone: +91-9876543210
-- Address: 123 Jewelry Street, Mumbai
+- Email and phone are configured through `.env.local.example`.
+- Address is the single source in `lib/site-config.ts` until the business confirms production NAP.
 
 ## 🙏 Acknowledgments
 

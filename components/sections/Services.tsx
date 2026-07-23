@@ -3,6 +3,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { scrollToSection } from '@/lib/utils';
+import Link from 'next/link';
 import { Calculator, Clock, Coins, DollarSign, Gem, Home, Shield, TrendingUp } from 'lucide-react';
 
 export default function Services() {
@@ -10,8 +11,8 @@ export default function Services() {
     {
       icon: <Coins className="h-12 w-12 text-yellow-600" />,
       title: "Cash For Gold",
-      description: "Get instant cash against your gold jewelry and ornaments with competitive interest rates and flexible repayment options.",
-      features: ["Up to 85% of gold value", "Lowest interest rates", "No hidden charges"],
+      description: "Review the gold evaluation process, including purity, weight, rate basis, documents, and payment options.",
+      features: ["Purity and weight explained", "Rate basis to confirm", "Ask about deductions"],
       color: "from-yellow-500 to-amber-600",
       action: () => scrollToSection("loan-calculator")
     },
@@ -20,16 +21,16 @@ export default function Services() {
         <Coins className="h-8 w-8 text-white" />
       </div>,
       title: "Cash For Silver",
-      description: "Quick cash against your silver jewelry, coins, and artifacts with transparent pricing and fast approval.",
-      features: ["Quick 15-min approval", "Fair market rates", "Safe storage"],
+      description: "Understand how silver jewellery, coins, and other items may be assessed before you decide whether to proceed.",
+      features: ["Confirm evaluation timing", "Rate basis explained", "Ask about item handling"],
       color: "from-gray-400 to-slate-600",
       action: () => scrollToSection("contact")
     },
     {
       icon: <Gem className="h-12 w-12 text-amber-600" />,
       title: "Cash For Diamond",
-      description: "Premium cash for diamond against certified diamonds and diamond jewelry with expert valuation and secure handling.",
-      features: ["Expert valuation", "Premium rates", "Certified process"],
+      description: "Review diamond documentation, the 4Cs, condition, market demand, and payment terms with the team.",
+      features: ["4Cs and documents", "Condition considered", "Confirm payment terms"],
       color: "from-amber-500 to-yellow-600",
       action: () => scrollToSection("contact")
     }
@@ -39,35 +40,35 @@ export default function Services() {
     {
       icon: <Home className="h-8 w-8 text-amber-600" />,
       title: "Doorstep Service",
-      description: "We come to your home for jewelry evaluation and cash fro gold processing for your convenience and security.",
+      description: "Ask the team whether appointment-based home evaluation is available for your item and area.",
       action: () => scrollToSection("doorstep-service")
     },
     {
       icon: <Clock className="h-8 w-8 text-amber-600" />,
       title: "Quick Processing",
-      description: "Get your cash for gold approved and cash in hand within 15 minutes of jewelry verification.",
+      description: "Confirm the expected timing after the item, documents, and payment method have been reviewed.",
       action: () => scrollToSection("loan-calculator")
     },
     {
       icon: <Shield className="h-8 w-8 text-amber-600" />,
       title: "Secure Storage",
-      description: "Your precious jewelry is stored in our high-security vaults with full insurance coverage.",
+      description: "Ask how items are handled, documented, and returned during an evaluation or agreed transaction.",
       action: () => scrollToSection("about")
     }
   ];
 
   return (
-    <section id="services" className="py-20 bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50">
+    <section className="py-20 bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50">
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-16">
           <DollarSign className="h-16 w-16 mx-auto mb-6 text-yellow-500" />
           <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
-            Our <span className="bg-gradient-to-r from-yellow-600 to-amber-600 bg-clip-text text-transparent">Premium Services</span>
+            Our <span className="bg-gradient-to-r from-yellow-600 to-amber-600 bg-clip-text text-transparent">Evaluation Services</span>
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Transform your precious jewelry into instant cash with our trusted cash for gold services.
-            We offer the most competitive rates in the market with complete transparency.
+            Compare the service that matches your item and confirm the current
+            evaluation process before visiting.
           </p>
         </div>
 
@@ -141,19 +142,21 @@ export default function Services() {
             Live Gold & Silver Rates
           </h3>
           <p className="text-yellow-100 mb-6 text-lg">
-            Get real-time market rates updated every 5 minutes for accurate cash for gold valuations
+            Review the displayed market reference and ask how the current rate
+            is applied to your item.
           </p>
           <div className="flex items-center justify-center space-x-2 mb-6">
             <span className="inline-block w-3 h-3 bg-green-400 rounded-full animate-pulse"></span>
-            <span className="text-yellow-100">Live • Just updated</span>
+            <span className="text-yellow-100">Reference rates • Confirm before transacting</span>
           </div>
-          <Button
+          <Button asChild
             size="lg"
-            onClick={() => scrollToSection('loan-calculator')}
             className="bg-white text-amber-700 hover:bg-yellow-50 font-bold py-3 px-8 rounded-full transform transition-all duration-300 hover:scale-105"
           >
+            <Link href="/gold-rates-today">
             <Calculator className="mr-2 h-5 w-5" />
-            Calculate Cash For Gold Amount
+            View rate reference
+            </Link>
           </Button>
         </div>
       </div>

@@ -1,30 +1,22 @@
 "use client";
 
-import { Star, Quote } from "lucide-react";
+import Link from "next/link";
+import { CheckCircle, Quote } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 
 export default function Testimonials() {
-  const testimonials = [
+  const evaluationPoints = [
     {
-      name: "Priya Sharma",
-      location: "Gurugram, Gurgaon",
-      rating: 5,
-      text: "Viraj Jewellers saved me during a family emergency. Their doorstep service was incredibly convenient, and they offered the best rates in the market. Highly recommended!",
-      loan: "Cash For Gold - ₹2,50,000",
+      title: "Ask how the value is calculated",
+      text: "A useful evaluation should explain purity, weight, the rate source, and any deductions in language you can follow.",
     },
     {
-      name: "Rajesh Patel",
-      location: "Lajpat Nagar, New-Delhi",
-      rating: 4,
-      text: "Professional service and transparent process. They explained everything clearly and processed my diamond to cash within 15 minutes. Excellent experience!",
-      loan: "Cash For Diamond - ₹5,00,000",
+      title: "Confirm documents and payment",
+      text: "Before agreeing, confirm the identification required, receipt or agreement, and whether payment is by cash, UPI, or bank transfer.",
     },
     {
-      name: "Meera Iyer",
-      location: "Noida Sector-62, Noida",
-      rating: 4,
-      text: "I've been their customer for 5 years now. Their team is trustworthy, rates are competitive, and the jewelry is always returned in perfect condition.",
-      loan: "Cash For Silver - ₹1,80,000",
+      title: "Review the next step",
+      text: "If you need time to decide, ask whether the quoted value is time-limited and keep the transaction details for your records.",
     },
   ];
 
@@ -34,22 +26,22 @@ export default function Testimonials() {
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold font-playfair text-gray-800 mb-4">
-            What Our{" "}
+            Evaluation Checklist{" "}
             <span className="bg-gradient-to-r from-amber-600 to-yellow-600 bg-clip-text text-transparent">
               Customers Say
             </span>
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Join thousands of satisfied customers who trust us with their
-            precious jewelry for Cash for Gold.{" "}
+            A short checklist can make a gold or jewellery evaluation easier to
+            compare and understand.
           </p>
         </div>
 
         {/* Testimonials Grid */}
         <div className="grid md:grid-cols-3 gap-8">
-          {testimonials.map((testimonial, index) => (
+          {evaluationPoints.map((point) => (
             <Card
-              key={testimonial.name}
+              key={point.title}
               className="group hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 bg-white border-2 border-amber-100 hover:border-amber-300 relative overflow-hidden"
             >
               {/* Golden accent */}
@@ -59,37 +51,13 @@ export default function Testimonials() {
                 {/* Quote Icon */}
                 <Quote className="h-8 w-8 text-amber-500 mb-4 opacity-50" />
 
-                {/* Rating */}
-                <div className="flex items-center mb-4">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star
-                      key={i}
-                      className="h-5 w-5 text-yellow-400 fill-current"
-                    />
-                  ))}
-                </div>
-
-                {/* Testimonial Text */}
-                <p className="text-gray-700 mb-6 leading-relaxed italic">
-                  "{testimonial.text}"
+                <CheckCircle className="mb-4 h-6 w-6 text-amber-600" />
+                <h3 className="mb-3 text-xl font-semibold text-gray-900">
+                  {point.title}
+                </h3>
+                <p className="text-gray-700 leading-relaxed">
+                  {point.text}
                 </p>
-
-                {/* Loan Info */}
-                <div className="bg-gradient-to-r from-amber-100 to-yellow-100 rounded-lg p-3 mb-4">
-                  <p className="text-sm font-semibold text-amber-800">
-                    {testimonial.loan}
-                  </p>
-                </div>
-
-                {/* Customer Info */}
-                <div className="border-t border-amber-100 pt-4">
-                  <h4 className="font-bold text-gray-800">
-                    {testimonial.name}
-                  </h4>
-                  <p className="text-sm text-gray-600">
-                    {testimonial.location}
-                  </p>
-                </div>
               </CardContent>
             </Card>
           ))}
@@ -103,16 +71,15 @@ export default function Testimonials() {
               Ready to Get Your Cash For Gold?
             </h3>
             <p className="text-xl mb-8 text-amber-100">
-              Join thousands of satisfied customers. Get instant cash against
-              your jewelry today!
+              Review the service details before you decide whether to proceed.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="bg-white text-amber-700 font-bold px-8 py-3 rounded-full hover:shadow-lg transform transition-all duration-300 hover:scale-105">
-                Get Free Evaluation
-              </button>
-              <button className="border-2 border-white text-white font-bold px-8 py-3 rounded-full hover:bg-white hover:text-amber-700 transition-all duration-300">
-                Call Now: +91-9810100561
-              </button>
+              <Link href="/contact" className="bg-white text-amber-700 font-bold px-8 py-3 rounded-full hover:shadow-lg transform transition-all duration-300 hover:scale-105">
+                Contact the team
+              </Link>
+              <Link href="/services/cash-for-gold" className="border-2 border-white text-white font-bold px-8 py-3 rounded-full hover:bg-white hover:text-amber-700 transition-all duration-300">
+                Read the service guide
+              </Link>
             </div>
           </div>
         </div>

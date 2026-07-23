@@ -76,13 +76,12 @@ export default function GoldRatesTodayPage() {
 
         setRates(newRates);
         setLastUpdated(new Date());
-        toast.success("Live gold prices updated!");
       }
     } catch (error) {
       if (process.env.NODE_ENV === "development") {
         console.error("Failed to fetch gold prices:", error);
       }
-      toast.error("Using cached rates");
+      toast.error("Live rates are temporarily unavailable");
     } finally {
       setLoading(false);
     }
@@ -203,7 +202,7 @@ export default function GoldRatesTodayPage() {
                 href="/services/cash-for-gold"
                 className="flex-1 text-center rounded-lg border-2 border-amber-600 px-6 py-4 font-bold text-amber-700 hover:bg-amber-50 transition-all duration-300 hover:scale-105"
               >
-                💰 Sell at Best Rates
+                💰 Compare the rate reference
               </a>
               <a
                 href="/contact"
@@ -231,7 +230,7 @@ export default function GoldRatesTodayPage() {
               </div>
               <div className="bg-purple-50 rounded-lg p-4 border border-purple-200">
                 <p className="text-purple-900 font-semibold mb-1">
-                  ✓ Best Rates
+                  ✓ Rate basis to confirm
                 </p>
                 <p className="text-purple-700 text-sm">Market-linked pricing</p>
               </div>

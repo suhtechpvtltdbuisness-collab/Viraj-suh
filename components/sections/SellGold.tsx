@@ -20,8 +20,9 @@ import {
   Shield,
   TrendingUp,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
+import { trackGoldSellRequest } from "@/lib/analytics";
 
 interface SellGoldResult {
   transactionId: string;
@@ -70,7 +71,7 @@ export default function SellGoldPage() {
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
 
   // Fetch live gold prices directly from Gold-API in INR
-  const fetchLiveGoldPrices = async () => {
+  const fetchLiveGoldPrices = useCallback(async () => {
     setPricesLoading(true);
     try {
       const response = await fetch("https://api.gold-api.com/price/XAU/INR", {
@@ -142,7 +143,7 @@ export default function SellGoldPage() {
     } finally {
       setPricesLoading(false);
     }
-  };
+  }, [formData.goldType]);
 
   // Fetch prices on mount and set up auto-refresh
   useEffect(() => {
@@ -157,9 +158,9 @@ export default function SellGoldPage() {
     );
 
     return () => clearInterval(interval);
-  }, []);
+  }, [fetchLiveGoldPrices]);
 
-  const calculateValue = () => {
+  const calculateValue = useCallback(() => {
     if (formData.weight && formData.goldType && formData.currentPrice) {
       const weight = parseFloat(formData.weight);
       const price = parseFloat(formData.currentPrice);
@@ -167,8 +168,7 @@ export default function SellGoldPage() {
 
       if (goldInfo) {
         const grossValue = weight * price;
-        const deductions = grossValue * 0.2; // 20% total deductions
-        const netValue = grossValue - deductions;
+        const netValue = grossValue;
 
         setEstimatedValue(Math.round(netValue));
         setFormData((prev) => ({
@@ -178,11 +178,11 @@ export default function SellGoldPage() {
         }));
       }
     }
-  };
+  }, [formData.currentPrice, formData.goldType, formData.weight, goldRates]);
 
   useEffect(() => {
     calculateValue();
-  }, [formData.weight, formData.goldType, formData.currentPrice]);
+  }, [calculateValue]);
 
   const handleInputChange = (field: string, value: string) => {
     setFormData((prev) => {
@@ -222,6 +222,7 @@ export default function SellGoldPage() {
       const data = await response.json();
 
       if (data.success) {
+        trackGoldSellRequest(formData.goldType);
         setResult(data.data);
         toast.success("Gold selling request submitted successfully!");
       } else {
@@ -289,8 +290,8 @@ export default function SellGoldPage() {
             Sell Your Old Gold
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Get the best market prices for your old gold jewelry with instant
-            cash payment
+            Use the displayed rates as a reference and confirm the final
+            calculation, documents, and payment method with the team.
           </p>
         </div>
 
@@ -523,7 +524,7 @@ export default function SellGoldPage() {
                           ₹{estimatedValue.toLocaleString()}
                         </p>
                         <p className="text-sm text-green-600 mt-1">
-                          After deductions (making charges & wastage ~20%)
+                          Reference estimate before any item-specific deductions
                         </p>
                       </div>
                     )}

@@ -1,53 +1,72 @@
 import type { Metadata } from "next";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
+import LocalBusinessJsonLd from "@/components/seo/LocalBusinessJsonLd";
+import {
+  BUSINESS_ADDRESS,
+  BUSINESS_EMAIL,
+  BUSINESS_HOURS,
+  BUSINESS_PHONE_DISPLAY,
+  BUSINESS_MAP_URL,
+  telHref,
+} from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "Contact Viraj Jewellers | Cash for Gold Lajpat Nagar",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact Viraj Jewellers | Gold Evaluation in Lajpat Nagar",
   description:
-    "Call +91-9876543210 or visit our Lajpat Nagar office. Instant cash for gold with transparent XRF testing and best market rates.",
-  alternates: { canonical: "https://virajjewellers.com/contact" },
-};
+    "Find the verified Viraj Jewellers contact details, hours, directions, and next steps for gold evaluation in Lajpat Nagar, Delhi.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
-  const phone = "+91-9876543210";
-  const address = "Shop No. 45, Central Market, Lajpat Nagar-II, Delhi 110024";
-  const mapsEmbed = "https://www.google.com/maps?q=Viraj+Jewellers+Lajpat+Nagar&output=embed";
+  const contactLd = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: "Contact Viraj Jewellers",
+    url: absoluteUrl("/contact"),
+    mainEntity: { "@id": `${absoluteUrl("/")}#localbusiness` },
+  };
 
   return (
     <main className="min-h-screen bg-white">
       <section className="mx-auto max-w-5xl px-4 py-12">
         <h1 className="text-3xl font-bold text-gray-900">Contact Us</h1>
         <p className="mt-4 text-gray-700">
-          Visit us for <strong>Cash for Gold in Lajpat Nagar</strong>. Instant
-          payout, transparent testing and best market rates.
+          Visit us for gold evaluation in Lajpat Nagar. Contact the team to
+          confirm current rates, documents, and payment options before visiting.
         </p>
 
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           <div>
             <div className="rounded border p-4">
               <h2 className="text-xl font-semibold">Viraj Jewellers</h2>
-              <p className="mt-2 text-gray-700">{address}</p>
+              <p className="mt-2 text-gray-700">{BUSINESS_ADDRESS}</p>
+              <p className="mt-2 text-gray-700">{BUSINESS_HOURS}</p>
+              <a href={`mailto:${BUSINESS_EMAIL}`} className="mt-2 inline-block text-yellow-700 hover:underline">{BUSINESS_EMAIL}</a>
               <a
-                href={`tel:${phone}?utm_source=gbp&utm_medium=call_button&utm_campaign=local_seo`}
+                href={telHref}
                 className="mt-4 inline-block rounded bg-yellow-600 px-5 py-3 font-medium text-white hover:bg-yellow-700"
               >
-                Call Now: {phone}
+                Call Now: {BUSINESS_PHONE_DISPLAY}
               </a>
             </div>
           </div>
           <div className="h-80 w-full overflow-hidden rounded">
             <iframe
-              src={mapsEmbed}
+              src={`${BUSINESS_MAP_URL}&output=embed`}
               width="100%"
               height="100%"
               loading="lazy"
               style={{ border: 0 }}
-              aria-label="Map of Viraj Jewellers Lajpat Nagar"
+              title="Map showing Viraj Jewellers in Lajpat Nagar"
             />
           </div>
         </div>
       </section>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactLd) }}
+      />
+      <LocalBusinessJsonLd path="/contact" />
     </main>
   );
 }
-
-

@@ -1,12 +1,24 @@
 import { LoanApplication } from '@/lib/models';
 import connectDB from '@/lib/mongodb';
+import { loanSchema, validationError } from '@/lib/validation';
+import { allowRequest, requestKey } from '@/lib/rate-limit';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function POST(request: NextRequest) {
   try {
+    if (!allowRequest(requestKey(request, "loan-calculator"))) {
+      return NextResponse.json({ error: "Too many requests. Please try again later." }, { status: 429 });
+    }
+    const parsed = loanSchema.safeParse(await request.json());
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: validationError(parsed.error.issues) },
+        { status: 400 },
+      );
+    }
+
     await connectDB();
 
-    const body = await request.json();
     const {
       customerName,
       customerPhone,
@@ -16,16 +28,8 @@ export async function POST(request: NextRequest) {
       currentGoldPrice,
       loanAmount,
       interestRate,
-      tenureMonths
-    } = body;
-
-    // Validate input
-    if (!customerName || !customerPhone || !goldWeight || !goldPurity || !currentGoldPrice || !loanAmount || !interestRate || !tenureMonths) {
-      return NextResponse.json(
-        { error: 'Missing required fields' },
-        { status: 400 }
-      );
-    }
+      tenureMonths,
+    } = parsed.data;
 
     // Calculate gold value
     const purityMultiplier = goldPurity / 100;
@@ -40,8 +44,11 @@ export async function POST(request: NextRequest) {
 
     // Calculate EMI
     const monthlyInterestRate = interestRate / (12 * 100);
-    const emi = loanAmount * monthlyInterestRate * Math.pow(1 + monthlyInterestRate, tenureMonths) /
-                (Math.pow(1 + monthlyInterestRate, tenureMonths) - 1);
+    const emi =
+      interestRate === 0
+        ? loanAmount / tenureMonths
+        : (loanAmount * monthlyInterestRate * Math.pow(1 + monthlyInterestRate, tenureMonths)) /
+          (Math.pow(1 + monthlyInterestRate, tenureMonths) - 1);
 
     // Calculate total interest and amount
     const totalInterest = (emi * tenureMonths) - loanAmount;
@@ -101,7 +108,18 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      data: savedLoanApplication,
+      data: {
+        transactionId: savedLoanApplication.transactionId,
+        customerName: savedLoanApplication.customerName,
+        customerPhone: savedLoanApplication.customerPhone,
+        goldWeight: savedLoanApplication.goldWeight,
+        goldPurity: savedLoanApplication.goldPurity,
+        loanAmount: savedLoanApplication.loanAmount,
+        emi: savedLoanApplication.emi,
+        totalAmount: savedLoanApplication.totalAmount,
+        ltvRatio: savedLoanApplication.ltvRatio,
+        status: savedLoanApplication.status,
+      },
       message: isLTVValid ? 'Loan calculation completed successfully and saved to database' : 'Loan amount adjusted based on LTV and saved to database'
     });
 

@@ -1,12 +1,24 @@
 import { GoldSale } from '@/lib/models';
 import connectDB from '@/lib/mongodb';
+import { goldSaleSchema, validationError } from '@/lib/validation';
+import { allowRequest, requestKey } from '@/lib/rate-limit';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function POST(request: NextRequest) {
   try {
+    if (!allowRequest(requestKey(request, "gold-sell"))) {
+      return NextResponse.json({ error: "Too many requests. Please try again later." }, { status: 429 });
+    }
+    const parsed = goldSaleSchema.safeParse(await request.json());
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: validationError(parsed.error.issues) },
+        { status: 400 },
+      );
+    }
+
     await connectDB();
 
-    const body = await request.json();
     const {
       customerName,
       customerPhone,
@@ -17,17 +29,7 @@ export async function POST(request: NextRequest) {
       currentPrice,
       sellingPrice,
       customerAddress,
-      idProof,
-      idNumber
-    } = body;
-
-    // Validate required fields
-    if (!customerName || !customerPhone || !goldType || !weight || !purity || !currentPrice || !sellingPrice) {
-      return NextResponse.json(
-        { error: 'Missing required fields' },
-        { status: 400 }
-      );
-    }
+    } = parsed.data;
 
     // Calculate gold value
     const purityMultiplier = purity / 100;
@@ -35,32 +37,6 @@ export async function POST(request: NextRequest) {
 
     // Generate unique transaction ID
     const transactionId = `GS-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
-
-    // Create customer record
-    const customerData = {
-      transactionId,
-      customerInfo: {
-        name: customerName,
-        phone: customerPhone,
-        email: customerEmail || '',
-        address: customerAddress || '',
-        idProof: idProof || '',
-        idNumber: idNumber || ''
-      },
-      goldDetails: {
-        type: goldType,
-        weight,
-        purity,
-        currentPrice,
-        goldValue,
-        sellingPrice
-      },
-      transaction: {
-        status: 'pending',
-        timestamp: new Date(),
-        estimatedCompletion: new Date(Date.now() + 24 * 60 * 60 * 1000) // 24 hours
-      }
-    };
 
     // Save to MongoDB
     const goldSaleData = {
@@ -83,7 +59,16 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      data: savedGoldSale,
+      data: {
+        transactionId: savedGoldSale.transactionId,
+        customerName: savedGoldSale.customerName,
+        customerPhone: savedGoldSale.customerPhone,
+        goldType: savedGoldSale.goldType,
+        weight: savedGoldSale.weight,
+        sellingPrice: savedGoldSale.sellingPrice,
+        goldValue: savedGoldSale.goldValue,
+        status: savedGoldSale.status,
+      },
       message: 'Gold selling request submitted successfully and saved to database',
       nextSteps: [
         'Our team will contact you within 24 hours',

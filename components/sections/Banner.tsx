@@ -5,26 +5,26 @@ import { TrendingUp, Shield, Clock, Award } from 'lucide-react';
 
 const banners = [
   {
-    title: 'Best Gold Rates Guaranteed',
-    subtitle: 'Up to 85% of gold value • Instant Cash Disbursement',
+    title: 'Understand the Gold Evaluation',
+    subtitle: 'Ask about purity, weight, rate source, deductions, and payment',
     icon: <TrendingUp className="h-8 w-8" />,
     color: 'from-yellow-500 to-amber-600'
   },
   {
-    title: 'Free Door-Step Gold Services',
-    subtitle: 'Home visit for testing, selling and cash for gold processing',
+    title: 'Ask About Doorstep Service',
+    subtitle: 'Confirm coverage, safety, appointment timing, and documents',
     icon: <Shield className="h-8 w-8" />,
     color: 'from-blue-500 to-indigo-600'
   },
   {
-    title: 'Quick 15-Minute Approval',
-    subtitle: 'Fast processing • Secure • RBI Registered',
+    title: 'Review the Process Before You Decide',
+    subtitle: 'Request a clear explanation and written calculation',
     icon: <Clock className="h-8 w-8" />,
     color: 'from-green-500 to-emerald-600'
   },
   {
-    title: 'Trusted Since 1985',
-    subtitle: '40+ Years Legacy • 50K+ Happy Customers',
+    title: 'Prepare for Your Visit',
+    subtitle: 'Bring the documents requested by the team and ask questions',
     icon: <Award className="h-8 w-8" />,
     color: 'from-purple-500 to-pink-600'
   },

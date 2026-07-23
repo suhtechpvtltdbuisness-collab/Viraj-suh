@@ -1,55 +1,58 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { scrollToSection } from "@/lib/utils";
-import { DollarSign, MapPin, Menu, Phone, RefreshCw, X } from "lucide-react";
+import {
+  DollarSign,
+  MapPin,
+  Menu,
+  Phone,
+  RefreshCw,
+  X,
+} from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
+import {
+  BUSINESS_MAP_URL,
+  BUSINESS_PHONE_DISPLAY,
+  telHref,
+} from "@/lib/site-config";
+import { trackPhoneClick } from "@/lib/analytics";
+
+type NavItem = { name: string; href: string };
+
+const navItems: NavItem[] = [
+  { name: "Home", href: "/" },
+  { name: "Gold Check", href: "/#gold-check" },
+  { name: "Services", href: "/services" },
+  { name: "About", href: "/about" },
+  { name: "Contact", href: "/contact" },
+];
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [liveGoldPrice, setLiveGoldPrice] = useState("₹10,609");
+  const [liveGoldPrice, setLiveGoldPrice] = useState("₹—");
   const [pricesLoading, setPricesLoading] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Fetch live gold prices from Gold-API in INR
   const fetchLiveGoldPrice = async () => {
     setPricesLoading(true);
     try {
       const response = await fetch("https://api.gold-api.com/price/XAU/INR", {
-        method: "GET",
         cache: "no-store",
       });
-
-      if (!response.ok) {
-        throw new Error("Failed to fetch gold prices");
-      }
-
+      if (!response.ok) throw new Error("Failed to fetch gold prices");
       const data = await response.json();
+      const pricePerGram24k =
+        typeof data?.price_gram_24k === "number"
+          ? data.price_gram_24k
+          : typeof data?.price === "number"
+            ? data.price / 31.1034768
+            : null;
 
-      if (
-        data &&
-        (typeof data.price_gram_24k === "number" ||
-          typeof data.price === "number")
-      ) {
-        const pricePerGram24k =
-          typeof data.price_gram_24k === "number"
-            ? data.price_gram_24k
-            : data.price / 31.1034768;
-
-        const price24k = Math.round(pricePerGram24k);
-        setLiveGoldPrice(`₹${price24k.toLocaleString("en-IN")}`);
+      if (pricePerGram24k) {
+        setLiveGoldPrice(`₹${Math.round(pricePerGram24k).toLocaleString("en-IN")}`);
       }
     } catch (error) {
-      // Silently handle error in production
       if (process.env.NODE_ENV === "development") {
         console.error("Failed to fetch gold prices:", error);
       }
@@ -58,79 +61,46 @@ export default function Header() {
     }
   };
 
-  // Fetch prices on mount and set up auto-refresh
   useEffect(() => {
     fetchLiveGoldPrice();
-
-    // Auto-refresh every 5 minutes
-    const interval = setInterval(
-      () => {
-        fetchLiveGoldPrice();
-      },
-      5 * 60 * 1000,
-    );
-
-    return () => clearInterval(interval);
+    const interval = window.setInterval(fetchLiveGoldPrice, 5 * 60 * 1000);
+    return () => window.clearInterval(interval);
   }, []);
 
-  const handleSectionClick = (sectionId: string) => {
-    const id = sectionId.startsWith("#") ? sectionId.slice(1) : sectionId;
-    scrollToSection(id);
-    setIsMenuOpen(false);
-  };
-
-  const navItems = [
-    { name: "Home", href: "home" },
-    { name: "Gold Check", href: "gold-check" },
-    { name: "Services", href: "services" },
-    { name: "About", href: "about" },
-    { name: "Contact", href: "contact" },
-  ];
+  const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <header
-      className={`fixed w-full z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-white/95 backdrop-blur-sm shadow-lg border-b border-yellow-200"
-          : "bg-transparent"
-      }`}
-    >
-      {/* Top Info Bar */}
-      <div className="bg-gradient-to-r from-yellow-400 via-amber-500 to-yellow-600 text-white text-xs sm:text-sm py-2">
-        <div className="container mx-auto px-3 sm:px-4 flex flex-wrap justify-between items-center gap-2 sm:gap-0">
+    <header className="sticky top-0 z-50 border-b border-yellow-200 bg-white/95 shadow-sm backdrop-blur-sm">
+      <div className="bg-gradient-to-r from-yellow-400 via-amber-500 to-yellow-600 py-2 text-xs text-white sm:text-sm">
+        <div className="container mx-auto flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4">
           <div className="flex items-center gap-3 text-[11px] sm:text-sm">
-            {/* Phone Clickable */}
-            <a
-              href="tel:+919810100561"
-              className="flex items-center gap-1 sm:gap-2 hover:underline cursor-pointer"
-            >
-              <Phone className="h-4 w-4" />
-              <span>+91-9810100561</span>
+            <a href={telHref} onClick={trackPhoneClick} className="flex items-center gap-1 hover:underline">
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              <span>{BUSINESS_PHONE_DISPLAY}</span>
             </a>
-
-            {/* Map Clickable */}
             <a
-              href="https://www.google.com/maps/dir//Viraj+Jewellers+-+Cash+for+Gold+Lajpat+Nagar+I+Cash+for+Gold+Delhi+I+Silver+buyers,+Gold+buyers+near+me,+Greater+Kailash+C-159,Roxy+chowk+Veer+Savarkar+Marg,+near+Chicago-Pizza,+near+Chicago-+Pizza,+Lajpat+Nagar+II+New+Delhi,+Delhi+110024/@30.9541397,75.7444184,14.25z/data=!4m8!4m7!1m0!1m5!1m1!1s0x390ce3b18dbf5fa7:0x9daa4984b8d451e9!2m2!1d77.2400167!2d28.5708028?entry=ttu&g_ep=EgoyMDI1MDkyNC4wIKXMDSoASAFQAw%3D%3D"
+              href={BUSINESS_MAP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:flex items-center gap-1 sm:gap-2 hover:underline cursor-pointer"
+              className="hidden items-center gap-1 hover:underline md:flex"
             >
-              <MapPin className="h-4 w-4" />
+              <MapPin className="h-4 w-4" aria-hidden="true" />
               <span>Lajpat Nagar, New Delhi</span>
             </a>
           </div>
-
-          <div className="hidden md:flex items-center gap-2 text-xs sm:text-sm">
-            <span className={`${pricesLoading ? "animate-pulse" : ""}`}>
-              🔥 Best Gold Prices Today: {liveGoldPrice}/gram
+          <div className="hidden items-center gap-2 text-xs sm:text-sm md:flex">
+            <span className={pricesLoading ? "animate-pulse" : ""}>
+              Gold rate today: {liveGoldPrice}/gram
             </span>
             <button
+              type="button"
               onClick={fetchLiveGoldPrice}
               disabled={pricesLoading}
-              className="ml-1 hover:scale-110 transition-transform duration-300 disabled:opacity-50"
-              title="Refresh live price"
+              aria-label="Refresh live gold rate"
+              className="hover:scale-110 disabled:opacity-50"
             >
               <RefreshCw
+                aria-hidden="true"
                 className={`h-3 w-3 ${pricesLoading ? "animate-spin" : ""}`}
               />
             </button>
@@ -138,140 +108,79 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Main Navigation */}
-      <nav className="container mx-auto px-3 sm:px-4 py-3 sm:py-4">
-        <div className="flex justify-between items-center">
-          {/* Logo */}
-          <div
-            className="flex items-center gap-2 cursor-pointer"
-            onClick={() => scrollToSection("home")}
-          >
-            <div className="relative group w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-amber-400 via-yellow-500 to-amber-700 p-[2px] shadow-lg hover:shadow-gold transition-all duration-500">
-              <div className="w-full h-full rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center overflow-hidden">
-                <Image
-                  src="/images/imageViraj.jpg"
-                  alt="Viraj Jewellers Lajpat Nagar - Trusted Gold Buyer in Delhi Since 1985"
-                  width={80}
-                  height={80}
-                  className="w-full h-full rounded-full object-cover border-2 border-white shadow-md group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500 ease-in-out"
-                  priority
-                />
-              </div>
+      <nav aria-label="Main navigation" className="container mx-auto px-3 py-3 sm:px-4 sm:py-4">
+        <div className="flex items-center justify-between gap-4">
+          <Link href="/" className="flex items-center gap-2" onClick={closeMenu}>
+            <div className="relative h-12 w-12 overflow-hidden rounded-full border-2 border-yellow-500 shadow sm:h-14 sm:w-14">
+              <Image
+                src="/images/viraj-jewellers-logo.jpg"
+                alt="Viraj Jewellers logo"
+                fill
+                sizes="56px"
+                priority
+                className="object-cover"
+              />
             </div>
-
-            <div className="hidden sm:block">
-              <h1
-                className={`text-base sm:text-lg md:text-xl font-bold bg-gradient-to-r from-yellow-600 to-amber-600 bg-clip-text text-transparent ${
-                  isScrolled ? "" : "text-white"
-                }`}
-              >
+            <span className="hidden sm:block">
+              <span className="block bg-gradient-to-r from-yellow-600 to-amber-600 bg-clip-text text-base font-bold text-transparent sm:text-lg">
                 Viraj Jewellers
-              </h1>
-              <p
-                className={`text-xs sm:text-sm ${
-                  isScrolled ? "text-gray-600" : "text-yellow-100"
-                }`}
-              >
-                Trusted Since 1985
-              </p>
-            </div>
-          </div>
+              </span>
+              <span className="block text-xs text-gray-600 sm:text-sm">
+                Gold evaluation in Delhi
+              </span>
+            </span>
+          </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-6 lg:gap-8">
+          <div className="hidden items-center gap-5 md:flex lg:gap-7">
             {navItems.map((item) => (
-              <button
-                key={item.name}
-                onClick={() => handleSectionClick(item.href)}
-                className={`transition-colors duration-300 hover:text-yellow-600 cursor-pointer font-medium ${
-                  isScrolled ? "text-gray-700" : "text-white"
-                }`}
+              <Link
+                key={item.href}
+                href={item.href}
+                className="font-medium text-gray-700 transition-colors hover:text-yellow-700"
               >
                 {item.name}
-              </button>
+              </Link>
             ))}
-
-            <Button
-              onClick={() => scrollToSection("sell-gold")}
-              className="bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-600 hover:to-amber-700 text-white font-semibold px-4 sm:px-6 py-2 rounded-full transform transition-all duration-300 hover:scale-105 shadow-lg cursor-pointer text-sm sm:text-base"
-            >
-              <DollarSign className="mr-2 h-4 w-4" />
-              Sell Gold
+            <Button asChild className="bg-gradient-to-r from-yellow-500 to-amber-600 text-white hover:from-yellow-600 hover:to-amber-700">
+              <Link href="/services/sell-gold-lajpat-nagar">
+                <DollarSign className="mr-2 h-4 w-4" aria-hidden="true" />
+                Sell Gold
+              </Link>
             </Button>
           </div>
 
-          {/* Mobile Menu Button */}
           <button
-            className="md:hidden"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            type="button"
+            className="rounded p-2 text-gray-700 hover:bg-yellow-50 md:hidden"
+            onClick={() => setIsMenuOpen((open) => !open)}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           >
-            {isMenuOpen ? (
-              <X
-                className={`h-6 w-6 ${
-                  isScrolled ? "text-gray-700" : "text-white"
-                }`}
-              />
-            ) : (
-              <Menu
-                className={`h-6 w-6 ${
-                  isScrolled ? "text-gray-700" : "text-white"
-                }`}
-              />
-            )}
+            {isMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
         </div>
 
-        {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden mt-3 bg-white rounded-lg shadow-xl border border-yellow-200 p-3 sm:p-4 space-y-2">
-            {/* Live Price in Mobile Menu */}
-            <div className="mb-3 p-3 bg-gradient-to-r from-yellow-50 to-amber-50 rounded-lg border border-yellow-200">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-medium text-gray-700">
-                    🔥 Live Gold Price:
-                  </span>
-                  <span
-                    className={`text-sm font-bold text-amber-700 ${
-                      pricesLoading ? "animate-pulse" : ""
-                    }`}
-                  >
-                    {liveGoldPrice}/g
-                  </span>
-                </div>
-                <button
-                  onClick={fetchLiveGoldPrice}
-                  disabled={pricesLoading}
-                  className="hover:scale-110 transition-transform duration-300 disabled:opacity-50"
-                >
-                  <RefreshCw
-                    className={`h-3 w-3 text-amber-600 ${
-                      pricesLoading ? "animate-spin" : ""
-                    }`}
-                  />
-                </button>
-              </div>
+          <div id="mobile-navigation" className="mt-3 space-y-2 rounded-lg border border-yellow-200 bg-white p-3 shadow-lg md:hidden">
+            <div className="rounded bg-yellow-50 p-3 text-sm text-gray-700">
+              Gold rate today: <strong>{liveGoldPrice}/g</strong>
             </div>
-
             {navItems.map((item) => (
-              <button
-                key={item.name}
-                onClick={() => handleSectionClick(item.href)}
-                className="block w-full text-left py-2 sm:py-3 text-gray-700 hover:text-yellow-600 transition-colors duration-300 cursor-pointer font-medium text-sm sm:text-base"
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={closeMenu}
+                className="block rounded px-2 py-3 font-medium text-gray-700 hover:bg-yellow-50 hover:text-yellow-700"
               >
                 {item.name}
-              </button>
+              </Link>
             ))}
-
-            <Button
-              onClick={() => {
-                scrollToSection("sell-gold");
-                setIsMenuOpen(false);
-              }}
-              className="w-full mt-3 bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-600 hover:to-amber-700 text-white font-bold py-2 sm:py-3 rounded-full cursor-pointer text-sm sm:text-base"
-            >
-              <DollarSign className="mr-2 h-4 w-4" />
-              Sell Gold
+            <Button asChild className="w-full bg-gradient-to-r from-yellow-500 to-amber-600 text-white">
+              <Link href="/services/sell-gold-lajpat-nagar" onClick={closeMenu}>
+                <DollarSign className="mr-2 h-4 w-4" aria-hidden="true" />
+                Sell Gold
+              </Link>
             </Button>
           </div>
         )}

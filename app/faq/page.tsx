@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "FAQ | Cash for Gold Lajpat Nagar",
+export const metadata: Metadata = pageMetadata({
+  title: "Gold Evaluation FAQ | Lajpat Nagar Delhi",
   description:
-    "Frequently asked questions about selling gold in Lajpat Nagar and South Delhi.",
-  alternates: { canonical: "https://virajjewellers.com/faq" },
-};
+    "Answers about gold evaluation, purity testing, documents, payment, and visiting Viraj Jewellers in Lajpat Nagar, Delhi.",
+  path: "/faq",
+});
 
 const FAQ = [
   {
     q: "Where can I sell gold in Lajpat Nagar?",
-    a: "Visit Viraj Jewellers, Central Market, Lajpat Nagar-II, Delhi. We provide on-spot testing and instant payment.",
+    a: "Use the contact page to confirm the current address, hours, appointment requirements, and available services before travelling.",
   },
   {
     q: "How quickly do I get paid?",
-    a: "Immediately after evaluation via Cash, UPI or Bank Transfer as per KYC norms.",
+    a: "Payment timing and method depend on the agreed transaction and applicable verification requirements. Confirm the details before proceeding.",
   },
   {
     q: "Do you buy damaged or old gold?",
-    a: "Yes, valuation is based on purity and weight regardless of condition.",
+    a: "Ask the team whether the item can be evaluated and how condition, purity, weight, and non-metal components affect the calculation.",
   },
 ];
 
@@ -53,5 +54,3 @@ export default function FAQPage() {
     </main>
   );
 }
-
-

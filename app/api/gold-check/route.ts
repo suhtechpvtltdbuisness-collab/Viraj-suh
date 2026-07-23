@@ -1,12 +1,24 @@
 import { GoldCheck } from '@/lib/models';
 import connectDB from '@/lib/mongodb';
+import { goldCheckSchema, validationError } from '@/lib/validation';
+import { allowRequest, requestKey } from '@/lib/rate-limit';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function POST(request: NextRequest) {
   try {
+    if (!allowRequest(requestKey(request, "gold-check"))) {
+      return NextResponse.json({ error: "Too many requests. Please try again later." }, { status: 429 });
+    }
+    const parsed = goldCheckSchema.safeParse(await request.json());
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: validationError(parsed.error.issues) },
+        { status: 400 },
+      );
+    }
+
     await connectDB();
 
-    const body = await request.json();
     const {
       customerName,
       customerPhone,
@@ -14,16 +26,8 @@ export async function POST(request: NextRequest) {
       goldType,
       weight,
       purity,
-      currentPrice
-    } = body;
-
-    // Validate input
-    if (!customerName || !customerPhone || !goldType || !weight || !purity || !currentPrice) {
-      return NextResponse.json(
-        { error: 'Missing required fields' },
-        { status: 400 }
-      );
-    }
+      currentPrice,
+    } = parsed.data;
 
     // Calculate gold value
     const purityMultiplier = purity / 100;
@@ -56,7 +60,17 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      data: savedGoldCheck,
+      data: {
+        transactionId: savedGoldCheck.transactionId,
+        goldType: savedGoldCheck.goldType,
+        weight: savedGoldCheck.weight,
+        purity: savedGoldCheck.purity,
+        currentPrice: savedGoldCheck.currentPrice,
+        goldValue: savedGoldCheck.goldValue,
+        marketValue: savedGoldCheck.marketValue,
+        timestamp: savedGoldCheck.timestamp,
+        status: savedGoldCheck.status,
+      },
       message: 'Gold check completed successfully and saved to database'
     });
 

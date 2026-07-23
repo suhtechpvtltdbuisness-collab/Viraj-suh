@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Best Gold Buyer in Lajpat Nagar | Transparent & Highest Rates",
+export const metadata: Metadata = pageMetadata({
+  title: "How to Choose a Gold Buyer in Lajpat Nagar",
   description:
-    "Compare top gold buyers in Lajpat Nagar. Viraj Jewellers offers transparent XRF testing, best market rates, and instant payment.",
-  alternates: { canonical: "https://virajjewellers.com/best-gold-buyer-lajpat-nagar" },
-};
+    "Compare the factors that matter when choosing a gold buyer: testing, rate explanation, documents, payment, reviews, and location.",
+  path: "/best-gold-buyer-lajpat-nagar",
+});
 
 export default function BestGoldBuyerPage() {
   const pros = [
-    "Transparent XRF purity testing in your presence",
-    "Instant payment via Cash / UPI / Bank Transfer",
-    "Live market-linked pricing; no hidden cuts",
-    "Secure, privacy-first evaluation area",
-    "4.8/5 customer rating with 200+ reviews",
+    "Ask whether purity testing can be observed",
+    "Confirm the available payment methods and timing",
+    "Ask which market rate and deductions are used",
+    "Review how personal information is handled",
+    "Request a clear calculation before you decide",
   ];
 
   const faqLd = {
@@ -26,7 +27,7 @@ export default function BestGoldBuyerPage() {
         name: "Who is the best gold buyer in Lajpat Nagar?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Viraj Jewellers is a trusted buyer in Lajpat Nagar offering transparent testing, best market rates, and instant payouts.",
+          text: "Compare the buyer's testing method, rate basis, documents, payment terms, and written calculation before choosing.",
         },
       },
       {
@@ -34,40 +35,21 @@ export default function BestGoldBuyerPage() {
         name: "How do you ensure best price?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "We use calibrated XRF machines, match live market rates, and provide a detailed evaluation slip before payout.",
+          text: "Ask how the item is tested, what rate source is used, whether deductions apply, and whether you receive written transaction details.",
         },
       },
     ],
   };
 
-  const reviewsLd = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: "Viraj Jewellers - Cash for Gold Lajpat Nagar",
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "427",
-    },
-    review: [
-      {
-        "@type": "Review",
-        author: { "@type": "Person", name: "Rajesh Kumar" },
-        reviewRating: { "@type": "Rating", ratingValue: "5" },
-        reviewBody:
-          "Best cash for gold service in Lajpat Nagar. Got instant cash with best rates and transparent testing.",
-      },
-    ],
-  };
 
   return (
     <main className="min-h-screen bg-white">
       <section className="mx-auto max-w-5xl px-4 py-12">
-        <h1 className="text-3xl font-bold text-gray-900">Best Gold Buyer in Lajpat Nagar</h1>
+        <h1 className="text-3xl font-bold text-gray-900">How to Choose a Gold Buyer in Lajpat Nagar</h1>
         <p className="mt-4 text-gray-700">
-          Looking for the <strong>best gold buyer in Lajpat Nagar</strong>?
-          Choose Viraj Jewellers for transparent testing, highest market-linked
-          pricing, and same-day payment.
+          Looking for a gold buyer in Lajpat Nagar? Compare testing, rate
+          explanation, documents, payment methods, privacy, and reviews before
+          deciding. Contact Viraj Jewellers to confirm the current process.
         </p>
 
         <ul className="mt-6 list-disc space-y-2 pl-6 text-gray-700">
@@ -88,20 +70,17 @@ export default function BestGoldBuyerPage() {
           <div className="mt-4 space-y-4">
             <div>
               <p className="font-medium text-gray-900">Who is the best gold buyer in Lajpat Nagar?</p>
-              <p className="text-gray-700">Viraj Jewellers is trusted for transparent testing, best market rates and instant payouts.</p>
+              <p className="text-gray-700">Compare testing, rate basis, deductions, payment timing, and written documentation before you proceed.</p>
             </div>
             <div>
               <p className="font-medium text-gray-900">How do you ensure best price?</p>
-              <p className="text-gray-700">We match live market rates and provide a detailed evaluation slip before payout.</p>
+              <p className="text-gray-700">Ask for the rate source, item calculation, deductions, and transaction documentation.</p>
             </div>
           </div>
         </div>
 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewsLd) }} />
       </section>
     </main>
   );
 }
-
-

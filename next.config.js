@@ -1,27 +1,57 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: "export",
+  // The application has MongoDB-backed route handlers, so it must run on a
+  // server-capable Next.js deployment rather than a static export host.
   eslint: {
-    ignoreDuringBuilds: true,
+    ignoreDuringBuilds: false,
   },
   images: {
-    unoptimized: true,
-    formats: ["image/webp"],
+    unoptimized: false,
+    formats: ["image/avif", "image/webp"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
-  // Enable SWC minification for smaller bundle sizes
   swcMinify: true,
-  // Optimize production builds
   productionBrowserSourceMaps: false,
-  // Reduce bundle size
   compiler: {
     removeConsole: process.env.NODE_ENV === "production",
   },
-  // Enable React strict mode for better performance
   reactStrictMode: true,
-  // Optimize power consumption
   poweredByHeader: false,
+  compress: true,
+  trailingSlash: false,
+  async redirects() {
+    return [
+      {
+        source: "/News",
+        destination: "/news",
+        permanent: true,
+      },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/api/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+          { key: "Cache-Control", value: "no-store" },
+        ],
+      },
+      {
+        source: "/images/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      {
+        source: "/_next/static/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+    ];
+  },
 };
 
 module.exports = nextConfig;

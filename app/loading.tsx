@@ -22,7 +22,7 @@ export default function Loading() {
             <span className="text-white font-bold text-4xl font-playfair">
               <Image
                 className="rounded-full"
-                src="/images/virajLogo.jpg"
+                src="/images/viraj-jewellers-wordmark.jpg"
                 alt="Viraj Jewellers - Best Cash for Gold Buyer in Lajpat Nagar Delhi"
                 width={90}
                 height={90}
@@ -39,7 +39,7 @@ export default function Loading() {
             Viraj Jewellers
           </h1>
           <p className="text-amber-700 font-medium tracking-wide">
-            Trusted Since 1985
+            Gold evaluation in Delhi
           </p>
         </div>
 
@@ -49,7 +49,7 @@ export default function Loading() {
         </div>
 
         <p className="text-amber-600 font-medium animate-pulse">
-          Loading your gold trading platform...
+          Loading Viraj Jewellers...
         </p>
       </div>
 

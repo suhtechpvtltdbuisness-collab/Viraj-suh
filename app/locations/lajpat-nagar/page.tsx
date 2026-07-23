@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
 import { MapPin, Star, Clock, Phone } from "lucide-react";
+import { pageMetadata } from "@/lib/seo";
+import LocalBusinessJsonLd from "@/components/seo/LocalBusinessJsonLd";
+import {
+  BUSINESS_ADDRESS,
+  BUSINESS_EMAIL,
+  BUSINESS_HOURS,
+  BUSINESS_MAP_URL,
+  BUSINESS_PHONE_DISPLAY,
+  telHref,
+} from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "Cash for Gold in Lajpat Nagar Delhi | #1 Trusted Gold Buyer 2025",
+export const metadata: Metadata = pageMetadata({
+  title: "Cash for Gold in Lajpat Nagar, Delhi | Visit Viraj Jewellers",
   description:
-    "Get highest cash for gold in Lajpat Nagar Delhi. Trusted gold buyers offering best market rates, transparent testing, and instant payment. Visit today!",
-  alternates: { canonical: "https://virajjewellers.com/locations/lajpat-nagar" },
-  keywords: "cash for gold lajpat nagar delhi, gold buyer lajpat nagar, sell gold delhi, best gold rate lajpat nagar, gold exchange delhi, instant cash for gold delhi",
-};
+    "Visit the verified Lajpat Nagar location for gold evaluation. See areas served, hours, directions, testing, and contact details.",
+  path: "/locations/lajpat-nagar",
+});
 
 export default function LajpatNagarLocationPage() {
   const areasCovered = [
@@ -24,11 +33,11 @@ export default function LajpatNagarLocationPage() {
   ];
 
   const highlights = [
-    "Highest gold rates in Lajpat Nagar Delhi",
-    "Instant cash payment - same day",
-    "XRF testing in your presence",
-    "Free evaluation with no obligation",
-    "25+ years of trusted service"
+    "Ask for the current rate source",
+    "Review payment timing and methods",
+    "Ask how purity and weight are recorded",
+    "Confirm required documents before visiting",
+    "Keep the final evaluation documentation"
   ];
 
   return (
@@ -37,12 +46,12 @@ export default function LajpatNagarLocationPage() {
       <section className="mx-auto max-w-5xl px-4 py-12">
         <h1 className="text-4xl font-bold text-gray-900">Cash for Gold in Lajpat Nagar Delhi</h1>
         <p className="mt-4 text-xl text-gray-700">
-          <strong>#1 Trusted Gold Buyers in Lajpat Nagar Delhi</strong> offering highest rates, 
-          transparent testing, and instant cash payment since 1995.
+          Gold evaluation in Lajpat Nagar with clear information about testing,
+          rate source, documentation, and payment options.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a href="/contact" className="rounded bg-yellow-600 px-5 py-3 text-white font-medium hover:bg-yellow-700">Get Instant Cash Quote</a>
-          <a href="tel:+919810100561" className="rounded border border-yellow-600 px-5 py-3 font-medium hover:bg-yellow-50">Call: 9810100561</a>
+          <a href={telHref} className="rounded border border-yellow-600 px-5 py-3 font-medium hover:bg-yellow-50">Call: {BUSINESS_PHONE_DISPLAY}</a>
           <a href="/services/cash-for-gold" className="rounded border px-5 py-3 hover:bg-gray-50">Cash for Gold Services</a>
         </div>
       </section>
@@ -91,33 +100,33 @@ export default function LajpatNagarLocationPage() {
                   <MapPin className="h-6 w-6 text-yellow-600 flex-shrink-0 mt-1" />
                   <div>
                     <h3 className="font-semibold">Our Location</h3>
-                    <p className="text-gray-700">SHOP: O-14, LAJPAT NAGAR - II, NEAR GOLDEN DRAGON RESTAURANT, NEW DELHI - 110024</p>
+                    <p className="text-gray-700">{BUSINESS_ADDRESS}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Clock className="h-6 w-6 text-yellow-600 flex-shrink-0 mt-1" />
                   <div>
                     <h3 className="font-semibold">Business Hours</h3>
-                    <p className="text-gray-700">Monday to Saturday: 10:00 AM - 7:00 PM<br />Sunday: Closed</p>
+                    <p className="text-gray-700">{BUSINESS_HOURS}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Phone className="h-6 w-6 text-yellow-600 flex-shrink-0 mt-1" />
                   <div>
                     <h3 className="font-semibold">Contact Us</h3>
-                    <p className="text-gray-700">Phone: +91-9810100561<br />Email: cashforgolddelhi@gmail.com</p>
+                    <p className="text-gray-700">Phone: {BUSINESS_PHONE_DISPLAY}<br />Email: {BUSINESS_EMAIL}</p>
                   </div>
                 </div>
               </div>
               <div className="flex-1 h-64 md:h-auto">
                 <iframe
-                  src="https://www.google.com/maps?q=Viraj+Jewellers+Lajpat+Nagar&output=embed"
+                  src={`${BUSINESS_MAP_URL}&output=embed`}
                   width="100%"
                   height="100%"
                   className="rounded border border-gray-200"
                   loading="lazy"
                   style={{ border: 0 }}
-                  aria-label="Map of Viraj Jewellers Lajpat Nagar Delhi"
+                  title="Map showing Viraj Jewellers in Lajpat Nagar Delhi"
                 />
               </div>
             </div>
@@ -129,8 +138,7 @@ export default function LajpatNagarLocationPage() {
           </div>
         </div>
       </section>
+      <LocalBusinessJsonLd path="/locations/lajpat-nagar" />
     </main>
   );
 }
-
-
