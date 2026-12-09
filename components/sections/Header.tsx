@@ -37,7 +37,7 @@ export default function Header() {
   const fetchLiveGoldPrice = async () => {
     setPricesLoading(true);
     try {
-      const response = await fetch("https://api.gold-api.com/price/XAU/INR", {
+      const response = await fetch("/api/gold-rates", {
         cache: "no-store",
       });
       if (!response.ok) throw new Error("Failed to fetch gold prices");

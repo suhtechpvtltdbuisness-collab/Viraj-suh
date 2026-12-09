@@ -14,6 +14,7 @@ export default function GoldRatesTodayPage() {
   const [rates, setRates] = useState<GoldRate[]>([]);
   const [loading, setLoading] = useState(true);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+  const [rateSource, setRateSource] = useState("Indian market rates");
   const today = new Date().toLocaleDateString("en-IN", {
     year: "numeric",
     month: "long",
@@ -24,7 +25,7 @@ export default function GoldRatesTodayPage() {
   const fetchLiveGoldPrices = async () => {
     setLoading(true);
     try {
-      const response = await fetch("https://api.gold-api.com/price/XAU/INR", {
+      const response = await fetch("/api/gold-rates", {
         method: "GET",
         cache: "no-store",
       });
@@ -73,6 +74,18 @@ export default function GoldRatesTodayPage() {
             priceNum: Math.round(pricePerGram18k),
           },
         ];
+        if (typeof data.price_gram_14k === "number") {
+          newRates.push({
+            purity: "14K",
+            price: `₹${data.price_gram_14k.toLocaleString("en-IN")}`,
+            priceNum: data.price_gram_14k,
+          });
+        }
+        setRateSource(
+          data.source === "IBJA"
+            ? `IBJA ${data.session ?? ""} rate${data.rateDate ? ` (${data.rateDate})` : ""} • excl. GST`
+            : "International spot rate (IBJA unavailable)",
+        );
 
         setRates(newRates);
         setLastUpdated(new Date());
@@ -165,14 +178,14 @@ export default function GoldRatesTodayPage() {
               <span className="text-sm font-medium text-green-700">
                 {loading
                   ? "Updating live prices..."
-                  : "Live Market Rates • Powered by Suhtech"}
+                  : rateSource}
               </span>
             </div>
           </div>
 
           {/* Rates Grid */}
           <div className="p-6">
-            <div className="grid gap-6 sm:grid-cols-3">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {rates.map((r) => (
                 <div
                   key={r.purity}
@@ -239,7 +252,8 @@ export default function GoldRatesTodayPage() {
             {/* Disclaimer */}
             <div className="mt-6 p-4 bg-amber-50 rounded-lg border border-amber-200">
               <p className="text-xs text-gray-600 text-center">
-                Prices are indicative and subject to change. Final rates
+                Rates are IBJA (India Bullion and Jewellers Association)
+                benchmark rates, excluding GST and making charges. Final rates
                 determined after purity testing. Auto-refreshes every 5 minutes.
               </p>
             </div>

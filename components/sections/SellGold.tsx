@@ -74,7 +74,7 @@ export default function SellGoldPage() {
   const fetchLiveGoldPrices = useCallback(async () => {
     setPricesLoading(true);
     try {
-      const response = await fetch("https://api.gold-api.com/price/XAU/INR", {
+      const response = await fetch("/api/gold-rates", {
         method: "GET",
         cache: "no-store",
       });
@@ -334,7 +334,7 @@ export default function SellGoldPage() {
                     } animate-pulse`}
                   ></span>
                   <span className="text-sm text-gray-600">
-                    {pricesLoading ? "Updating..." : "Live • Real-time rates"}
+                    {pricesLoading ? "Updating..." : "IBJA Indian market rates • excl. GST"}
                   </span>
                 </div>
 
@@ -606,7 +606,7 @@ export default function SellGoldPage() {
                   <TrendingUp className="h-12 w-12 text-yellow-500 mx-auto mb-4" />
                   <h3 className="font-bold text-lg mb-2">Live Market Rates</h3>
                   <p className="text-gray-600 text-sm">
-                    Real-time pricing updated automatically
+                    IBJA benchmark rates, refreshed automatically
                   </p>
                 </CardContent>
               </Card>

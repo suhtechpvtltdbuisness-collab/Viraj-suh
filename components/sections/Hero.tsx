@@ -33,13 +33,15 @@ const HERO_TRUST_SUMMARY =
 export default function Hero({ scrollY }: HeroProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [marketRates, setMarketRates] = useState<MarketRate[]>([
-    { metal: "Gold (24K)", rate: "₹10,609", change: "+0.68%", trend: "up" },
-    { metal: "Gold (22K)", rate: "₹9,725", change: "+0.68%", trend: "up" },
-    { metal: "Silver", rate: "₹126", change: "+5.1%", trend: "up" },
-    { metal: "Gold (18K)", rate: "₹7,957", change: "+0.65%", trend: "up" },
+    // Placeholders until IBJA rates load; no fake numbers on first paint.
+    { metal: "Gold (24K)", rate: "₹—", change: "", trend: "up" },
+    { metal: "Gold (22K)", rate: "₹—", change: "", trend: "up" },
+    { metal: "Gold (18K)", rate: "₹—", change: "", trend: "up" },
+    { metal: "Gold (14K)", rate: "₹—", change: "", trend: "up" },
   ]);
   const [pricesLoading, setPricesLoading] = useState(true);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+  const [rateSource, setRateSource] = useState("Per gram prices");
 
   // Keep first-paint imagery local so the hero does not depend on a remote
   // image request.
@@ -61,7 +63,7 @@ export default function Hero({ scrollY }: HeroProps) {
   const fetchLiveGoldPrices = async () => {
     setPricesLoading(true);
     try {
-      const response = await fetch("https://api.gold-api.com/price/XAU/INR", {
+      const response = await fetch("/api/gold-rates", {
         method: "GET",
         cache: "no-store",
       });
@@ -99,12 +101,13 @@ export default function Hero({ scrollY }: HeroProps) {
             ? data.chp
             : typeof data.change_percent === "number"
               ? data.change_percent
-              : 0;
+              : null;
 
-        const changePercent = changeValue
-          ? `${changeValue > 0 ? "+" : ""}${changeValue.toFixed(2)}%`
-          : "+0.00%";
-        const trend = changeValue >= 0 ? "up" : "down";
+        const changePercent =
+          changeValue === null
+            ? ""
+            : `${changeValue > 0 ? "+" : ""}${changeValue.toFixed(2)}%`;
+        const trend = (changeValue ?? 0) >= 0 ? "up" : "down";
 
         const newRates: MarketRate[] = [
           {
@@ -132,6 +135,19 @@ export default function Hero({ scrollY }: HeroProps) {
             trend,
           },
         ];
+        if (typeof data.price_gram_silver === "number") {
+          newRates.push({
+            metal: "Silver (999)",
+            rate: `₹${data.price_gram_silver.toLocaleString("en-IN")}`,
+            change: "",
+            trend: "up",
+          });
+        }
+        setRateSource(
+          data.source === "IBJA"
+            ? `IBJA ${data.session ?? ""} rate${data.rateDate ? ` (${data.rateDate})` : ""} • excl. GST`
+            : "International spot rate (IBJA unavailable)",
+        );
 
         setMarketRates(newRates);
         setLastUpdated(new Date());
@@ -361,7 +377,7 @@ export default function Hero({ scrollY }: HeroProps) {
                   ></span>
                   {pricesLoading
                     ? "Updating prices..."
-                    : "Live Rates • Per gram prices"}
+                    : `${rateSource} • Per gram`}
                 </div>
 
                 {marketRates.map((rate, index) => (
@@ -388,7 +404,7 @@ export default function Hero({ scrollY }: HeroProps) {
                             : "text-red-600"
                         }`}
                       >
-                        {rate.change} {rate.trend === "up" ? "↗️" : "↘️"}
+                        {rate.change && `${rate.change} ${rate.trend === "up" ? "↗️" : "↘️"}`}
                       </p>
                     </div>
                   </div>
