@@ -1,9 +1,3 @@
-// Indian market gold rates from IBJA (India Bullion and Jewellers Association).
-// IBJA publishes the benchmark rates twice a day (AM and PM sessions) on
-// Indian trading days. The rates exclude GST and making charges.
-// If IBJA cannot be reached, we fall back to the international spot price
-// and mark the response with source: "spot".
-
 const IBJA_URL = "https://ibjarates.com/";
 const SPOT_URL = "https://api.gold-api.com/price/XAU/INR";
 const TROY_OUNCE_GRAMS = 31.1034768;
