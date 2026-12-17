@@ -1,5 +1,5 @@
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://virajjewellers.com"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.virajjeweller.com"
 ).replace(/\/$/, "");
 
 export const SITE_NAME = "Viraj Jewellers";

@@ -201,7 +201,7 @@ Analytics, advertising, Search Console, Bing, Clarity, and Meta integrations
 are optional and activate only when their IDs are configured.
 
 ```env
-NEXT_PUBLIC_SITE_URL=https://virajjewellers.com
+NEXT_PUBLIC_SITE_URL=https://www.virajjeweller.com
 MONGODB_URI=mongodb+srv://...
 NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX
 ```
