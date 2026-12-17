@@ -7,7 +7,7 @@ import {
   BUSINESS_EMAIL,
   BUSINESS_HOURS,
   BUSINESS_PHONE_DISPLAY,
-  BUSINESS_MAP_URL,
+  BUSINESS_MAP_EMBED_URL,
   telHref,
 } from "@/lib/site-config";
 
@@ -145,7 +145,7 @@ export default function CashForGoldPage() {
               </div>
               <div className="flex-1 h-64 md:h-auto">
                 <iframe
-                  src={`${BUSINESS_MAP_URL}&output=embed`}
+                  src={BUSINESS_MAP_EMBED_URL}
                   width="100%"
                   height="100%"
                   className="rounded border border-gray-200"

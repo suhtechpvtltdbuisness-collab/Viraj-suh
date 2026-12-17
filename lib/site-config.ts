@@ -23,6 +23,9 @@ export const BUSINESS_HOURS =
 export const BUSINESS_MAP_URL =
   process.env.NEXT_PUBLIC_BUSINESS_MAP_URL ||
   "https://www.google.com/maps/search/?api=1&query=Viraj+Jewellers+Lajpat+Nagar";
+export const BUSINESS_MAP_EMBED_URL =
+  process.env.NEXT_PUBLIC_BUSINESS_MAP_EMBED_URL ||
+  "https://www.google.com/maps?q=Viraj+Jewellers+Lajpat+Nagar+New+Delhi&output=embed";
 
 export const SOCIAL_IMAGE_PATH = "/images/cash-for-gold-lajpat-nagar.jpg";
 

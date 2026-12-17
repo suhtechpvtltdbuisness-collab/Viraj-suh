@@ -6,7 +6,7 @@ import {
   BUSINESS_ADDRESS,
   BUSINESS_EMAIL,
   BUSINESS_HOURS,
-  BUSINESS_MAP_URL,
+  BUSINESS_MAP_EMBED_URL,
   BUSINESS_PHONE_DISPLAY,
   telHref,
 } from "@/lib/site-config";
@@ -120,7 +120,7 @@ export default function LajpatNagarLocationPage() {
               </div>
               <div className="flex-1 h-64 md:h-auto">
                 <iframe
-                  src={`${BUSINESS_MAP_URL}&output=embed`}
+                  src={BUSINESS_MAP_EMBED_URL}
                   width="100%"
                   height="100%"
                   className="rounded border border-gray-200"

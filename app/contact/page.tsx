@@ -6,7 +6,7 @@ import {
   BUSINESS_EMAIL,
   BUSINESS_HOURS,
   BUSINESS_PHONE_DISPLAY,
-  BUSINESS_MAP_URL,
+  BUSINESS_MAP_EMBED_URL,
   telHref,
 } from "@/lib/site-config";
 
@@ -52,7 +52,7 @@ export default function ContactPage() {
           </div>
           <div className="h-80 w-full overflow-hidden rounded">
             <iframe
-              src={`${BUSINESS_MAP_URL}&output=embed`}
+              src={BUSINESS_MAP_EMBED_URL}
               width="100%"
               height="100%"
               loading="lazy"
