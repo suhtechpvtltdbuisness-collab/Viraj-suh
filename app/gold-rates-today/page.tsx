@@ -15,11 +15,11 @@ export default function GoldRatesTodayPage() {
   const [loading, setLoading] = useState(true);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [rateSource, setRateSource] = useState("Indian market rates");
-  const today = new Date().toLocaleDateString("en-IN", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+  // Set after mount: the server's date can differ from the visitor's.
+  const [today, setToday] = useState("");
+  useEffect(() => {
+    setToday(new Date().toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" }));
+  }, []);
 
   // Fetch live gold prices from Gold-API in INR
   const fetchLiveGoldPrices = async () => {
@@ -82,7 +82,9 @@ export default function GoldRatesTodayPage() {
           });
         }
         setRateSource(
-          data.source === "IBJA"
+          data.source === "store"
+            ? "Store rate • excl. GST"
+            : data.source === "IBJA"
             ? `IBJA ${data.session ?? ""} rate${data.rateDate ? ` (${data.rateDate})` : ""} • excl. GST`
             : "International spot rate (IBJA unavailable)",
         );
@@ -120,9 +122,12 @@ export default function GoldRatesTodayPage() {
     "@type": "Dataset",
     name: "Gold Rates Today - Lajpat Nagar",
     description: "Live gold rate per gram for 24K/22K in Lajpat Nagar, Delhi",
-    dateModified: new Date().toISOString(),
+    // Added after rates load: a render-time clock differs between server and browser.
+    ...(lastUpdated && {
+      dateModified: lastUpdated.toISOString(),
+      temporalCoverage: lastUpdated.toISOString().split("T")[0],
+    }),
     creator: { "@type": "Organization", name: "Viraj Jewellers" },
-    temporalCoverage: new Date().toISOString().split("T")[0],
     about: {
       "@type": "Product",
       name: "Gold",
@@ -252,9 +257,11 @@ export default function GoldRatesTodayPage() {
             {/* Disclaimer */}
             <div className="mt-6 p-4 bg-amber-50 rounded-lg border border-amber-200">
               <p className="text-xs text-gray-600 text-center">
-                Rates are IBJA (India Bullion and Jewellers Association)
-                benchmark rates, excluding GST and making charges. Final rates
-                determined after purity testing. Auto-refreshes every 5 minutes.
+                {rateSource.startsWith("Store")
+                  ? "Rates are set by the store"
+                  : "Rates are IBJA (India Bullion and Jewellers Association) benchmark rates"}
+                , excluding GST and making charges. Final rates determined after
+                purity testing. Auto-refreshes every 5 minutes.
               </p>
             </div>
           </div>

@@ -68,6 +68,7 @@ export default function SellGoldPage() {
     "10k": { rate: 2580, purity: 41.7 },
   });
   const [pricesLoading, setPricesLoading] = useState(true);
+  const [isStoreRate, setIsStoreRate] = useState(false);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
 
   // Fetch live gold prices directly from Gold-API in INR
@@ -120,6 +121,7 @@ export default function SellGoldPage() {
         };
 
         setGoldRates(newRates);
+        setIsStoreRate(data.source === "store");
         setLastUpdated(new Date());
 
         // Update current price in form if gold type is selected
@@ -334,7 +336,7 @@ export default function SellGoldPage() {
                     } animate-pulse`}
                   ></span>
                   <span className="text-sm text-gray-600">
-                    {pricesLoading ? "Updating..." : "IBJA Indian market rates • excl. GST"}
+                    {pricesLoading ? "Updating..." : `${isStoreRate ? "Store rates" : "IBJA Indian market rates"} • excl. GST`}
                   </span>
                 </div>
 
@@ -606,7 +608,7 @@ export default function SellGoldPage() {
                   <TrendingUp className="h-12 w-12 text-yellow-500 mx-auto mb-4" />
                   <h3 className="font-bold text-lg mb-2">Live Market Rates</h3>
                   <p className="text-gray-600 text-sm">
-                    IBJA benchmark rates, refreshed automatically
+                    {isStoreRate ? "Store rates, set by our team" : "IBJA benchmark rates, refreshed automatically"}
                   </p>
                 </CardContent>
               </Card>

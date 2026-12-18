@@ -5,7 +5,7 @@ const CACHE_TTL_MS = 10 * 60 * 1000;
 const FETCH_TIMEOUT_MS = 8000;
 
 export type GoldRatesResponse = {
-  source: "IBJA" | "spot";
+  source: "IBJA" | "spot" | "store";
   session: "AM" | "PM" | null;
   /** IBJA rate date as DD/MM/YYYY, when known. */
   rateDate: string | null;

@@ -1,13 +1,6 @@
 import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
-import {
-  BUSINESS_ADDRESS,
-  BUSINESS_EMAIL,
-  BUSINESS_HOURS,
-  BUSINESS_PHONE_DISPLAY,
-  mailHref,
-  telHref,
-} from "@/lib/site-config";
+import { getBusiness } from "@/lib/business";
 
 const serviceLinks = [
   { name: "All services", href: "/services" },
@@ -26,7 +19,8 @@ const policyLinks = [
   { name: "Refund Policy", href: "/refund-policy" },
 ];
 
-export default function Footer() {
+export default async function Footer() {
+  const business = await getBusiness();
   return (
     <footer className="bg-gradient-to-br from-gray-900 to-gray-800 text-white">
       <div className="container mx-auto px-4 py-14">
@@ -78,19 +72,19 @@ export default function Footer() {
             <address className="space-y-4 not-italic text-gray-300">
               <p className="flex items-start gap-3">
                 <MapPin className="mt-1 h-5 w-5 shrink-0 text-amber-500" aria-hidden="true" />
-                <span>{BUSINESS_ADDRESS}</span>
+                <span>{business.address}</span>
               </p>
               <p className="flex items-center gap-3">
                 <Phone className="h-5 w-5 shrink-0 text-amber-500" aria-hidden="true" />
-                <a href={telHref} className="hover:text-amber-300">{BUSINESS_PHONE_DISPLAY}</a>
+                <a href={business.telHref} className="hover:text-amber-300">{business.phoneDisplay}</a>
               </p>
               <p className="flex items-center gap-3">
                 <Mail className="h-5 w-5 shrink-0 text-amber-500" aria-hidden="true" />
-                <a href={mailHref} className="break-all hover:text-amber-300">{BUSINESS_EMAIL}</a>
+                <a href={business.mailHref} className="break-all hover:text-amber-300">{business.email}</a>
               </p>
               <p className="flex items-start gap-3">
                 <Clock className="mt-1 h-5 w-5 shrink-0 text-amber-500" aria-hidden="true" />
-                <span>{BUSINESS_HOURS}</span>
+                <span>{business.hours}</span>
               </p>
             </address>
           </div>

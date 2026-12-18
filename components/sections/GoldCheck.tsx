@@ -8,7 +8,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { CheckCircle, Gem, Scale } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useGoldRate24k } from '@/hooks/use-gold-rate';
 import { toast } from 'sonner';
 import { trackGoldCheck } from '@/lib/analytics';
 
@@ -39,7 +40,14 @@ export default function GoldCheck() {
   });
   const [result, setResult] = useState<GoldCheckResult | null>(null);
   const [loading, setLoading] = useState(false);
-  const [currentGoldPrice] = useState(6500); // Fallback price per gram; live pricing is confirmed separately.
+  const currentGoldPrice = useGoldRate24k();
+
+  // The server applies purity itself, so the price field holds the 24K rate.
+  useEffect(() => {
+    if (currentGoldPrice) {
+      setFormData(prev => (prev.currentPrice ? prev : { ...prev, currentPrice: String(currentGoldPrice) }));
+    }
+  }, [currentGoldPrice]);
 
   const goldTypes = [
     { value: '24k', label: '24 Karat (Pure Gold)', purity: 99.9 },
@@ -59,7 +67,6 @@ export default function GoldCheck() {
         setFormData(prev => ({
           ...prev,
           purity: selectedType.purity.toString(),
-          currentPrice: Math.round(currentGoldPrice * (selectedType.purity / 99.9)).toString(),
         }));
       }
     }
@@ -108,7 +115,7 @@ export default function GoldCheck() {
       goldType: '',
       weight: '',
       purity: '',
-      currentPrice: ''
+      currentPrice: currentGoldPrice ? String(currentGoldPrice) : ''
     });
     setResult(null);
   };
@@ -228,7 +235,7 @@ export default function GoldCheck() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="currentPrice">Current Gold Price (₹/gram)</Label>
+                    <Label htmlFor="currentPrice">24K Gold Price (₹/gram)</Label>
                     <Input
                       id="currentPrice"
                       type="number"
@@ -238,7 +245,7 @@ export default function GoldCheck() {
                       required
                     />
                     <p className="text-sm text-gray-500">
-                      Current market price: ₹{currentGoldPrice.toLocaleString()}/gram
+                      {currentGoldPrice ? `Today's 24K rate: ₹${currentGoldPrice.toLocaleString('en-IN')}/gram` : 'Loading today’s rate…'}
                     </p>
                   </div>
                 </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useGoldRate24k } from "@/hooks/use-gold-rate";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -44,7 +45,7 @@ export default function LoanCalculatorPage() {
     customerEmail: "",
     goldWeight: "",
     goldPurity: "22",
-    currentGoldPrice: "6500",
+    currentGoldPrice: "",
     loanAmount: "",
     interestRate: "12",
     tenureMonths: "12",
@@ -54,12 +55,12 @@ export default function LoanCalculatorPage() {
   const [goldValue, setGoldValue] = useState(0);
   const [maxLoanAmount, setMaxLoanAmount] = useState(0);
 
-  // Gold rates
-  const goldRates = {
-    "24": 6500,
-    "22": 6200,
-    "18": 4650,
-  };
+  const liveRate = useGoldRate24k();
+  useEffect(() => {
+    if (liveRate) {
+      setFormData((prev) => (prev.currentGoldPrice ? prev : { ...prev, currentGoldPrice: String(liveRate) }));
+    }
+  }, [liveRate]);
 
   const calculateValues = useCallback(() => {
     if (
@@ -138,7 +139,7 @@ export default function LoanCalculatorPage() {
       customerEmail: "",
       goldWeight: "",
       goldPurity: "22",
-      currentGoldPrice: "6500",
+      currentGoldPrice: liveRate ? String(liveRate) : "",
       loanAmount: "",
       interestRate: "12",
       tenureMonths: "12",
@@ -267,7 +268,7 @@ export default function LoanCalculatorPage() {
 
                   <div className="space-y-2">
                     <Label htmlFor="currentGoldPrice">
-                      Current Gold Price (₹/gram) *
+                      24K Gold Price (₹/gram) *
                     </Label>
                     <Input
                       id="currentGoldPrice"

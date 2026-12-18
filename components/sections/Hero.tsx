@@ -144,7 +144,9 @@ export default function Hero({ scrollY }: HeroProps) {
           });
         }
         setRateSource(
-          data.source === "IBJA"
+          data.source === "store"
+            ? "Store rate • excl. GST"
+            : data.source === "IBJA"
             ? `IBJA ${data.session ?? ""} rate${data.rateDate ? ` (${data.rateDate})` : ""} • excl. GST`
             : "International spot rate (IBJA unavailable)",
         );

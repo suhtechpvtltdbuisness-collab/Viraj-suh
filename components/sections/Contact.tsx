@@ -10,17 +10,10 @@ import { Building, Car, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { trackContactForm, trackPhoneClick } from '@/lib/analytics';
-import {
-  BUSINESS_ADDRESS,
-  BUSINESS_EMAIL,
-  BUSINESS_HOURS,
-  BUSINESS_MAP_URL,
-  BUSINESS_PHONE_DISPLAY,
-  mailHref,
-  telHref,
-} from '@/lib/site-config';
+import { useBusiness } from "@/components/SiteContent";
 
 export default function Contact() {
+  const business = useBusiness();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -37,19 +30,19 @@ export default function Contact() {
     {
       icon: <Phone className="h-6 w-6 text-amber-600" />,
       title: "Phone",
-      details: [BUSINESS_PHONE_DISPLAY],
+      details: [business.phoneDisplay],
       action: "Call Now"
     },
     {
       icon: <Mail className="h-6 w-6 text-amber-600" />,
       title: "Email",
-      details: [BUSINESS_EMAIL],
+      details: [business.email],
       action: "Send Email"
     },
     {
       icon: <MapPin className="h-6 w-6 text-amber-600" />,
       title: "Office Address",
-      details: [BUSINESS_ADDRESS],
+      details: [business.address],
       action: "Get Directions"
     }
   ];
@@ -59,7 +52,7 @@ export default function Contact() {
       icon: <Building className="h-8 w-8 text-amber-600" />,
       title: "Visit Our Office",
       description: "Come to our secure office location for jewelry evaluation and cash for gold processing.",
-      timing: BUSINESS_HOURS
+      timing: business.hours
     },
     {
       icon: <Car className="h-8 w-8 text-amber-600" />,
@@ -240,7 +233,7 @@ export default function Contact() {
                     className="flex-1 border-2 border-amber-500 text-amber-700 hover:bg-amber-500 hover:text-white font-bold py-3 rounded-full transition-all duration-300"
                     onClick={() => {
                       trackPhoneClick();
-                      window.location.href = telHref;
+                      window.location.href = business.telHref;
                     }}
                   >
                     Call for Instant Quote
@@ -271,11 +264,11 @@ export default function Contact() {
                           className="text-amber-600 hover:text-amber-700 p-0 h-auto font-semibold"
                           onClick={() => {
                             if (info.title === 'Phone') {
-                              window.location.href = telHref;
+                              window.location.href = business.telHref;
                             } else if (info.title === 'Email') {
-                              window.location.href = mailHref;
+                              window.location.href = business.mailHref;
                             } else if (info.title === 'Office Address') {
-                              window.open(BUSINESS_MAP_URL, '_blank', 'noopener,noreferrer');
+                              window.open(business.mapUrl, '_blank', 'noopener,noreferrer');
                             }
                           }}
                         >
@@ -319,9 +312,9 @@ export default function Contact() {
                 <p className="text-red-100 mb-4">Call to confirm current hours, service coverage, and the next available appointment.</p>
                 <Button
                   className="bg-white text-red-600 hover:bg-red-50 font-bold rounded-full"
-                  onClick={() => { window.location.href = telHref; }}
+                  onClick={() => { window.location.href = business.telHref; }}
                 >
-                  Call {BUSINESS_PHONE_DISPLAY}
+                  Call {business.phoneDisplay}
                 </Button>
               </CardContent>
             </Card>

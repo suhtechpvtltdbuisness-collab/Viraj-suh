@@ -2,29 +2,22 @@
 
 import { useEffect, useState } from 'react';
 import { TrendingUp, Shield, Clock, Award } from 'lucide-react';
+import { useSiteContent } from '@/components/SiteContent';
 
-const banners = [
+const bannerStyles = [
   {
-    title: 'Understand the Gold Evaluation',
-    subtitle: 'Ask about purity, weight, rate source, deductions, and payment',
     icon: <TrendingUp className="h-8 w-8" />,
     color: 'from-yellow-500 to-amber-600'
   },
   {
-    title: 'Ask About Doorstep Service',
-    subtitle: 'Confirm coverage, safety, appointment timing, and documents',
     icon: <Shield className="h-8 w-8" />,
     color: 'from-blue-500 to-indigo-600'
   },
   {
-    title: 'Review the Process Before You Decide',
-    subtitle: 'Request a clear explanation and written calculation',
     icon: <Clock className="h-8 w-8" />,
     color: 'from-green-500 to-emerald-600'
   },
   {
-    title: 'Prepare for Your Visit',
-    subtitle: 'Bring the documents requested by the team and ask questions',
     icon: <Award className="h-8 w-8" />,
     color: 'from-purple-500 to-pink-600'
   },
@@ -32,15 +25,18 @@ const banners = [
 
 export default function Banner() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const { banners: content } = useSiteContent();
+  const banners = content.items.map((item, i) => ({ ...item, ...bannerStyles[i % bannerStyles.length] }));
 
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % banners.length);
     }, 4000);
     return () => clearInterval(timer);
-  }, []);
+  }, [banners.length]);
 
-  const currentBanner = banners[currentIndex];
+  const currentBanner = banners[currentIndex % banners.length];
+  if (!currentBanner) return null;
 
   return (
     <section className="py-16 bg-gradient-to-r from-yellow-50 via-amber-50 to-orange-50 relative overflow-hidden">

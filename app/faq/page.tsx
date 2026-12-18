@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { getContent, jsonLdString } from "@/lib/content";
 
 export const metadata: Metadata = pageMetadata({
   title: "Gold Evaluation FAQ | Lajpat Nagar Delhi",
@@ -8,22 +9,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/faq",
 });
 
-const FAQ = [
-  {
-    q: "Where can I sell gold in Lajpat Nagar?",
-    a: "Use the contact page to confirm the current address, hours, appointment requirements, and available services before travelling.",
-  },
-  {
-    q: "How quickly do I get paid?",
-    a: "Payment timing and method depend on the agreed transaction and applicable verification requirements. Confirm the details before proceeding.",
-  },
-  {
-    q: "Do you buy damaged or old gold?",
-    a: "Ask the team whether the item can be evaluated and how condition, purity, weight, and non-metal components affect the calculation.",
-  },
-];
-
-export default function FAQPage() {
+export default async function FAQPage() {
+  const { items: FAQ } = await getContent("faq");
   const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -48,7 +35,7 @@ export default function FAQPage() {
         </ul>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdString(faqLd) }}
         />
       </section>
     </main>

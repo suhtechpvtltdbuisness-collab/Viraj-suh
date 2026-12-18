@@ -5,6 +5,7 @@ import Banner from "@/components/sections/Banner";
 import { scrollToSection } from "@/lib/utils";
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
+import { useBusiness } from "@/components/SiteContent";
 
 const About = dynamic(() => import("@/components/sections/About"));
 const Contact = dynamic(() => import("@/components/sections/Contact"));
@@ -17,6 +18,7 @@ const Testimonials = dynamic(() => import("@/components/sections/Testimonials"))
 
 export default function HomePage() {
   const [scrollY, setScrollY] = useState(0);
+  const business = useBusiness();
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
@@ -68,7 +70,7 @@ export default function HomePage() {
         <h2 id="map-heading" className="sr-only">Find Viraj Jewellers</h2>
         <div className="h-80 w-full overflow-hidden rounded border">
           <iframe
-            src="https://www.google.com/maps?q=Viraj+Jewellers+Lajpat+Nagar&output=embed"
+            src={business.mapEmbedUrl}
             width="100%"
             height="100%"
             loading="lazy"

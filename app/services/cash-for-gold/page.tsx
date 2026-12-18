@@ -2,14 +2,7 @@ import type { Metadata } from "next";
 import { MapPin, Clock, CheckCircle, Phone } from "lucide-react";
 import { pageMetadata, faqJsonLd } from "@/lib/seo";
 import LocalBusinessJsonLd from "@/components/seo/LocalBusinessJsonLd";
-import {
-  BUSINESS_ADDRESS,
-  BUSINESS_EMAIL,
-  BUSINESS_HOURS,
-  BUSINESS_PHONE_DISPLAY,
-  BUSINESS_MAP_EMBED_URL,
-  telHref,
-} from "@/lib/site-config";
+import { getBusiness } from "@/lib/business";
 
 export const metadata: Metadata = pageMetadata({
   title: "Cash for Gold in Lajpat Nagar, Delhi | Transparent Evaluation",
@@ -18,7 +11,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/services/cash-for-gold",
 });
 
-export default function CashForGoldPage() {
+export default async function CashForGoldPage() {
+  const business = await getBusiness();
   const benefits = [
     "Ask for the current rate source and written calculation",
     "Review purity and weight before accepting a quote",
@@ -54,7 +48,7 @@ export default function CashForGoldPage() {
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a href="/contact" className="rounded bg-yellow-600 px-5 py-3 text-white font-medium hover:bg-yellow-700">Get Instant Cash Quote</a>
-          <a href={telHref} className="rounded border border-yellow-600 px-5 py-3 font-medium hover:bg-yellow-50">Call: {BUSINESS_PHONE_DISPLAY}</a>
+          <a href={business.telHref} className="rounded border border-yellow-600 px-5 py-3 font-medium hover:bg-yellow-50">Call: {business.phoneDisplay}</a>
           <a href="/services/sell-gold-lajpat-nagar" className="rounded border px-5 py-3 hover:bg-gray-50">Sell Gold Lajpat Nagar</a>
           <a href="/best-gold-buyer-lajpat-nagar" className="rounded border px-5 py-3 hover:bg-gray-50">Best Gold Buyer in Lajpat Nagar</a>
         </div>
@@ -125,27 +119,27 @@ export default function CashForGoldPage() {
                   <MapPin className="h-6 w-6 text-yellow-600 flex-shrink-0 mt-1" />
                   <div>
                     <h3 className="font-semibold">Our Location</h3>
-                    <p className="text-gray-700">{BUSINESS_ADDRESS}</p>
+                    <p className="text-gray-700">{business.address}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Clock className="h-6 w-6 text-yellow-600 flex-shrink-0 mt-1" />
                   <div>
                     <h3 className="font-semibold">Business Hours</h3>
-                    <p className="text-gray-700">{BUSINESS_HOURS}</p>
+                    <p className="text-gray-700">{business.hours}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Phone className="h-6 w-6 text-yellow-600 flex-shrink-0 mt-1" />
                   <div>
                     <h3 className="font-semibold">Contact Us</h3>
-                    <p className="text-gray-700">Phone: {BUSINESS_PHONE_DISPLAY}<br />Email: {BUSINESS_EMAIL}</p>
+                    <p className="text-gray-700">Phone: {business.phoneDisplay}<br />Email: {business.email}</p>
                   </div>
                 </div>
               </div>
               <div className="flex-1 h-64 md:h-auto">
                 <iframe
-                  src={BUSINESS_MAP_EMBED_URL}
+                  src={business.mapEmbedUrl}
                   width="100%"
                   height="100%"
                   className="rounded border border-gray-200"

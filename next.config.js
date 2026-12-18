@@ -21,12 +21,13 @@ const nextConfig = {
   compress: true,
   trailingSlash: false,
   async redirects() {
+    // The admin panel is a separate app; send /admin to wherever it runs.
+    const adminUrl =
+      process.env.ADMIN_URL ||
+      (process.env.NODE_ENV === "development" ? "http://localhost:3001" : "");
+
     return [
-      {
-        source: "/News",
-        destination: "/news",
-        permanent: true,
-      },
+      ...(adminUrl ? [{ source: "/admin", destination: adminUrl, permanent: false }] : []),
     ];
   },
   async headers() {

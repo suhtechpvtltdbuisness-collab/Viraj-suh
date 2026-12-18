@@ -1,8 +1,8 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { BUSINESS_PHONE, BUSINESS_PHONE_DISPLAY } from "@/lib/site-config";
 import { trackWhatsAppClick } from "@/lib/analytics";
+import { useBusiness } from "@/components/SiteContent";
 
 function WhatsAppIcon() {
   return (
@@ -18,9 +18,10 @@ function WhatsAppIcon() {
 }
 
 export default function FloatingActions() {
+  const business = useBusiness();
   const openWhatsApp = () => {
     trackWhatsAppClick();
-    const phoneNumber = BUSINESS_PHONE.replace(/\D/g, "");
+    const phoneNumber = business.phone.replace(/\D/g, "");
     const message = encodeURIComponent(
       "Hi! I would like to know more about your gold evaluation services.",
     );
@@ -32,7 +33,7 @@ export default function FloatingActions() {
       type="button"
       onClick={openWhatsApp}
       className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105 hover:bg-green-700 sm:bottom-6 sm:right-6"
-      aria-label={`Chat with Viraj Jewellers on WhatsApp at ${BUSINESS_PHONE_DISPLAY}`}
+      aria-label={`Chat with Viraj Jewellers on WhatsApp at ${business.phoneDisplay}`}
       title="Chat on WhatsApp"
     >
       <WhatsAppIcon />

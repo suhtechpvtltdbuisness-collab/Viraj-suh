@@ -2,8 +2,11 @@
 
 import { Target, Eye, CheckCircle } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { useSiteContent } from "@/components/SiteContent";
 
 export default function About() {
+  const { about } = useSiteContent();
+
   return (
     <section
       className="py-20 bg-gradient-to-b from-amber-50 to-white"
@@ -17,27 +20,20 @@ export default function About() {
             </span>
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Viraj Jewellers helps customers understand their options when they
-            want to sell, exchange, or evaluate gold and other jewellery in
-            Delhi. The team can explain the evaluation steps, documents, and
-            available payment methods before a transaction is confirmed.
+            {about.intro}
           </p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
           <div className="space-y-6">
             <h3 className="text-3xl font-bold text-gray-800 font-playfair">
-              A clear evaluation process
+              {about.processTitle}
             </h3>
             <p className="text-gray-600 leading-relaxed text-lg">
-              The outcome for an item depends on factors such as purity, weight,
-              condition, item type, the rate source, and the payment terms. Ask
-              for these details before you approve an offer.
+              {about.processText1}
             </p>
             <p className="text-gray-600 leading-relaxed text-lg">
-              Customers can contact the team to confirm the current address,
-              opening hours, required identification, and whether an
-              appointment is needed.
+              {about.processText2}
             </p>
           </div>
           <div className="relative">
@@ -64,8 +60,7 @@ export default function About() {
                 <h3 className="text-2xl font-bold">Our Mission</h3>
               </div>
               <p className="text-amber-100 leading-relaxed text-lg">
-                To make each jewellery evaluation understandable, with clear
-                information about the item, valuation basis, and next steps.
+                {about.mission}
               </p>
             </CardContent>
           </Card>
@@ -77,8 +72,7 @@ export default function About() {
                 <h3 className="text-2xl font-bold">Our Vision</h3>
               </div>
               <p className="text-yellow-100 leading-relaxed text-lg">
-                To provide a straightforward local service that helps customers
-                make informed decisions about their gold and jewellery.
+                {about.vision}
               </p>
             </CardContent>
           </Card>

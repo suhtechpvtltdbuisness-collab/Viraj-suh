@@ -1,16 +1,9 @@
 import { absoluteUrl } from "@/lib/seo";
-import {
-  BUSINESS_ADDRESS,
-  BUSINESS_EMAIL,
-  BUSINESS_HOURS,
-  BUSINESS_MAP_URL,
-  BUSINESS_PHONE_DISPLAY,
-  SOCIAL_IMAGE_PATH,
-  SITE_NAME,
-  SITE_URL,
-} from "@/lib/site-config";
+import { SITE_NAME, SITE_URL, SOCIAL_IMAGE_PATH } from "@/lib/site-config";
+import { getBusiness } from "@/lib/business";
 
-export default function LocalBusinessJsonLd({ path = "/contact" }: { path?: string }) {
+export default async function LocalBusinessJsonLd({ path = "/contact" }: { path?: string }) {
+  const business = await getBusiness();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "JewelryStore",
@@ -18,17 +11,17 @@ export default function LocalBusinessJsonLd({ path = "/contact" }: { path?: stri
     name: SITE_NAME,
     url: absoluteUrl(path),
     image: absoluteUrl(SOCIAL_IMAGE_PATH),
-    hasMap: BUSINESS_MAP_URL,
-    telephone: BUSINESS_PHONE_DISPLAY,
-    email: BUSINESS_EMAIL,
+    hasMap: business.mapUrl,
+    telephone: business.phoneDisplay,
+    email: business.email,
     address: {
       "@type": "PostalAddress",
-      streetAddress: BUSINESS_ADDRESS,
+      streetAddress: business.address,
       addressLocality: "Lajpat Nagar",
       addressRegion: "Delhi",
       addressCountry: "IN",
     },
-    openingHours: BUSINESS_HOURS,
+    openingHours: business.hours,
   };
 
   return (

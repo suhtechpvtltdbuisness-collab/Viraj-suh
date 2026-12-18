@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
+import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = pageMetadata({
   title: "What to Check Before Selling Gold | Viraj Jewellers",
@@ -9,14 +10,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/testimonials",
 });
 
-const checks = [
-  ["Testing in your presence", "Ask whether you can observe the purity and weight checks and how the result is recorded."],
-  ["A complete calculation", "Confirm the rate source, purity, net weight, deductions, and final amount before approving the transaction."],
-  ["Clear documentation", "Request a receipt or agreement that identifies the items, payment method, and next steps."],
-  ["Time to decide", "You should be able to ask questions and compare the information without pressure to accept immediately."],
-];
-
-export default function TestimonialsPage() {
+export default async function TestimonialsPage() {
+  const { items: checks } = await getContent("testimonials");
   return (
     <main className="min-h-screen bg-white">
       <section className="mx-auto max-w-5xl px-4 py-12">
@@ -27,7 +22,7 @@ export default function TestimonialsPage() {
           evaluate the process and compare providers fairly.
         </p>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
-          {checks.map(([title, text]) => (
+          {checks.map(({ title, text }) => (
             <div key={title} className="rounded-lg border border-amber-200 bg-amber-50 p-6">
               <h2 className="text-xl font-semibold text-gray-900">{title}</h2>
               <p className="mt-3 leading-7 text-gray-700">{text}</p>

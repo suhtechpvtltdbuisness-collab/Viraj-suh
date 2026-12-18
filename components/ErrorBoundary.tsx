@@ -1,6 +1,7 @@
 "use client";
 
 import { Component, ReactNode } from "react";
+import { useBusiness } from '@/components/SiteContent';
 
 interface Props {
   children: ReactNode;
@@ -10,6 +11,15 @@ interface Props {
 interface State {
   hasError: boolean;
   error?: Error;
+}
+
+function CallLink() {
+  const business = useBusiness();
+  return (
+    <a href={business.telHref} className="text-amber-600 hover:text-amber-700 font-semibold">
+      {business.phoneDisplay}
+    </a>
+  );
 }
 
 export class ErrorBoundary extends Component<Props, State> {
@@ -70,12 +80,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 <p className="text-sm text-gray-500">
                   If the problem persists, please contact us:
                   <br />
-                  <a
-                    href="tel:+919810100561"
-                    className="text-amber-600 hover:text-amber-700 font-semibold"
-                  >
-                    +91-9810100561
-                  </a>
+                  <CallLink />
                 </p>
               </div>
             </div>

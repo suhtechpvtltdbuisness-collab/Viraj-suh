@@ -1,14 +1,7 @@
 import type { Metadata } from "next";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 import LocalBusinessJsonLd from "@/components/seo/LocalBusinessJsonLd";
-import {
-  BUSINESS_ADDRESS,
-  BUSINESS_EMAIL,
-  BUSINESS_HOURS,
-  BUSINESS_PHONE_DISPLAY,
-  BUSINESS_MAP_EMBED_URL,
-  telHref,
-} from "@/lib/site-config";
+import { getBusiness } from "@/lib/business";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact Viraj Jewellers | Gold Evaluation in Lajpat Nagar",
@@ -17,7 +10,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/contact",
 });
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const business = await getBusiness();
   const contactLd = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
@@ -39,20 +33,20 @@ export default function ContactPage() {
           <div>
             <div className="rounded border p-4">
               <h2 className="text-xl font-semibold">Viraj Jewellers</h2>
-              <p className="mt-2 text-gray-700">{BUSINESS_ADDRESS}</p>
-              <p className="mt-2 text-gray-700">{BUSINESS_HOURS}</p>
-              <a href={`mailto:${BUSINESS_EMAIL}`} className="mt-2 inline-block text-yellow-700 hover:underline">{BUSINESS_EMAIL}</a>
+              <p className="mt-2 text-gray-700">{business.address}</p>
+              <p className="mt-2 text-gray-700">{business.hours}</p>
+              <a href={`mailto:${business.email}`} className="mt-2 inline-block text-yellow-700 hover:underline">{business.email}</a>
               <a
-                href={telHref}
+                href={business.telHref}
                 className="mt-4 inline-block rounded bg-yellow-600 px-5 py-3 font-medium text-white hover:bg-yellow-700"
               >
-                Call Now: {BUSINESS_PHONE_DISPLAY}
+                Call Now: {business.phoneDisplay}
               </a>
             </div>
           </div>
           <div className="h-80 w-full overflow-hidden rounded">
             <iframe
-              src={BUSINESS_MAP_EMBED_URL}
+              src={business.mapEmbedUrl}
               width="100%"
               height="100%"
               loading="lazy"

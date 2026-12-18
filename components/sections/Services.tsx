@@ -5,14 +5,13 @@ import { Card, CardContent } from '@/components/ui/card';
 import { scrollToSection } from '@/lib/utils';
 import Link from 'next/link';
 import { Calculator, Clock, Coins, DollarSign, Gem, Home, Shield, TrendingUp } from 'lucide-react';
+import { useSiteContent } from '@/components/SiteContent';
 
 export default function Services() {
-  const services = [
+  const { services: content } = useSiteContent();
+  const serviceStyles = [
     {
       icon: <Coins className="h-12 w-12 text-yellow-600" />,
-      title: "Cash For Gold",
-      description: "Review the gold evaluation process, including purity, weight, rate basis, documents, and payment options.",
-      features: ["Purity and weight explained", "Rate basis to confirm", "Ask about deductions"],
       color: "from-yellow-500 to-amber-600",
       action: () => scrollToSection("loan-calculator")
     },
@@ -20,21 +19,19 @@ export default function Services() {
       icon: <div className="h-12 w-12 rounded-full bg-gradient-to-br from-gray-400 to-slate-500 flex items-center justify-center">
         <Coins className="h-8 w-8 text-white" />
       </div>,
-      title: "Cash For Silver",
-      description: "Understand how silver jewellery, coins, and other items may be assessed before you decide whether to proceed.",
-      features: ["Confirm evaluation timing", "Rate basis explained", "Ask about item handling"],
       color: "from-gray-400 to-slate-600",
       action: () => scrollToSection("contact")
     },
     {
       icon: <Gem className="h-12 w-12 text-amber-600" />,
-      title: "Cash For Diamond",
-      description: "Review diamond documentation, the 4Cs, condition, market demand, and payment terms with the team.",
-      features: ["4Cs and documents", "Condition considered", "Confirm payment terms"],
       color: "from-amber-500 to-yellow-600",
       action: () => scrollToSection("contact")
     }
   ];
+
+  const services = content.items
+    .slice(0, serviceStyles.length)
+    .map((item, i) => ({ ...item, ...serviceStyles[i] }));
 
   const additionalServices = [
     {

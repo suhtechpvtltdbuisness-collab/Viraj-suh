@@ -9,7 +9,13 @@ import FloatingActions from "@/components/sections/FloatingActions";
 import { Toaster } from "@/components/ui/sonner";
 import { absoluteUrl } from "@/lib/seo";
 import { SITE_NAME, SITE_URL } from "@/lib/site-config";
+import { SiteContentProvider } from "@/components/SiteContent";
+import { getBusiness } from "@/lib/business";
+import { getContent } from "@/lib/content";
 import "./globals.css";
+
+// Re-read admin panel content at most once a minute.
+export const revalidate = 60;
 
 const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 const bingSiteVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
@@ -37,6 +43,8 @@ export const metadata: Metadata = {
   description:
     "Learn how Viraj Jewellers evaluates gold in Lajpat Nagar, Delhi, including purity testing, rate estimates, documents, and ways to contact the store.",
   applicationName: SITE_NAME,
+  viewport: { width: "device-width", initialScale: 1 },
+  themeColor: "#f59e0b",
   authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
@@ -82,15 +90,17 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport = {
-  width: "device-width",
-  initialScale: 1,
-  themeColor: "#f59e0b",
-};
-
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const [business, banners, services, about, homeChecklist] = await Promise.all([
+    getBusiness(),
+    getContent("banners"),
+    getContent("services"),
+    getContent("about"),
+    getContent("homeChecklist"),
+  ]);
+
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -130,18 +140,20 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-yellow-600 focus:px-4 focus:py-2 focus:text-white"
-        >
-          Skip to main content
-        </a>
-        <Header />
-        <ErrorBoundary>
-          <main id="main-content">{children}</main>
-        </ErrorBoundary>
-        <Footer />
-        <FloatingActions />
+        <SiteContentProvider value={{ business, banners, services, about, homeChecklist }}>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-yellow-600 focus:px-4 focus:py-2 focus:text-white"
+          >
+            Skip to main content
+          </a>
+          <Header />
+          <ErrorBoundary>
+            <main id="main-content">{children}</main>
+          </ErrorBoundary>
+          <Footer />
+          <FloatingActions />
+        </SiteContentProvider>
         <Toaster />
       </body>
     </html>

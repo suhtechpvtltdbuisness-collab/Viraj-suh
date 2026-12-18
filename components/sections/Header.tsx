@@ -12,12 +12,8 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import {
-  BUSINESS_MAP_URL,
-  BUSINESS_PHONE_DISPLAY,
-  telHref,
-} from "@/lib/site-config";
 import { trackPhoneClick } from "@/lib/analytics";
+import { useBusiness } from "@/components/SiteContent";
 
 type NavItem = { name: string; href: string };
 
@@ -30,6 +26,7 @@ const navItems: NavItem[] = [
 ];
 
 export default function Header() {
+  const business = useBusiness();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [liveGoldPrice, setLiveGoldPrice] = useState("₹—");
   const [pricesLoading, setPricesLoading] = useState(false);
@@ -74,12 +71,12 @@ export default function Header() {
       <div className="bg-gradient-to-r from-yellow-400 via-amber-500 to-yellow-600 py-2 text-xs text-white sm:text-sm">
         <div className="container mx-auto flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4">
           <div className="flex items-center gap-3 text-[11px] sm:text-sm">
-            <a href={telHref} onClick={trackPhoneClick} className="flex items-center gap-1 hover:underline">
+            <a href={business.telHref} onClick={trackPhoneClick} className="flex items-center gap-1 hover:underline">
               <Phone className="h-4 w-4" aria-hidden="true" />
-              <span>{BUSINESS_PHONE_DISPLAY}</span>
+              <span>{business.phoneDisplay}</span>
             </a>
             <a
-              href={BUSINESS_MAP_URL}
+              href={business.mapUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden items-center gap-1 hover:underline md:flex"

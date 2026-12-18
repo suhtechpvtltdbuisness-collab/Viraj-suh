@@ -2,14 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import {
-  BUSINESS_ADDRESS,
-  BUSINESS_EMAIL,
-  BUSINESS_HOURS,
-  BUSINESS_MAP_EMBED_URL,
-  BUSINESS_PHONE_DISPLAY,
-  telHref,
-} from "@/lib/site-config";
-import {
   MapPin,
   Clock,
   Phone,
@@ -18,6 +10,7 @@ import {
   Shield,
   TrendingUp,
 } from "lucide-react";
+import { getBusiness } from "@/lib/business";
 
 export const metadata: Metadata = pageMetadata({
   title: "Diamond Buyers in Delhi | Expert Valuation | Viraj Jewellers",
@@ -26,7 +19,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/services/diamond-buyers",
 });
 
-export default function DiamondBuyersPage() {
+export default async function DiamondBuyersPage() {
+  const business = await getBusiness();
   const benefits = [
     "Evaluation explained using the 4Cs",
     "Bring certificates and purchase documents if available",
@@ -92,11 +86,11 @@ export default function DiamondBuyersPage() {
           </p>
           <div className="flex flex-wrap gap-4">
             <a
-              href={telHref}
+              href={business.telHref}
               className="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition"
             >
               <Phone className="h-5 w-5" />
-              Call: {BUSINESS_PHONE_DISPLAY}
+              Call: {business.phoneDisplay}
             </a>
             <a
               href="/contact"
@@ -357,11 +351,11 @@ export default function DiamondBuyersPage() {
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <a
-              href={telHref}
+              href={business.telHref}
               className="inline-flex items-center gap-2 bg-white text-blue-700 px-8 py-4 rounded-lg font-bold hover:bg-gray-100 transition text-lg"
             >
               <Phone className="h-6 w-6" />
-              Call: {BUSINESS_PHONE_DISPLAY}
+              Call: {business.phoneDisplay}
             </a>
             <a
               href="/contact"
@@ -388,7 +382,7 @@ export default function DiamondBuyersPage() {
                     Address
                   </h3>
                   <p className="text-gray-700">
-                    {BUSINESS_ADDRESS}
+                    {business.address}
                   </p>
                 </div>
               </div>
@@ -399,7 +393,7 @@ export default function DiamondBuyersPage() {
                     Business Hours
                   </h3>
                   <p className="text-gray-700">
-                    {BUSINESS_HOURS}
+                    {business.hours}
                   </p>
                 </div>
               </div>
@@ -410,16 +404,16 @@ export default function DiamondBuyersPage() {
                     Contact
                   </h3>
                   <p className="text-gray-700">
-                    Phone: {BUSINESS_PHONE_DISPLAY}
+                    Phone: {business.phoneDisplay}
                     <br />
-                    Email: {BUSINESS_EMAIL}
+                    Email: {business.email}
                   </p>
                 </div>
               </div>
             </div>
             <div className="h-96 rounded-xl overflow-hidden shadow-lg">
               <iframe
-                src={BUSINESS_MAP_EMBED_URL}
+                src={business.mapEmbedUrl}
                 width="100%"
                 height="100%"
                 loading="lazy"

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
+import { getContent, jsonLdString } from "@/lib/content";
 
 export const metadata: Metadata = pageMetadata({
   title: "Gold-Selling Guides for Delhi | Viraj Jewellers Blog",
@@ -9,20 +10,9 @@ export const metadata: Metadata = pageMetadata({
   path: "/blog",
 });
 
-const posts = [
-  { slug: "how-to-get-best-price-for-gold-in-delhi", title: "How to Get Best Price for Gold in Delhi" },
-  { slug: "why-choose-lajpat-nagar-for-gold-selling", title: "Why Choose Lajpat Nagar for Gold Selling" },
-  { slug: "gold-rate-per-gram-delhi-guide", title: "Gold Rate per Gram: Delhi Guide" },
-  { slug: "cash-for-gold-near-me-tips", title: "Cash for Gold Near Me: Tips" },
-  { slug: "how-to-sell-old-gold-in-delhi", title: "How to Sell Old Gold in Delhi" },
-  { slug: "instant-cash-for-silver-delhi", title: "Instant Cash for Silver in Delhi" },
-  { slug: "diamond-buyers-delhi-checklist", title: "Diamond Buyers in Delhi: Checklist" },
-  { slug: "release-pledged-gold-process", title: "Release Pledged Gold: Step-by-Step" },
-  { slug: "avoid-common-mistakes-when-selling-gold", title: "Avoid Common Mistakes When Selling Gold" },
-  { slug: "how-to-choose-gold-buyer-in-delhi", title: "How to Choose a Gold Buyer in Delhi" },
-];
-
-export default function BlogIndexPage() {
+export default async function BlogIndexPage() {
+  const { items } = await getContent("blog");
+  const posts = items.filter((post) => post.published);
   const collectionLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -52,7 +42,7 @@ export default function BlogIndexPage() {
             </li>
           ))}
         </ul>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(collectionLd) }} />
       </section>
     </main>
   );

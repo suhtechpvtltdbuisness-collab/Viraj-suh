@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
+import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = pageMetadata({
   title: "Gold Market and Business Updates | Viraj Jewellers",
@@ -9,22 +10,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/news",
 });
 
-const updates = [
-  {
-    title: "How to Check a Gold-Buying Quote",
-    summary:
-      "Before accepting an evaluation, ask how purity, weight, rate source, deductions, and payment are recorded.",
-    date: "2026-07-23",
-  },
-  {
-    title: "Questions to Ask Before Selling Gold",
-    summary:
-      "A clear written quote and an observable testing process help you understand the final amount before you decide.",
-    date: "2026-07-23",
-  },
-];
-
-export default function NewsPage() {
+export default async function NewsPage() {
+  const { items: updates } = await getContent("news");
   return (
     <main className="min-h-screen bg-white">
       <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6">

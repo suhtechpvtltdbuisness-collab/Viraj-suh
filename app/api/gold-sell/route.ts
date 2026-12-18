@@ -31,9 +31,8 @@ export async function POST(request: NextRequest) {
       customerAddress,
     } = parsed.data;
 
-    // Calculate gold value
-    const purityMultiplier = purity / 100;
-    const goldValue = weight * purityMultiplier * currentPrice;
+    // currentPrice is already the rate for the chosen karat.
+    const goldValue = weight * currentPrice;
 
     // Generate unique transaction ID
     const transactionId = `GS-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;

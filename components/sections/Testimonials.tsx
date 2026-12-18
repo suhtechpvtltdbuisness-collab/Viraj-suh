@@ -3,22 +3,11 @@
 import Link from "next/link";
 import { CheckCircle, Quote } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { useSiteContent } from "@/components/SiteContent";
 
 export default function Testimonials() {
-  const evaluationPoints = [
-    {
-      title: "Ask how the value is calculated",
-      text: "A useful evaluation should explain purity, weight, the rate source, and any deductions in language you can follow.",
-    },
-    {
-      title: "Confirm documents and payment",
-      text: "Before agreeing, confirm the identification required, receipt or agreement, and whether payment is by cash, UPI, or bank transfer.",
-    },
-    {
-      title: "Review the next step",
-      text: "If you need time to decide, ask whether the quoted value is time-limited and keep the transaction details for your records.",
-    },
-  ];
+  const { homeChecklist } = useSiteContent();
+  const evaluationPoints = homeChecklist.items;
 
   return (
     <section className="py-20 bg-gradient-to-b from-white to-amber-50">
