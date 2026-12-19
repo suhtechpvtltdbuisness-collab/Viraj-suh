@@ -160,7 +160,7 @@ export default async function CashForGoldPage() {
       </section>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(faqs)) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(faqs), (_, v) => tx(v)) }}
       />
       <LocalBusinessJsonLd path="/services/cash-for-gold" />
     </main>

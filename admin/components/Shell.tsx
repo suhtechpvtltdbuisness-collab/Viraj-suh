@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  BookOpen, Building2, Calculator, ChevronRight, Coins, ExternalLink, FileText, Gem, Home, IndianRupee,
+  BookOpen, Building2, Calculator, ChevronRight, Coins, ExternalLink, FileText, Gem, Globe, Home, IndianRupee,
   LayoutDashboard, LogOut, Mail, Menu, Newspaper, Scale, Search, Truck, X,
 } from "lucide-react";
 import Link from "next/link";
@@ -19,13 +19,16 @@ const sectionIcon = (key: string, group: keyof typeof groupIcons) => (key === "n
 type Item = { href: string; label: string; group: string; icon: typeof Home; lead?: LeadType; hint?: string };
 
 const NAV: Item[] = [
-  { href: "/", label: "Dashboard", group: "Overview", icon: LayoutDashboard },
-  { href: "/rates", label: "Gold Rates", group: "Overview", icon: IndianRupee },
-  { href: "/page-text", label: "Page Text & Images", group: "Pages", icon: FileText },
+  { href: "/", label: "Home", group: "Overview", icon: LayoutDashboard },
+  { href: "/content", label: "Edit website", group: "Overview", icon: Globe },
+  { href: "/rates", label: "Gold rates", group: "Overview", icon: IndianRupee },
+  { href: "/page-text", label: "Website text", group: "Pages", icon: FileText },
+  { href: "/page-text?tab=photos", label: "Photos", group: "Pages", icon: FileText },
   ...LEAD_KEYS.map((key) => ({ href: `/leads/${key}`, label: LEAD_TYPES[key].label, group: "Customers", icon: leadIcons[key], lead: key })),
   ...Object.entries(SECTIONS).map(([key, s]) => ({ href: `/content/${key}`, label: s.title, group: s.group, icon: sectionIcon(key, s.group) })),
 ];
-const GROUPS = ["Overview", "Customers", "Home page", "Pages", "Business", "Legal"];
+// The sidebar stays short; website sections are reached through "Edit website" or search.
+const GROUPS = ["Overview", "Customers"];
 
 type Counts = Partial<Record<LeadType, { open: number; total: number }>>;
 
@@ -96,9 +99,9 @@ function Frame({ children, websiteUrl }: { children: React.ReactNode; websiteUrl
         <nav className="flex-1 space-y-4 overflow-y-auto px-3 pb-4">
           {GROUPS.map((group) => (
             <div key={group}>
-              <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-widest text-gray-500">{group}</p>
+              {group === "Customers" && <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-widest text-gray-500">{group}</p>}
               {NAV.filter((i) => i.group === group).map(({ href, label, icon: Icon, lead }) => {
-                const active = pathname === href;
+                const active = pathname === href || (href === "/content" && /^\/(content|page-text)/.test(pathname));
                 const pending = lead && lead !== "checks" ? counts[lead]?.open : 0;
                 return (
                   <Link key={href} href={href} aria-current={active ? "page" : undefined}
@@ -121,7 +124,7 @@ function Frame({ children, websiteUrl }: { children: React.ReactNode; websiteUrl
         <button className="btn-ghost px-2 lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu"><Menu className="h-5 w-5" /></button>
         <button onClick={() => setPalette(true)} className="flex w-full max-w-md items-center gap-2 rounded-xl border border-amber-100 bg-amber-50/60 px-3 py-2 text-sm text-gray-500 hover:border-amber-300">
           <Search className="h-4 w-4" />
-          <span className="truncate">Search a customer or page</span>
+          <span className="truncate">Search a customer or setting</span>
           <kbd className="ml-auto hidden rounded border bg-white px-1.5 text-xs sm:block">⌘K</kbd>
         </button>
         <a href={websiteUrl} target="_blank" rel="noreferrer" className="btn-ghost ml-auto shrink-0">
@@ -166,7 +169,7 @@ function Palette({ close }: { close: () => void }) {
       <div role="dialog" aria-modal="true" aria-label="Search" className="w-full max-w-lg animate-rise overflow-hidden rounded-2xl bg-white shadow-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center gap-2 border-b px-4">
           <Search className="h-4 w-4 text-amber-600" />
-          <input autoFocus value={query} placeholder="Name, phone number or page…" className="w-full py-3 text-sm outline-none"
+          <input autoFocus value={query} placeholder="Name, phone number or setting…" className="w-full py-3 text-sm outline-none"
             onChange={(e) => { setQuery(e.target.value); setActive(0); }}
             onKeyDown={(e) => {
               if (e.key === "Escape") close();

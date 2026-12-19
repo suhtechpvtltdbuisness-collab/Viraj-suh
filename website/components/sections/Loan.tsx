@@ -123,12 +123,12 @@ export default function LoanCalculatorPage() {
       if (data.success) {
         trackLoanCalculation(parseFloat(formData.loanAmount));
         setResult(data.data);
-        toast.success("Loan calculation completed successfully!");
+        toast.success(tx("Loan calculation completed successfully!"));
       } else {
-        toast.error(data.error || "Failed to calculate loan");
+        toast.error(tx(data.error || "Failed to calculate loan"));
       }
     } catch (error: any) {
-      toast.error("Network error. Please try again.");
+      toast.error(tx("Network error. Please try again."));
     } finally {
       setLoading(false);
     }

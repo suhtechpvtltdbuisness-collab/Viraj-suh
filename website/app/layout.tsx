@@ -1,3 +1,4 @@
+import { getT } from "@/lib/text";
 import T from "@/components/T";
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
@@ -38,11 +39,13 @@ const playfair = Playfair_Display({
   weight: ["400", "700"],
 });
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const tx = await getT();
+  return {
   metadataBase: new URL(SITE_URL),
-  title: "Cash for Gold in Lajpat Nagar, Delhi | Viraj Jewellers",
+  title: tx("Cash for Gold in Lajpat Nagar, Delhi | Viraj Jewellers"),
   description:
-    "Learn how Viraj Jewellers evaluates gold in Lajpat Nagar, Delhi, including purity testing, rate estimates, documents, and ways to contact the store.",
+    tx("Learn how Viraj Jewellers evaluates gold in Lajpat Nagar, Delhi, including purity testing, rate estimates, documents, and ways to contact the store."),
   applicationName: SITE_NAME,
   viewport: { width: "device-width", initialScale: 1 },
   themeColor: "#f59e0b",
@@ -66,9 +69,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Cash for Gold in Lajpat Nagar, Delhi | Viraj Jewellers",
+    title: tx("Cash for Gold in Lajpat Nagar, Delhi | Viraj Jewellers"),
     description:
-      "Learn how Viraj Jewellers evaluates gold in Lajpat Nagar, Delhi, including purity testing, rate estimates, documents, and ways to contact the store.",
+      tx("Learn how Viraj Jewellers evaluates gold in Lajpat Nagar, Delhi, including purity testing, rate estimates, documents, and ways to contact the store."),
     type: "website",
     url: SITE_URL,
     siteName: SITE_NAME,
@@ -78,22 +81,24 @@ export const metadata: Metadata = {
         url: absoluteUrl("/images/cash-for-gold-lajpat-nagar.jpg"),
         width: 1200,
         height: 630,
-        alt: "Viraj Jewellers gold evaluation service",
+        alt: tx("Viraj Jewellers gold evaluation service"),
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cash for Gold in Lajpat Nagar, Delhi | Viraj Jewellers",
+    title: tx("Cash for Gold in Lajpat Nagar, Delhi | Viraj Jewellers"),
     description:
-      "Learn how Viraj Jewellers evaluates gold in Lajpat Nagar, Delhi.",
+      tx("Learn how Viraj Jewellers evaluates gold in Lajpat Nagar, Delhi."),
     images: [absoluteUrl("/images/cash-for-gold-lajpat-nagar.jpg")],
   },
 };
+}
 
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const tx = await getT();
   const [business, banners, services, about, homeChecklist, pages] = await Promise.all([
     getBusiness(),
     getContent("banners"),
@@ -140,9 +145,9 @@ export default async function RootLayout({
         <AnalyticsScripts />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData, (_, v) => tx(v)) }}
         />
-        <SiteContentProvider value={{ business, banners, services, about, homeChecklist, pages }}>
+        <SiteContentProvider value={{ business, banners, services, about, homeChecklist, pages: { text: pages.text.filter((e) => e.to !== e.from) } }}>
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-yellow-600 focus:px-4 focus:py-2 focus:text-white"

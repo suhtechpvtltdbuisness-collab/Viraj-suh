@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarClock, IndianRupee, MessageCircle } from "lucide-react";
+import { ArrowRight, CalendarClock, Image as ImageIcon, IndianRupee, MessageCircle, Newspaper, Type } from "lucide-react";
 import Link from "next/link";
 import { CountUp, TrendChart } from "@/components/Dashboard";
 import { requireAuth } from "@/lib/auth";
@@ -48,6 +48,20 @@ export default async function DashboardPage() {
         </p>
       </div>
 
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {[
+          { href: "/rates", icon: IndianRupee, label: "Change gold rate" },
+          { href: "/page-text", icon: Type, label: "Change website text" },
+          { href: "/page-text?tab=photos", icon: ImageIcon, label: "Change photos" },
+          { href: "/content/news", icon: Newspaper, label: "Add news" },
+        ].map(({ href, icon: Icon, label }) => (
+          <Link key={href} href={href} className="card flex items-center gap-3 p-4 font-semibold transition hover:border-amber-300 hover:shadow-md">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-700"><Icon className="h-5 w-5" /></span>
+            {label}
+          </Link>
+        ))}
+      </div>
+
       <Link href="/rates" className="gold-bar flex flex-wrap items-center gap-x-8 gap-y-2 rounded-2xl p-5 text-white shadow-lg shadow-amber-200">
         <span className="flex items-center gap-2 font-semibold">
           <IndianRupee className="h-5 w-5" />
@@ -78,8 +92,22 @@ export default async function DashboardPage() {
 
       <div className="grid gap-6 lg:grid-cols-3">
         <section className="card p-5 lg:col-span-2">
-          <h2 className="mb-1 font-display text-xl font-bold">Last 14 days</h2>
-          <TrendChart days={days} />
+          <h2 className="mb-3 font-display text-xl font-bold">Recent activity</h2>
+          {!recent.length && <p className="text-sm text-gray-500">Submissions from the website forms will appear here.</p>}
+          <ul className="divide-y divide-amber-50">
+            {recent.map((l) => (
+              <li key={l.id} className="flex items-center gap-3 py-2.5">
+                <Link href={`/leads/${l.type}?open=${l.id}`} className="min-w-0 flex-1 hover:text-amber-700">
+                  <p className="truncate font-medium">{l.data[l.def.nameKey]}</p>
+                  <p className="text-xs text-gray-500">{l.def.single} · {formatWhen(l.createdAt)}</p>
+                </Link>
+                <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold capitalize text-amber-800">{l.status}</span>
+                <a href={`https://wa.me/${whatsappNumber(String(l.data[l.def.phoneKey]))}`} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${l.data[l.def.nameKey]}`} className="btn-ghost px-2">
+                  <MessageCircle className="h-4 w-4 text-green-600" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="card p-5">
@@ -100,22 +128,8 @@ export default async function DashboardPage() {
       </div>
 
       <section className="card p-5">
-        <h2 className="mb-3 font-display text-xl font-bold">Recent activity</h2>
-        {!recent.length && <p className="text-sm text-gray-500">Submissions from the website forms will appear here.</p>}
-        <ul className="divide-y divide-amber-50">
-          {recent.map((l) => (
-            <li key={l.id} className="flex items-center gap-3 py-2.5">
-              <Link href={`/leads/${l.type}?open=${l.id}`} className="min-w-0 flex-1 hover:text-amber-700">
-                <p className="truncate font-medium">{l.data[l.def.nameKey]}</p>
-                <p className="text-xs text-gray-500">{l.def.single} · {formatWhen(l.createdAt)}</p>
-              </Link>
-              <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold capitalize text-amber-800">{l.status}</span>
-              <a href={`https://wa.me/${whatsappNumber(String(l.data[l.def.phoneKey]))}`} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${l.data[l.def.nameKey]}`} className="btn-ghost px-2">
-                <MessageCircle className="h-4 w-4 text-green-600" />
-              </a>
-            </li>
-          ))}
-        </ul>
+        <h2 className="mb-1 font-display text-xl font-bold">Last 14 days</h2>
+        <TrendChart days={days} />
       </section>
     </div>
   );

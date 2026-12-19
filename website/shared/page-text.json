@@ -31,7 +31,9 @@
    "Who is the best gold buyer in Lajpat Nagar?",
    "Compare testing, rate basis, deductions, payment timing, and written documentation before you proceed.",
    "How do you ensure best price?",
-   "Ask for the rate source, item calculation, deductions, and transaction documentation."
+   "Ask for the rate source, item calculation, deductions, and transaction documentation.",
+   "Compare the buyer's testing method, rate basis, documents, payment terms, and written calculation before choosing.",
+   "Ask how the item is tested, what rate source is used, whether deductions apply, and whether you receive written transaction details."
   ]
  },
  {
@@ -44,7 +46,8 @@
    "Review the relevant service page, then contact the team to confirm the current address, hours, required documents, and payment options.",
    "Contact and directions",
    "Browse services",
-   "Read FAQs"
+   "Read FAQs",
+   "Viraj Jewellers"
   ]
  },
  {
@@ -73,7 +76,8 @@
    "cash-for-gold service page",
    "or",
    "contact the team",
-   "to confirm the current location, hours, documents, and available payment options."
+   "to confirm the current location, hours, documents, and available payment options.",
+   "Viraj Jewellers"
   ]
  },
  {
@@ -89,7 +93,19 @@
    "Review the detailed evaluation and final quote.",
    "Confirm the payment method and written transaction record.",
    "Contact and directions",
-   "Cash for Gold"
+   "Cash for Gold",
+   "How to Sell Gold in Lajpat Nagar",
+   "A practical, step-by-step guide to prepare for a gold evaluation in Lajpat Nagar.",
+   "Gather Documents",
+   "Carry ID proof for KYC, any purchase bill if available.",
+   "Confirm the location",
+   "Use the contact page to confirm the current address, hours, and appointment requirements.",
+   "Ask about testing",
+   "Ask which purity and weight checks are used and whether they can be observed.",
+   "Review the quote",
+   "Review the rate source, purity, weight, deductions, and written calculation.",
+   "Confirm payment",
+   "Confirm the available payment method, timing, and transaction documentation before proceeding."
   ]
  },
  {
@@ -104,7 +120,8 @@
   "strings": [
    "Gold-Selling Guides for Delhi | Viraj Jewellers Blog",
    "Practical guides to gold rates, purity, documents, buyers, silver, diamonds, and selling gold in Delhi.",
-   "Blog"
+   "Blog",
+   "Gold-Selling Guides for Delhi"
   ]
  },
  {
@@ -123,7 +140,8 @@
    "Visit us for gold evaluation in Lajpat Nagar. Contact the team to confirm current rates, documents, and payment options before visiting.",
    "Viraj Jewellers",
    "Call Now:",
-   "Map showing Viraj Jewellers in Lajpat Nagar"
+   "Map showing Viraj Jewellers in Lajpat Nagar",
+   "Contact Viraj Jewellers"
   ]
  },
  {
@@ -161,7 +179,15 @@
    "Store",
    "Rates are set by the store",
    "Rates are IBJA (India Bullion and Jewellers Association) benchmark rates",
-   ", excluding GST and making charges. Final rates determined after purity testing. Auto-refreshes every 5 minutes."
+   ", excluding GST and making charges. Final rates determined after purity testing. Auto-refreshes every 5 minutes.",
+   "Indian market rates",
+   "Failed to fetch gold prices",
+   "Store rate • excl. GST",
+   "International spot rate (IBJA unavailable)",
+   "Live rates are temporarily unavailable",
+   "Gold Rates Today - Lajpat Nagar",
+   "Live gold rate per gram for 24K/22K in Lajpat Nagar, Delhi",
+   "Viraj Jewellers"
   ]
  },
  {
@@ -172,7 +198,9 @@
    "/images/cash-for-gold-lajpat-nagar.jpg",
    "Viraj Jewellers gold evaluation service",
    "Learn how Viraj Jewellers evaluates gold in Lajpat Nagar, Delhi.",
-   "Skip to main content"
+   "Skip to main content",
+   "Gold evaluation in Lajpat Nagar",
+   "Gold jewellery evaluation service in Lajpat Nagar, Delhi"
   ]
  },
  {
@@ -219,7 +247,10 @@
    "Phone:",
    "Email:",
    "Map showing Viraj Jewellers in Lajpat Nagar Delhi",
-   "Get Cash for Gold Today in Lajpat Nagar Delhi"
+   "Get Cash for Gold Today in Lajpat Nagar Delhi",
+   "Kalkaji",
+   "Govindpuri",
+   "Jangpura"
   ]
  },
  {
@@ -571,7 +602,15 @@
    "Start with the service that matches your item or question. Each guide explains what to confirm about testing, rates, documents, and payment.",
    "Need help choosing a service?",
    "Contact the team with the item type and your preferred location. Ask for the current hours, required identification, and whether an appointment is needed.",
-   "Contact and directions"
+   "Contact and directions",
+   "Cash for Gold",
+   "Sell Gold in Lajpat Nagar",
+   "Gold Buyer in Delhi",
+   "Old Gold Exchange",
+   "Silver Evaluation",
+   "Diamond Buyers",
+   "Release Pledged Gold",
+   "Doorstep Service"
   ]
  },
  {
@@ -646,7 +685,8 @@
   "file": "components/sections/Banner",
   "strings": [
    "Get Started Now",
-   "Contact Us"
+   "Contact Us",
+   "Go to banner"
   ]
  },
  {
@@ -689,7 +729,14 @@
    "Choose Your Service",
    "Need to speak with the team?",
    "Call to confirm current hours, service coverage, and the next available appointment.",
-   "Call"
+   "Call",
+   "Call Now",
+   "Send Email",
+   "Get Directions",
+   "Confirm appointment hours with the team",
+   "Contact form submitted successfully!",
+   "Failed to submit contact form",
+   "Network error. Please try again."
   ]
  },
  {
@@ -748,13 +795,18 @@
    "Quick Service",
    "Same-day service available",
    "Wide Coverage",
-   "Service available across the city"
+   "Service available across the city",
+   "Door-step service request submitted successfully!",
+   "Failed to submit service request",
+   "Network error. Please try again."
   ]
  },
  {
   "file": "components/sections/FloatingActions",
   "strings": [
-   "Chat on WhatsApp"
+   "Chat on WhatsApp",
+   "Hi! I would like to know more about your gold evaluation services.",
+   "Chat with Viraj Jewellers on WhatsApp at"
   ]
  },
  {
@@ -836,7 +888,11 @@
    "Reference estimate",
    "This calculator is an estimate, not a guaranteed offer.",
    "Market Rates",
-   "Updated with current market gold prices"
+   "Updated with current market gold prices",
+   "Gold check completed successfully!",
+   "Failed to process gold check",
+   "Network error. Please try again.",
+   "Today's 24K rate"
   ]
  },
  {
@@ -856,7 +912,10 @@
    "Viraj Jewellers logo",
    "Viraj Jewellers",
    "Gold evaluation in Delhi",
-   "Sell Gold"
+   "Sell Gold",
+   "Failed to fetch gold prices",
+   "Close menu",
+   "Open menu"
   ]
  },
  {
@@ -892,7 +951,25 @@
    "Rate basis",
    "Expected timing",
    "Clear process",
-   "Doorstep Service"
+   "Doorstep Service",
+   "✓ Rate basis to confirm • ✓ Reference valuation • ✓ Doorstep enquiries",
+   "Gold (24K)",
+   "Gold (22K)",
+   "Gold (18K)",
+   "Gold (14K)",
+   "Per gram prices",
+   "Failed to fetch gold prices",
+   "Silver (999)",
+   "Store rate • excl. GST",
+   "International spot rate (IBJA unavailable)",
+   "Live gold prices updated!",
+   "Using cached rates",
+   "Gold Jewelry Display",
+   "Updated",
+   "Confirm the rate and deductions",
+   "Confirm the expected timing",
+   "Review documents and payment terms",
+   "We come to you"
   ]
  },
  {
@@ -950,7 +1027,10 @@
    "• Processing fee of 1% + GST will be deducted from loan amount",
    "• Gold will be stored in our secure, insured vaults",
    "• Loan amount depends on gold purity and current market rates",
-   "• Early closure of loan is allowed with minimal charges"
+   "• Early closure of loan is allowed with minimal charges",
+   "Loan calculation completed successfully!",
+   "Failed to calculate loan",
+   "Network error. Please try again."
   ]
  },
  {
@@ -1007,7 +1087,14 @@
    "Store rates, set by our team",
    "IBJA benchmark rates, refreshed automatically",
    "100% Safe",
-   "Secure transactions with proper documentation"
+   "Secure transactions with proper documentation",
+   "Failed to fetch gold prices",
+   "Live gold prices updated!",
+   "Failed to update prices. Using default rates.",
+   "Gold selling request submitted successfully!",
+   "Failed to submit gold selling request",
+   "Network error. Please try again.",
+   "Updated"
   ]
  },
  {
@@ -1047,6 +1134,12 @@
   "file": "components/seo/Breadcrumbs",
   "strings": [
    "Breadcrumb"
+  ]
+ },
+ {
+  "file": "components/seo/LocalBusinessJsonLd",
+  "strings": [
+   "Lajpat Nagar"
   ]
  }
 ]

@@ -1,4 +1,4 @@
-// Uploaded images are kept in MongoDB, so no separate file storage is needed.
+// One record per uploaded image. Records created before ImageKit hold the bytes themselves.
 import mongoose from "mongoose";
 import connectDB from "./db";
 

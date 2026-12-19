@@ -48,12 +48,12 @@ export const SECTIONS: Record<Exclude<ContentKey, "rates" | "pages">, Section> =
       { key: "address", label: "Address", type: "textarea" },
       { key: "hours", label: "Opening hours", type: "text" },
       { key: "mapUrl", label: "Google Maps link", type: "url" },
-      { key: "mapEmbedUrl", label: "Google Maps embed link", type: "url", hint: "The https link that ends with output=embed" },
+      { key: "mapEmbedUrl", label: "Map shown on the website", type: "url", hint: "Ask your developer before changing. It ends with output=embed" },
     ],
   },
   banners: {
-    title: "Rotating Banner", group: "Home page", path: "/",
-    description: "Slides below the hero that change every few seconds.",
+    title: "Moving banner", group: "Home page", path: "/",
+    description: "Sliding messages on the home page that change every few seconds.",
     fields: cards("Slide", [
       { key: "title", label: "Title", type: "text" },
       { key: "subtitle", label: "Subtitle", type: "text" },
@@ -90,8 +90,8 @@ export const SECTIONS: Record<Exclude<ContentKey, "rates" | "pages">, Section> =
     description: "Write, edit, publish or hide gold-selling guides.",
     fields: cards("Post", [
       { key: "title", label: "Title", type: "text" },
-      { key: "slug", label: "URL slug", type: "text", hint: "Small letters, numbers and dashes. Changing it changes the page address." },
-      { key: "published", label: "Published", type: "toggle" },
+      { key: "slug", label: "Web address", type: "text", optional: true, hint: "Leave empty and it is made from the title. Changing it later breaks old links." },
+      { key: "published", label: "Show on website", type: "toggle" },
       { key: "description", label: "Short description", type: "textarea" },
       { key: "focus", label: "Key point", type: "textarea" },
       { key: "points", label: "What to check", type: "lines", hint: "One per line" },
@@ -167,9 +167,10 @@ export function cleanContent(key: SectionKey, input: unknown) {
   if (key === "blog") {
     const seen = new Set<string>();
     for (const post of data.items as { slug: string; title: string }[]) {
-      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(post.slug)) throw new Error(`"${post.title}": the URL slug may only use small letters, numbers and dashes`);
-      if (RESERVED_SLUGS.includes(post.slug)) throw new Error(`"${post.slug}" is used by a fixed page. Choose another slug.`);
-      if (seen.has(post.slug)) throw new Error(`Two posts use the slug "${post.slug}"`);
+      post.slug ||= post.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(post.slug)) throw new Error(`"${post.title}": the web address may only use small letters, numbers and dashes`);
+      if (RESERVED_SLUGS.includes(post.slug)) throw new Error(`"${post.slug}" is used by a fixed page. Choose another web address.`);
+      if (seen.has(post.slug)) throw new Error(`Two posts use the web address "${post.slug}"`);
       seen.add(post.slug);
     }
   }

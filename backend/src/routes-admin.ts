@@ -7,7 +7,8 @@ import connectDB from "./lib/db";
 import { contentCollection } from "./lib/content";
 import { getGoldRates } from "./lib/gold-rates";
 import { isLeadType, LEAD_TYPES } from "./lib/leads";
-import { detectImage, MAX_IMAGE_BYTES, mediaCollection } from "./lib/media";
+import { ImageKitError, saveImage } from "./lib/imagekit";
+import { detectImage, MAX_IMAGE_BYTES } from "./lib/media";
 
 const hash = (value: string) => createHash("sha256").update(value).digest();
 
@@ -161,6 +162,12 @@ admin.post("/media", express.raw({ type: () => true, limit: MAX_IMAGE_BYTES }), 
     res.status(400).json({ error: "Upload a JPG, PNG or WebP image" });
     return;
   }
-  const { insertedId } = await (await mediaCollection()).insertOne({ contentType, data: body, createdAt: new Date() });
-  res.json({ url: `/api/media/${insertedId}` });
+  const name = `viraj-${Date.now()}.${contentType.split("/")[1].replace("jpeg", "jpg")}`;
+  try {
+    res.json({ url: await saveImage(body, contentType, name) });
+  } catch (error) {
+    if (!(error instanceof ImageKitError)) throw error;
+    console.error(error.message);
+    res.status(502).json({ error: error.message });
+  }
 });

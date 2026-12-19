@@ -1,8 +1,10 @@
+import { getT } from "@/lib/text";
 import { absoluteUrl } from "@/lib/seo";
 import { SITE_NAME, SITE_URL, SOCIAL_IMAGE_PATH } from "@/lib/site-config";
 import { getBusiness } from "@/lib/business";
 
 export default async function LocalBusinessJsonLd({ path = "/contact" }: { path?: string }) {
+  const tx = await getT();
   const business = await getBusiness();
   const jsonLd = {
     "@context": "https://schema.org",
@@ -27,7 +29,7 @@ export default async function LocalBusinessJsonLd({ path = "/contact" }: { path?
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd, (_, v) => tx(v)) }}
     />
   );
 }

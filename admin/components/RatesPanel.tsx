@@ -2,12 +2,13 @@
 
 import { RefreshCw, Store, Wand2 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useCallback, useState, useTransition } from "react";
 import { saveRates } from "@/app/(panel)/actions";
 import type { GoldRatesResponse } from "../../backend/src/lib/gold-rates";
 import type { ContentMap } from "../../website/shared/content";
 import { formatValue, formatWhen } from "@/lib/leads";
 import { useToast } from "./Toast";
+import { useUnsavedGuard } from "./useUnsavedGuard";
 
 const ROWS = [
   { key: "price24k", market: "price_gram_24k", label: "Gold 24K" },
@@ -36,14 +37,16 @@ export default function RatesPanel({ saved, market }: { saved: ContentMap["rates
     setForm(next);
   };
 
-  const save = async () => {
+  const save = useCallback(async () => {
     setBusy(true);
     const result = await saveRates(form);
     setBusy(false);
     if (!result.ok) return toast(result.error, true);
     setStored(form);
     toast(form.enabled ? "Store rates published (website can take up to 5 minutes)" : "Website is using live market rates");
-  };
+  }, [form, toast]);
+
+  useUnsavedGuard(dirty, busy, save);
 
   const shown24 = form.enabled && form.price24k ? form.price24k : market?.price_gram_24k ?? 0;
 
@@ -55,7 +58,7 @@ export default function RatesPanel({ saved, market }: { saved: ContentMap["rates
           <p className="text-sm text-gray-500">Per gram, excluding GST. The website is showing <strong className="text-amber-700">{live ? "your store rates" : "live market rates"}</strong>.</p>
         </div>
         <button className="btn-ghost" onClick={() => startRefresh(() => router.refresh())}>
-          <RefreshCw className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`} />Refresh market
+          <RefreshCw className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`} />Get latest market rate
         </button>
       </div>
 
@@ -77,17 +80,17 @@ export default function RatesPanel({ saved, market }: { saved: ContentMap["rates
 
         <section className="card p-5">
           <label className="flex cursor-pointer items-center justify-between gap-3">
-            <span className="flex items-center gap-2 font-display text-xl font-bold"><Store className="h-5 w-5 text-amber-600" />Use my store rates</span>
+            <span className="flex items-center gap-2 font-display text-xl font-bold"><Store className="h-5 w-5 text-amber-600" />Set my own rates</span>
             <input type="checkbox" className="peer sr-only" checked={form.enabled} onChange={(e) => setForm({ ...form, enabled: e.target.checked })} />
             <span className="relative h-6 w-11 shrink-0 rounded-full bg-gray-300 transition after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition peer-checked:bg-amber-500 peer-checked:after:translate-x-5 peer-focus-visible:ring-4 peer-focus-visible:ring-amber-200" />
           </label>
-          <p className="mt-1 text-sm text-gray-500">Stays fixed until you change it or switch it off.</p>
+          <p className="mt-1 text-sm text-gray-500">Switch on, type your rates and press Save. Switch off to show market rates.</p>
 
           <div className="mt-4 flex items-end gap-2 rounded-xl bg-amber-50 p-3">
-            <label className="flex-1 text-xs font-medium text-gray-600">Market adjust %
+            <label className="flex-1 text-xs font-medium text-gray-600">Add or reduce % (optional)
               <input type="number" step="0.1" className="input mt-1" value={adjust} onChange={(e) => setAdjust(Number(e.target.value))} />
             </label>
-            <button className="btn-ghost" onClick={fill} disabled={!market}><Wand2 className="h-4 w-4" />Fill from market</button>
+            <button className="btn-ghost" onClick={fill} disabled={!market}><Wand2 className="h-4 w-4" />Copy market rate</button>
           </div>
 
           <div className="mt-4 grid grid-cols-2 gap-3">
@@ -99,7 +102,7 @@ export default function RatesPanel({ saved, market }: { saved: ContentMap["rates
             ))}
           </div>
           <p className="mt-2 text-xs text-gray-400">Blank 22K, 18K and 14K are worked out from 24K. Blank silver is hidden.</p>
-          <button className="btn-gold mt-4 w-full" disabled={!dirty || busy} onClick={save}>{busy ? "Saving…" : "Save & publish"}</button>
+          <button className="btn-gold mt-4 w-full" disabled={!dirty || busy} onClick={save}>{busy ? "Saving…" : "Save"}</button>
         </section>
       </div>
 

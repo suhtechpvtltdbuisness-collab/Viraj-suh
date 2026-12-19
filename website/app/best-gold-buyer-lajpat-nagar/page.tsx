@@ -14,7 +14,8 @@ export async function generateMetadata(): Promise<Metadata> {
 });
 }
 
-export default function BestGoldBuyerPage() {
+export default async function BestGoldBuyerPage() {
+  const tx = await getT();
   const pros = [
     "Ask whether purity testing can be observed",
     "Confirm the available payment methods and timing",
@@ -80,7 +81,7 @@ export default function BestGoldBuyerPage() {
           </div>
         </div>
 
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd, (_, v) => tx(v)) }} />
       </section>
     </main>
   );

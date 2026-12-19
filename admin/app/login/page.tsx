@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, EyeOff, Gem, Lock } from "lucide-react";
+import { Eye, EyeOff, Gem, Lock, Mail } from "lucide-react";
 import { useState } from "react";
 import { useFormState, useFormStatus } from "react-dom";
 import { login } from "./actions";
@@ -17,6 +17,8 @@ function Submit() {
 export default function LoginPage() {
   const [state, action] = useFormState(login, { error: "" });
   const [show, setShow] = useState(false);
+  // Controlled, so a failed attempt does not clear it.
+  const [email, setEmail] = useState("");
 
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-gray-900 via-gray-800 to-amber-950 p-4">
@@ -35,10 +37,18 @@ export default function LoginPage() {
           </div>
 
           <label className="block">
+            <span className="mb-1 block text-sm font-medium text-gray-700">Email</span>
+            <span className="relative block">
+              <Mail className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
+              <input name="email" type="email" className="input pl-9" value={email} onChange={(e) => setEmail(e.target.value)} autoFocus required autoComplete="username" />
+            </span>
+          </label>
+
+          <label className="block">
             <span className="mb-1 block text-sm font-medium text-gray-700">Password</span>
             <span className="relative block">
               <Lock className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
-              <input name="password" type={show ? "text" : "password"} className="input px-9" autoFocus required autoComplete="current-password" />
+              <input name="password" type={show ? "text" : "password"} className="input px-9" required autoComplete="current-password" />
               <button type="button" onClick={() => setShow(!show)} aria-label={show ? "Hide password" : "Show password"} className="absolute right-3 top-2.5 text-gray-400 hover:text-amber-600">
                 {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>

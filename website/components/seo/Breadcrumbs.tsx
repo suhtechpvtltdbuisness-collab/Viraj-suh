@@ -36,7 +36,7 @@ export default async function Breadcrumbs({ items }: { items: BreadcrumbItem[] }
       </nav>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd, (_, v) => tx(v)) }}
       />
     </>
   );

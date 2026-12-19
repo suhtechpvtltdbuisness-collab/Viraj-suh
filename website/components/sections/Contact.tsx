@@ -85,7 +85,7 @@ export default function Contact() {
 
       if (data.success) {
         trackContactForm(formData.inquiryType);
-        toast.success('Contact form submitted successfully!');
+        toast.success(tx('Contact form submitted successfully!'));
         setFormData({
           name: '',
           email: '',
@@ -97,10 +97,10 @@ export default function Contact() {
         });
         setConsent(false);
       } else {
-        toast.error(data.error || 'Failed to submit contact form');
+        toast.error(tx(data.error || 'Failed to submit contact form'));
       }
     } catch (error: any) {
-      toast.error('Network error. Please try again.');
+      toast.error(tx('Network error. Please try again.'));
     } finally {
       setLoading(false);
     }

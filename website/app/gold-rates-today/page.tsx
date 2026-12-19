@@ -98,7 +98,7 @@ export default function GoldRatesTodayPage() {
       if (process.env.NODE_ENV === "development") {
         console.error("Failed to fetch gold prices:", error);
       }
-      toast.error("Live rates are temporarily unavailable");
+      toast.error(tx("Live rates are temporarily unavailable"));
     } finally {
       setLoading(false);
     }
@@ -253,7 +253,7 @@ export default function GoldRatesTodayPage() {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ld, (_, v) => tx(v)) }}
       />
     </main>
   );

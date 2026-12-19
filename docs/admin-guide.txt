@@ -1,0 +1,74 @@
+﻿VIRAJ JEWELLERS - ADMIN PANEL GUIDE
+===================================
+
+How to change the website and follow up with customers. Nothing on the website changes until you press Save.
+
+
+SIGN IN
+-------
+1. Open the admin panel address in your browser (on this computer: http://localhost:3001).
+2. Type your admin email and password, then press Sign in.
+3. After 8 wrong tries, wait 15 minutes and try again.
+4. When you finish, press Sign out at the bottom of the left menu.
+
+
+THE LEFT MENU
+-------------
+1. Home: today's summary and shortcut buttons.
+2. Edit website: change text, photos and sections.
+3. Gold rates: the rates shown on the website.
+4. Customers: everyone who filled in a form on the website.
+
+
+CHANGE WEBSITE TEXT
+-------------------
+1. Go to Edit website, then Change any text.
+2. Choose a page, or type a few words you see on the website to find the line.
+3. Type over the line and press Save.
+4. To go back, press Use original under that line, then Save.
+5. A line used in several places changes in all of them.
+
+
+CHANGE A PHOTO
+--------------
+Use a JPG, PNG or WebP photo smaller than 2 MB.
+1. Go to Edit website, then Change photos.
+2. Press Choose new photo under the picture you want to replace.
+3. Wait for the upload message, then press Save.
+
+
+CHANGE A SECTION
+----------------
+Sections are: moving banner, service cards, about, checklist cards, blog guides, FAQs, news, testimonials, business details (phone, address, hours) and the four policy pages.
+1. Go to Edit website and open the section.
+2. Change the boxes. Use Add, the arrows and the bin icon to manage items in a list.
+3. Check the How it will look box, then press Save.
+4. Restore original brings back the first version of that section.
+
+
+SET THE GOLD RATE
+-----------------
+Rates are per gram, without GST. The website can take up to 5 minutes to update.
+1. Open Gold rates.
+2. Switch on Set my own rates.
+3. Type the rates, or press Copy market rate and adjust them.
+4. Press Save.
+5. To show market rates again, switch Set my own rates off and press Save.
+
+
+FOLLOW UP WITH CUSTOMERS
+------------------------
+Lists: Contact Enquiries, Doorstep Visits, Sell Requests, Loan Applications, Gold Checks.
+1. Open a list from the left menu.
+2. Click a customer to see the details.
+3. Press Call, WhatsApp or Email.
+4. Choose the new status and write a private note, then press Save note.
+5. Download list saves the records as a file that opens in Excel.
+6. Delete record removes a customer permanently. It cannot be undone.
+
+
+IF SOMETHING IS WRONG
+---------------------
+1. Website still shows the old text: wait two minutes, then refresh the page.
+2. A page does not load: check the internet, then press Try again.
+3. Still not working: ask your developer to check the backend and the database (MongoDB Atlas IP access).

@@ -13,7 +13,7 @@ export default function LeadsBoard({ type, leads, openId, capped }: { type: Lead
   const toast = useToast();
   const [, startTransition] = useTransition();
   const [rows, setRows] = useState(leads);
-  const [view, setView] = useState<"board" | "table">("board");
+  const [view, setView] = useState<"board" | "table">("table");
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
   const [selected, setSelected] = useState<string | null>(openId ?? null);
@@ -22,7 +22,7 @@ export default function LeadsBoard({ type, leads, openId, capped }: { type: Lead
   useEffect(() => setRows(leads), [leads]);
   useEffect(() => { if (openId) setSelected(openId); }, [openId]);
   useEffect(() => {
-    if (localStorage.getItem("leadView") === "table") setView("table");
+    if (localStorage.getItem("leadView") === "board") setView("board");
   }, []);
 
   const changeView = (next: "board" | "table") => { setView(next); localStorage.setItem("leadView", next); };
@@ -70,14 +70,14 @@ export default function LeadsBoard({ type, leads, openId, capped }: { type: Lead
           {statuses.map((s) => <option key={s} value={s}>{s}</option>)}
         </select>
         <div className="flex rounded-xl border border-amber-200 bg-white p-1">
-          {([["board", Columns3], ["table", Rows3]] as const).map(([v, Icon]) => (
-            <button key={v} onClick={() => changeView(v)} aria-label={`${v} view`} aria-pressed={view === v}
-              className={`rounded-lg p-1.5 ${view === v ? "bg-amber-500 text-white" : "text-gray-500 hover:bg-amber-50"}`}>
-              <Icon className="h-4 w-4" />
+          {([["table", Rows3, "List"], ["board", Columns3, "Board"]] as const).map(([v, Icon, label]) => (
+            <button key={v} onClick={() => changeView(v)} aria-label={`${label} view`} aria-pressed={view === v}
+              className={`flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold ${view === v ? "bg-amber-500 text-white" : "text-gray-500 hover:bg-amber-50"}`}>
+              <Icon className="h-4 w-4" />{label}
             </button>
           ))}
         </div>
-        <a href={`/api/export/${type}`} className="btn-ghost"><Download className="h-4 w-4" />CSV</a>
+        <a href={`/api/export/${type}`} className="btn-ghost"><Download className="h-4 w-4" />Download list</a>
       </div>
 
       {!rows.length ? (

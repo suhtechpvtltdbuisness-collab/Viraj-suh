@@ -74,13 +74,13 @@ export default function DoorStepService() {
       if (data.success) {
         trackDoorstepRequest(formData.serviceType);
         setResult(data.data);
-        toast.success('Door-step service request submitted successfully!');
+        toast.success(tx('Door-step service request submitted successfully!'));
       } else {
-        toast.error(data.error || 'Failed to submit service request');
+        toast.error(tx(data.error || 'Failed to submit service request'));
       }
     } catch (error: any) {
       const message = error?.message || 'Network error. Please try again.';
-      toast.error(message);
+      toast.error(tx(message));
     } finally {
       setLoading(false);
     }

@@ -137,13 +137,13 @@ export default function SellGoldPage() {
           }));
         }
 
-        toast.success("Live gold prices updated!");
+        toast.success(tx("Live gold prices updated!"));
       }
     } catch (error) {
       if (process.env.NODE_ENV === "development") {
         console.error("Failed to fetch gold prices:", error);
       }
-      toast.error("Failed to update prices. Using default rates.");
+      toast.error(tx("Failed to update prices. Using default rates."));
     } finally {
       setPricesLoading(false);
     }
@@ -228,12 +228,12 @@ export default function SellGoldPage() {
       if (data.success) {
         trackGoldSellRequest(formData.goldType);
         setResult(data.data);
-        toast.success("Gold selling request submitted successfully!");
+        toast.success(tx("Gold selling request submitted successfully!"));
       } else {
-        toast.error(data.error || "Failed to submit gold selling request");
+        toast.error(tx(data.error || "Failed to submit gold selling request"));
       }
     } catch (error: any) {
-      toast.error("Network error. Please try again.");
+      toast.error(tx("Network error. Please try again."));
     } finally {
       setLoading(false);
     }
@@ -304,7 +304,7 @@ export default function SellGoldPage() {
                       <TrendingUp className="h-5 w-5 mr-2" /><T>{"Live Gold Rates"}</T></CardTitle>
                     <p className="text-yellow-100 text-sm mt-1">
                       <T>{lastUpdated
-                        ? `Updated ${lastUpdated.toLocaleTimeString()}`
+                        ? `${tx("Updated")} ${lastUpdated.toLocaleTimeString()}`
                         : "Loading..."}</T>
                     </p>
                   </div>

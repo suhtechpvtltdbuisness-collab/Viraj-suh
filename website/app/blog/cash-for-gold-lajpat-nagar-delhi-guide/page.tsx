@@ -5,11 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const tx = await getT();
+  return {
   ...pageMetadata({
-    title: "Cash for Gold in Lajpat Nagar: Complete Guide",
+    title: tx("Cash for Gold in Lajpat Nagar: Complete Guide"),
     description:
-      "A practical guide to gold purity, weight, rate sources, documents, evaluation, payment, and choosing a buyer in Lajpat Nagar, Delhi.",
+      tx("A practical guide to gold purity, weight, rate sources, documents, evaluation, payment, and choosing a buyer in Lajpat Nagar, Delhi."),
     path: "/blog/cash-for-gold-lajpat-nagar-delhi-guide",
     type: "article",
   }),
@@ -20,6 +22,7 @@ export const metadata: Metadata = {
     "gold buyer documents",
   ],
 };
+}
 
 const articleLd = {
   "@context": "https://schema.org",
@@ -79,7 +82,7 @@ export default async function CashForGoldLajpatNagarGuide() {
       </article>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd, (_, v) => tx(v)) }}
       />
     </main>
   );

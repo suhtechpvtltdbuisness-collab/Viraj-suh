@@ -1,19 +1,24 @@
+import { getT } from "@/lib/text";
 import T from "@/components/T";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const tx = await getT();
+  return {
   ...pageMetadata({
-    title: "How to Sell Gold in Lajpat Nagar: Step-by-Step",
+    title: tx("How to Sell Gold in Lajpat Nagar: Step-by-Step"),
   description:
-      "Follow a clear checklist for documents, testing, quote review, and payment when selling gold in Lajpat Nagar.",
+      tx("Follow a clear checklist for documents, testing, quote review, and payment when selling gold in Lajpat Nagar."),
     path: "/blog/how-to-sell-gold-in-lajpat-nagar-howto",
     type: "article",
   }),
 };
+}
 
-export default function HowToSellGoldLajpatNagar() {
+export default async function HowToSellGoldLajpatNagar() {
+  const tx = await getT();
   const howtoLd = {
     "@context": "https://schema.org",
     "@type": "HowTo",
@@ -66,7 +71,7 @@ export default function HowToSellGoldLajpatNagar() {
           <Link className="rounded bg-yellow-600 px-5 py-3 text-white" href="/contact"><T>{"Contact and directions"}</T></Link>
           <Link className="rounded border px-5 py-3" href="/services/cash-for-gold"><T>{"Cash for Gold"}</T></Link>
         </div>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howtoLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howtoLd, (_, v) => tx(v)) }} />
       </article>
     </main>
   );

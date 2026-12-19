@@ -3,14 +3,14 @@ import PageTextEditor from "@/components/PageTextEditor";
 import { savedContent } from "@/lib/api";
 import { requireAuth } from "@/lib/auth";
 
-export default async function PageTextPage() {
+export default async function PageTextPage({ searchParams }: { searchParams: { tab?: string } }) {
   await requireAuth();
-  const { data, updatedAt } = await savedContent<{ text?: { from: string; to: string }[] }>("pages");
+  const { data } = await savedContent<{ text?: { from: string; to: string }[] }>("pages");
   return (
     <PageTextEditor
-      key={updatedAt ?? "original"}
+      tab={searchParams.tab === "photos" ? "photos" : "text"}
       pages={catalogue}
-      initial={data?.text ?? []}
+      initial={(data?.text ?? []).filter((entry) => entry.to !== entry.from)}
       websiteUrl={process.env.NEXT_PUBLIC_WEBSITE_URL || "http://localhost:3000"}
     />
   );

@@ -1,13 +1,15 @@
 "use client";
 
 import { ArrowDown, ArrowUp, ChevronDown, ExternalLink, Plus, RotateCcw, Save, Trash2 } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { resetContent, saveContent } from "@/app/(panel)/actions";
 import { SECTIONS, type Field, type SectionKey } from "@/lib/content-schema";
 import { formatWhen } from "@/lib/leads";
 import Preview from "./Preview";
 import { useToast } from "./Toast";
+import { useUnsavedGuard } from "./useUnsavedGuard";
 
 type Data = Record<string, unknown>;
 
@@ -43,41 +45,17 @@ export default function ContentEditor({ sectionKey, initial, updatedAt, websiteU
     router.refresh();
   };
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") {
-        e.preventDefault();
-        if (dirty && !busy) save();
-      }
-    };
-    const onLeave = (e: BeforeUnloadEvent) => { if (dirty) e.preventDefault(); };
-    // In-app links skip beforeunload, so ask before discarding edits.
-    const onClick = (e: MouseEvent) => {
-      const link = (e.target as Element).closest?.("a[href^='/']");
-      if (dirty && link && !window.confirm("Leave without saving your changes?")) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    window.addEventListener("beforeunload", onLeave);
-    document.addEventListener("click", onClick, true);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      window.removeEventListener("beforeunload", onLeave);
-      document.removeEventListener("click", onClick, true);
-    };
-  }, [dirty, busy, save]);
+  useUnsavedGuard(dirty, busy, save);
 
   return (
     <div>
       <div className="mb-5 flex flex-wrap items-end gap-3">
         <div className="mr-auto">
-          <p className="text-xs font-semibold uppercase tracking-widest text-amber-700">{section.group}</p>
+          <Link href="/content" className="text-sm font-semibold text-amber-700">← Edit website</Link>
           <h1 className="font-display text-3xl font-bold">{section.title}</h1>
           <p className="text-sm text-gray-500">{section.description}</p>
         </div>
-        <a href={`${websiteUrl}${section.path}`} target="_blank" rel="noreferrer" className="btn-ghost"><ExternalLink className="h-4 w-4" />Open page</a>
+        <a href={`${websiteUrl}${section.path}`} target="_blank" rel="noreferrer" className="btn-ghost"><ExternalLink className="h-4 w-4" />See on website</a>
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
@@ -88,7 +66,7 @@ export default function ContentEditor({ sectionKey, initial, updatedAt, websiteU
 
           <div className="card sticky bottom-3 mt-4 flex flex-wrap items-center gap-3 p-3 shadow-lg">
             <span className="mr-auto text-sm text-gray-500">
-              {dirty ? <span className="font-semibold text-amber-700">● Unsaved changes</span>
+              {dirty ? <span className="font-semibold text-amber-700">● Not saved yet</span>
                 : updatedAt ? `Last saved ${formatWhen(updatedAt)}` : "Showing the original website content"}
             </span>
             {confirming ? (
@@ -103,12 +81,12 @@ export default function ContentEditor({ sectionKey, initial, updatedAt, websiteU
                 {dirty && <button className="btn-ghost" onClick={() => setData(JSON.parse(saved))}>Undo edits</button>}
               </>
             )}
-            <button className="btn-gold" disabled={!dirty || busy} onClick={save}><Save className="h-4 w-4" />{busy ? "Saving…" : "Save & publish"}</button>
+            <button className="btn-gold" disabled={!dirty || busy} onClick={save}><Save className="h-4 w-4" />{busy ? "Saving…" : "Save"}</button>
           </div>
         </div>
 
         <aside className="xl:sticky xl:top-20 xl:self-start">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-gray-400">Live preview</p>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-gray-400">How it will look</p>
           <div className="card max-h-[75vh] overflow-y-auto p-4">
             <Preview sectionKey={sectionKey} data={data} />
           </div>

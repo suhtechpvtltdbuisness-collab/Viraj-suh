@@ -1,6 +1,6 @@
 'use client';
 
-import T from "@/components/T";
+import T, { useT } from "@/components/T";
 import { useEffect, useState } from 'react';
 import { TrendingUp, Shield, Clock, Award } from 'lucide-react';
 import { useSiteContent } from '@/components/SiteContent';
@@ -25,6 +25,7 @@ const bannerStyles = [
 ];
 
 export default function Banner() {
+  const tx = useT();
   const [currentIndex, setCurrentIndex] = useState(0);
   const { banners: content } = useSiteContent();
   const banners = content.items.map((item, i) => ({ ...item, ...bannerStyles[i % bannerStyles.length] }));
@@ -79,7 +80,7 @@ export default function Banner() {
                     ? 'bg-amber-600 scale-125' 
                     : 'bg-amber-300 hover:bg-amber-400'
                 }`}
-                aria-label={`Go to banner ${index + 1}`}
+                aria-label={`${tx("Go to banner")} ${index + 1}`}
               />
             ))}
           </div>

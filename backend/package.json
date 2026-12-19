@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
     "start": "tsx --env-file-if-exists=.env src/server.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "seed-content": "tsx --env-file-if-exists=.env src/scripts/seed-content.ts",
+    "upload-site-images": "tsx --env-file-if-exists=.env src/scripts/upload-site-images.ts"
   },
   "dependencies": {
     "express": "^5.1.0",

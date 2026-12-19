@@ -60,7 +60,7 @@ export default async function ContactPage() {
       </section>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactLd, (_, v) => tx(v)) }}
       />
       <LocalBusinessJsonLd path="/contact" />
     </main>

@@ -155,14 +155,14 @@ export default function Hero({ scrollY }: HeroProps) {
 
         setMarketRates(newRates);
         setLastUpdated(new Date());
-        toast.success("Live gold prices updated!");
+        toast.success(tx("Live gold prices updated!"));
       }
     } catch (error) {
       // Silently handle error in production, log only in development
       if (process.env.NODE_ENV === "development") {
         console.error("Failed to fetch gold prices:", error);
       }
-      toast.error("Using cached rates");
+      toast.error(tx("Using cached rates"));
     } finally {
       setPricesLoading(false);
     }
@@ -199,7 +199,7 @@ export default function Hero({ scrollY }: HeroProps) {
           >
             <Image
               src={tx(image)}
-              alt={`Gold Jewelry Display ${
+              alt={`${tx("Gold Jewelry Display")} ${
                 index + 1
               } - Viraj Jewellers Lajpat Nagar Cash for Gold Services`}
               fill
@@ -330,7 +330,7 @@ export default function Hero({ scrollY }: HeroProps) {
                       <TrendingUp className="h-5 w-5 sm:h-6 sm:w-6 mr-2 sm:mr-3" /><T>{"Live Market Rates"}</T></CardTitle>
                     <p className="text-xs sm:text-sm text-amber-100">
                       <T>{lastUpdated
-                        ? `Updated ${lastUpdated.toLocaleTimeString()}`
+                        ? `${tx("Updated")} ${lastUpdated.toLocaleTimeString()}`
                         : "Loading..."}</T>
                     </p>
                   </div>

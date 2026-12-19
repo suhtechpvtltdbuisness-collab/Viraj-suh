@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { requireAuth } from "@/lib/auth";
 import { cleanContent, isSectionKey } from "@/lib/content-schema";
+import { CONTENT_DEFAULTS } from "../../../website/shared/content";
 import catalogue from "../../../website/shared/page-text.json";
 import { api, jsonBody } from "@/lib/api";
 import { isLeadType } from "@/lib/leads";
@@ -52,7 +53,8 @@ export async function saveContent(key: string, input: unknown) {
 export async function resetContent(key: string) {
   return run(async () => {
     if (!isSectionKey(key)) throw new Error("Unknown section");
-    await api(`/content/${key}`, { method: "DELETE" });
+    // Written back rather than deleted, so the database always holds the content.
+    await writeContent(key, CONTENT_DEFAULTS[key]);
   });
 }
 
@@ -81,14 +83,17 @@ const isImagePath = (value: string) => /^\/images\/.+\.(jpe?g|png|webp)$/i.test(
 
 export async function savePageText(input: { from: string; to: string }[]) {
   return run(async () => {
-    const text = (Array.isArray(input) ? input : []).flatMap((entry) => {
+    const changes = new Map<string, string>();
+    for (const entry of Array.isArray(input) ? input : []) {
       const from = String(entry?.from ?? "");
       const to = String(entry?.to ?? "").trim().slice(0, 6000);
       // Text that has since changed in the website code is dropped.
-      if (!catalogued.has(from) || !to || to === from) return [];
-      if (isImagePath(from) && !/^\/api\/media\/[a-f0-9]{24}$/.test(to)) throw new Error("Upload the replacement image again");
-      return [{ from, to }];
-    });
+      if (!catalogued.has(from) || !to || to === from) continue;
+      if (isImagePath(from) && !/^(https:\/\/ik\.imagekit\.io\/\S+|\/api\/media\/[a-f0-9]{24})$/.test(to)) throw new Error("Upload the replacement image again");
+      changes.set(from, to);
+    }
+    // Every string is stored, changed or not, so the database holds the whole site's content.
+    const text = Array.from(catalogued, (from) => ({ from, to: changes.get(from) ?? from }));
     await writeContent("pages", { text });
   });
 }

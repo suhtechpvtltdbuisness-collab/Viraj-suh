@@ -97,13 +97,13 @@ export default function GoldCheck() {
       if (data.success) {
         trackGoldCheck(formData.goldType, parseFloat(formData.weight));
         setResult(data.data);
-        toast.success('Gold check completed successfully!');
+        toast.success(tx('Gold check completed successfully!'));
       } else {
-        toast.error(data.error || 'Failed to process gold check');
+        toast.error(tx(data.error || 'Failed to process gold check'));
       }
     } catch (error: any) {
       const message = error?.message || 'Network error. Please try again.';
-      toast.error(message);
+      toast.error(tx(message));
     } finally {
       setLoading(false);
     }
@@ -237,7 +237,7 @@ export default function GoldCheck() {
                       required
                     />
                     <p className="text-sm text-gray-500">
-                      <T>{currentGoldPrice ? `Today's 24K rate: ₹${currentGoldPrice.toLocaleString('en-IN')}/gram` : 'Loading today’s rate…'}</T>
+                      <T>{currentGoldPrice ? `${tx("Today's 24K rate")}: ₹${currentGoldPrice.toLocaleString('en-IN')}/gram` : 'Loading today’s rate…'}</T>
                     </p>
                   </div>
                 </div>

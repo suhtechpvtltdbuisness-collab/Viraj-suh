@@ -16,14 +16,16 @@ Start `backend/` first: the admin and the website reach the database only throug
 
 ## How changes reach the website
 
-- The backend saves content in the `sitecontents` collection and uploaded images in
-  `media`. The website picks changes up within about a minute (gold rates: up to 5 minutes).
+- The backend saves content in the `sitecontents` collection and image URLs in
+  `media` (the files go to the `VirajImages` folder on ImageKit). The website picks changes up within about a minute (gold rates: up to 5 minutes).
 - Until something is saved, and if the backend is unreachable, the website shows
   the defaults in `../website/shared/content.ts` and the text written in its pages.
-- "Page Text & Images" lists the text and pictures written in the website code
+- "Website text and Photos" lists the text and pictures written in the website code
   (`../website/shared/page-text.json`). A new string in the code needs `<T>…</T>`
   around it and an entry in that file to become editable.
-- "Restore original" deletes the saved copy.
+- `npm run seed-content` in `backend/` copies all website content into the database.
+  It only adds what is missing, so admin edits are kept. Run it after adding new text.
+- "Restore original" saves the built-in content again.
 
 ## Deploy (Vercel)
 
