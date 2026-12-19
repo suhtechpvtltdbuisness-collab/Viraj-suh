@@ -123,9 +123,9 @@ export default function GoldCheck() {
   };
 
   return (
-    <section className="py-16 bg-gradient-to-b from-amber-50 to-white">
+    <section className="py-8 bg-gradient-to-b from-amber-50 to-white">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
+        <div className="text-center mb-6">
           <h2 className="text-4xl font-bold text-gray-900 mb-4"><T>{"Gold Purity Testing & Valuation"}</T></h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto"><T>{"Get your gold tested for purity and receive an accurate market valuation. Enter reference details to understand how purity, weight, and rate affect an estimate. Confirm the final evaluation with the team."}</T></p>
         </div>

@@ -2,7 +2,7 @@
 
 import {
   BookOpen, Building2, Calculator, ChevronRight, Coins, ExternalLink, FileText, Gem, Globe, Home, IndianRupee,
-  LayoutDashboard, LogOut, Mail, Menu, Newspaper, Scale, Search, Truck, X,
+  LayoutDashboard, LogOut, Mail, MapPin, Menu, Newspaper, Scale, Search, Truck, X,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -21,11 +21,12 @@ type Item = { href: string; label: string; group: string; icon: typeof Home; lea
 const NAV: Item[] = [
   { href: "/", label: "Home", group: "Overview", icon: LayoutDashboard },
   { href: "/content", label: "Edit website", group: "Overview", icon: Globe },
+  { href: "/content/business", label: "Contact & addresses", group: "Overview", icon: MapPin },
   { href: "/rates", label: "Gold rates", group: "Overview", icon: IndianRupee },
   { href: "/page-text", label: "Website text", group: "Pages", icon: FileText },
   { href: "/page-text?tab=photos", label: "Photos", group: "Pages", icon: FileText },
   ...LEAD_KEYS.map((key) => ({ href: `/leads/${key}`, label: LEAD_TYPES[key].label, group: "Customers", icon: leadIcons[key], lead: key })),
-  ...Object.entries(SECTIONS).map(([key, s]) => ({ href: `/content/${key}`, label: s.title, group: s.group, icon: sectionIcon(key, s.group) })),
+  ...Object.entries(SECTIONS).filter(([key]) => key !== "business").map(([key, s]) => ({ href: `/content/${key}`, label: s.title, group: s.group, icon: sectionIcon(key, s.group) })),
 ];
 // The sidebar stays short; website sections are reached through "Edit website" or search.
 const GROUPS = ["Overview", "Customers"];
@@ -101,7 +102,7 @@ function Frame({ children, websiteUrl }: { children: React.ReactNode; websiteUrl
             <div key={group}>
               {group === "Customers" && <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-widest text-gray-500">{group}</p>}
               {NAV.filter((i) => i.group === group).map(({ href, label, icon: Icon, lead }) => {
-                const active = pathname === href || (href === "/content" && /^\/(content|page-text)/.test(pathname));
+                const active = pathname === href || (href === "/content" && /^\/(content|page-text)/.test(pathname) && pathname !== "/content/business");
                 const pending = lead && lead !== "checks" ? counts[lead]?.open : 0;
                 return (
                   <Link key={href} href={href} aria-current={active ? "page" : undefined}

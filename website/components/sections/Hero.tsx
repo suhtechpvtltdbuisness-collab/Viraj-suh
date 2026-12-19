@@ -186,7 +186,7 @@ export default function Hero({ scrollY }: HeroProps) {
   return (
     <section
       id="home"
-      className="relative min-h-screen bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50 overflow-hidden"
+      className="relative bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50 overflow-hidden"
     >
       {/* Sliding Background Images */}
       <div className="absolute inset-0">
@@ -224,10 +224,10 @@ export default function Hero({ scrollY }: HeroProps) {
         <div className="absolute bottom-1/4 left-1/3 w-4 h-4 bg-yellow-300 rounded-full animate-pulse shadow-lg"></div>
       </div>
 
-      <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-12 pt-16 sm:pt-20 lg:pt-24 pb-12 lg:pb-20">
+      <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-12 pt-8 sm:pt-10 lg:pt-12 pb-8 lg:pb-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left Content */}
-          <div className="text-white mt-14 space-y-6 sm:space-y-8 text-center lg:text-left max-w-2xl mx-auto lg:mx-0">
+          <div className="text-white mt-6 space-y-6 sm:space-y-5 text-center lg:text-left max-w-2xl mx-auto lg:mx-0">
             <div className="space-y-4 sm:space-y-6">
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-snug sm:leading-tight drop-shadow-2xl">
                 <span className="block text-amber-100"><T>{"Viraj Jewellers"}</T></span>
@@ -416,7 +416,7 @@ export default function Hero({ scrollY }: HeroProps) {
         </div>
 
         {/* Features Banner */}
-        <div className="mt-12 sm:mt-16 lg:mt-20 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="mt-6 sm:mt-8 lg:mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
           {[
             {
               icon: "🏆",

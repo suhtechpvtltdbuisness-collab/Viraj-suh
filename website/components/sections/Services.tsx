@@ -30,9 +30,7 @@ export default function Services() {
     }
   ];
 
-  const services = content.items
-    .slice(0, serviceStyles.length)
-    .map((item, i) => ({ ...item, ...serviceStyles[i] }));
+  const services = content.items.map((item, i) => ({ ...item, ...serviceStyles[i % serviceStyles.length] }));
 
   const additionalServices = [
     {
@@ -56,10 +54,10 @@ export default function Services() {
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50">
+    <section className="py-10 bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50">
       <div className="container mx-auto px-4">
         {/* Section Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-8">
           <DollarSign className="h-16 w-16 mx-auto mb-6 text-yellow-500" />
           <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4"><T>{"Our "}</T><span className="bg-gradient-to-r from-yellow-600 to-amber-600 bg-clip-text text-transparent"><T>{"Evaluation Services"}</T></span>
           </h2>
@@ -67,7 +65,7 @@ export default function Services() {
         </div>
 
         {/* Main Services */}
-        <div className="grid md:grid-cols-3 gap-8 mb-16">
+        <div className="grid md:grid-cols-3 gap-8 mb-8">
           {services.map((service, index) => (
             <Card
               key={service.title}
@@ -106,7 +104,7 @@ export default function Services() {
 
         {/* Additional Services */}
         <div className="bg-gradient-to-r from-yellow-50 to-amber-50 rounded-3xl p-8 md:p-12 border border-yellow-200">
-          <h3 className="text-3xl font-bold text-center text-gray-800 mb-12"><T>{"Why Choose "}</T><span className="text-amber-700"><T>{"Viraj Jewellers?"}</T></span>
+          <h3 className="text-3xl font-bold text-center text-gray-800 mb-6"><T>{"Why Choose "}</T><span className="text-amber-700"><T>{"Viraj Jewellers?"}</T></span>
           </h3>
 
           <div className="grid md:grid-cols-3 gap-8">
@@ -127,7 +125,7 @@ export default function Services() {
         </div>
 
         {/* Live Rates Highlight */}
-        <div className="mt-12 bg-gradient-to-r from-yellow-400 via-amber-500 to-yellow-600 text-white rounded-2xl p-8 text-center">
+        <div className="mt-6 bg-gradient-to-r from-yellow-400 via-amber-500 to-yellow-600 text-white rounded-2xl p-8 text-center">
           <TrendingUp className="h-12 w-12 mx-auto mb-4 text-yellow-100" />
           <h3 className="text-2xl font-bold mb-4"><T>{"Live Gold & Silver Rates"}</T></h3>
           <p className="text-yellow-100 mb-6 text-lg"><T>{"Review the displayed market reference and ask how the current rate is applied to your item."}</T></p>

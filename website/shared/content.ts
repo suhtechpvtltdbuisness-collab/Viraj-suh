@@ -16,7 +16,13 @@ export const CONTENT_DEFAULTS = {
     "address": "Lajpat Nagar, New Delhi, Delhi 110024",
     "hours": "Monday to Saturday: 10:00 AM–7:00 PM; Sunday: Closed",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Viraj+Jewellers+Lajpat+Nagar",
-    "mapEmbedUrl": "https://www.google.com/maps?q=Viraj+Jewellers+Lajpat+Nagar+New+Delhi&output=embed"
+    "mapEmbedUrl": "https://www.google.com/maps?q=Viraj+Jewellers+Lajpat+Nagar+New+Delhi&output=embed",
+    // Further shops; the address above stays the main one.
+    "branches": [] as { title: string; address: string; phone: string; hours: string; mapUrl: string }[]
+  },
+  // Pages and blocks the admin creates. `body` is HTML, cleaned by the admin panel before saving.
+  "custom": {
+    "items": [] as { title: string; slug: string; place: string; published: boolean; inMenu: boolean; body: string }[]
   },
   "rates": {
     "enabled": false,

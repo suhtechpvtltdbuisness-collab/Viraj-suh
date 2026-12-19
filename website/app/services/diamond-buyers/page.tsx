@@ -78,9 +78,9 @@ export default async function DiamondBuyersPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="bg-white">
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-blue-50 to-indigo-50 py-16">
+      <section className="bg-gradient-to-r from-blue-50 to-indigo-50 py-8">
         <div className="mx-auto max-w-6xl px-4">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4"><T>{"Diamond Buyers in Delhi"}</T></h1>
           <p className="text-xl text-gray-700 mb-6 max-w-3xl">
@@ -105,9 +105,9 @@ export default async function DiamondBuyersPage() {
       </section>
 
       {/* Diamond Types We Buy */}
-      <section className="py-16 bg-white">
+      <section className="py-8 bg-white">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-3xl font-bold text-gray-900 mb-10 text-center"><T>{"Diamonds We Purchase"}</T></h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-6 text-center"><T>{"Diamonds We Purchase"}</T></h2>
           <div className="grid md:grid-cols-3 gap-8">
             {diamondTypes.map((type, index) => (
               <div
@@ -123,7 +123,7 @@ export default async function DiamondBuyersPage() {
             ))}
           </div>
 
-          <div className="mt-12 bg-blue-50 rounded-xl p-8">
+          <div className="mt-6 bg-blue-50 rounded-xl p-8">
             <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center"><T>{"Diamond items to ask about"}</T></h3>
             <div className="grid md:grid-cols-2 gap-6">
               <ul className="space-y-3">
@@ -168,10 +168,10 @@ export default async function DiamondBuyersPage() {
       </section>
 
       {/* The 4Cs Evaluation */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-8 bg-gray-50">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-3xl font-bold text-gray-900 mb-6 text-center"><T>{"Expert Diamond Evaluation - The 4Cs"}</T></h2>
-          <p className="text-center text-gray-700 mb-12 max-w-3xl mx-auto"><T>{"Ask how the 4Cs - the common framework for describing diamond quality - are considered alongside condition, documentation, and current market demand."}</T></p>
+          <p className="text-center text-gray-700 mb-6 max-w-3xl mx-auto"><T>{"Ask how the 4Cs - the common framework for describing diamond quality - are considered alongside condition, documentation, and current market demand."}</T></p>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="bg-white rounded-xl p-6 shadow-sm">
@@ -210,9 +210,9 @@ export default async function DiamondBuyersPage() {
       </section>
 
       {/* Why Choose Us */}
-      <section className="py-16 bg-white">
+      <section className="py-8 bg-white">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-3xl font-bold text-gray-900 mb-10 text-center"><T>{"Why Sell Diamonds to Viraj Jewellers"}</T></h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-6 text-center"><T>{"Why Sell Diamonds to Viraj Jewellers"}</T></h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {benefits.map((benefit, index) => (
               <div
@@ -228,9 +228,9 @@ export default async function DiamondBuyersPage() {
       </section>
 
       {/* Diamond Selling Process */}
-      <section className="py-16 bg-gradient-to-br from-blue-50 to-indigo-50">
+      <section className="py-8 bg-gradient-to-br from-blue-50 to-indigo-50">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-3xl font-bold text-gray-900 mb-10 text-center"><T>{"How to Sell Diamonds in Delhi"}</T></h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-6 text-center"><T>{"How to Sell Diamonds in Delhi"}</T></h2>
           <div className="grid md:grid-cols-3 gap-8">
             <div className="bg-white rounded-xl p-8 shadow-md">
               <div className="bg-blue-600 text-white w-12 h-12 rounded-full flex items-center justify-center mb-4 text-xl font-bold">
@@ -260,9 +260,9 @@ export default async function DiamondBuyersPage() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-16 bg-white">
+      <section className="py-8 bg-white">
         <div className="mx-auto max-w-4xl px-4">
-          <h2 className="text-3xl font-bold text-gray-900 mb-10 text-center"><T>{"Frequently Asked Questions"}</T></h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-6 text-center"><T>{"Frequently Asked Questions"}</T></h2>
           <div className="space-y-6">
             {faqs.map((faq, index) => (
               <div key={index} className="bg-gray-50 rounded-xl p-6 shadow-sm">
@@ -277,10 +277,10 @@ export default async function DiamondBuyersPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 bg-gradient-to-r from-blue-600 to-indigo-600">
+      <section className="py-8 bg-gradient-to-r from-blue-600 to-indigo-600">
         <div className="mx-auto max-w-4xl px-4 text-center text-white">
           <h2 className="text-3xl md:text-4xl font-bold mb-4"><T>{"Ready to Sell Your Diamonds?"}</T></h2>
-          <p className="text-xl mb-8 opacity-90"><T>{"Review the evaluation questions and confirm payment terms before proceeding"}</T></p>
+          <p className="text-xl mb-5 opacity-90"><T>{"Review the evaluation questions and confirm payment terms before proceeding"}</T></p>
           <div className="flex flex-wrap justify-center gap-4">
             <a
               href={business.telHref}
@@ -297,9 +297,9 @@ export default async function DiamondBuyersPage() {
       </section>
 
       {/* Location Section */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-8 bg-gray-50">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center"><T>{"Visit Our Store"}</T></h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-5 text-center"><T>{"Visit Our Store"}</T></h2>
           <div className="grid md:grid-cols-2 gap-8">
             <div className="space-y-6">
               <div className="flex items-start gap-4">
@@ -345,7 +345,7 @@ export default async function DiamondBuyersPage() {
       </section>
 
       {/* Related Services */}
-      <section className="py-12 bg-white border-t">
+      <section className="py-8 bg-white border-t">
         <div className="mx-auto max-w-6xl px-4">
           <h3 className="text-xl font-bold text-gray-900 mb-6"><T>{"Related Services"}</T></h3>
           <div className="grid md:grid-cols-4 gap-4">

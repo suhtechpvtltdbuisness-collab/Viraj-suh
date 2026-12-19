@@ -11,10 +11,10 @@ export default function Testimonials() {
   const evaluationPoints = homeChecklist.items;
 
   return (
-    <section className="py-20 bg-gradient-to-b from-white to-amber-50">
+    <section className="py-10 bg-gradient-to-b from-white to-amber-50">
       <div className="container mx-auto px-4">
         {/* Section Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-8">
           <h2 className="text-4xl md:text-5xl font-bold font-playfair text-gray-800 mb-4"><T>{"Evaluation Checklist"}</T>{" "}
             <span className="bg-gradient-to-r from-amber-600 to-yellow-600 bg-clip-text text-transparent"><T>{"Customers Say"}</T></span>
           </h2>
@@ -48,11 +48,11 @@ export default function Testimonials() {
         </div>
 
         {/* Trust Banner */}
-        <div className="mt-16 bg-gradient-to-r from-amber-600 to-yellow-600 rounded-3xl p-8 md:p-12 text-center text-white relative overflow-hidden">
+        <div className="mt-8 bg-gradient-to-r from-amber-600 to-yellow-600 rounded-3xl p-8 md:p-12 text-center text-white relative overflow-hidden">
           <div className="absolute inset-0 bg-black/10"></div>
           <div className="relative z-10">
             <h3 className="text-3xl md:text-4xl font-bold mb-4"><T>{"Ready to Get Your Cash For Gold?"}</T></h3>
-            <p className="text-xl mb-8 text-amber-100"><T>{"Review the service details before you decide whether to proceed."}</T></p>
+            <p className="text-xl mb-5 text-amber-100"><T>{"Review the service details before you decide whether to proceed."}</T></p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/contact" className="bg-white text-amber-700 font-bold px-8 py-3 rounded-full hover:shadow-lg transform transition-all duration-300 hover:scale-105"><T>{"Contact the team"}</T></Link>
               <Link href="/services/cash-for-gold" className="border-2 border-white text-white font-bold px-8 py-3 rounded-full hover:bg-white hover:text-amber-700 transition-all duration-300"><T>{"Read the service guide"}</T></Link>

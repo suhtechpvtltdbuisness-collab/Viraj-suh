@@ -41,9 +41,9 @@ export default async function LajpatNagarLocationPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="bg-white">
       {/* Hero Section */}
-      <section className="mx-auto max-w-5xl px-4 py-12">
+      <section className="mx-auto max-w-5xl px-4 py-8">
         <h1 className="text-4xl font-bold text-gray-900"><T>{"Cash for Gold in Lajpat Nagar Delhi"}</T></h1>
         <p className="mt-4 text-xl text-gray-700"><T>{"Gold evaluation in Lajpat Nagar with clear information about testing, rate source, documentation, and payment options."}</T></p>
         <div className="mt-6 flex flex-wrap gap-3">
@@ -54,9 +54,9 @@ export default async function LajpatNagarLocationPage() {
       </section>
 
       {/* Highlights Section */}
-      <section className="bg-gray-50 py-12">
+      <section className="bg-gray-50 py-8">
         <div className="mx-auto max-w-5xl px-4">
-          <h2 className="text-3xl font-bold text-gray-900 mb-8"><T>{"Why Choose Our Lajpat Nagar Delhi Location"}</T></h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-5"><T>{"Why Choose Our Lajpat Nagar Delhi Location"}</T></h2>
           <div className="grid md:grid-cols-2 gap-6">
             {highlights.map((highlight, index) => (
               <div key={index} className="flex items-start gap-3 bg-white p-5 rounded-lg shadow-sm">
@@ -69,9 +69,9 @@ export default async function LajpatNagarLocationPage() {
       </section>
 
       {/* Areas We Serve */}
-      <section className="py-12">
+      <section className="py-8">
         <div className="mx-auto max-w-5xl px-4">
-          <h2 className="text-3xl font-bold text-gray-900 mb-8"><T>{"Areas We Serve in South Delhi"}</T></h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-5"><T>{"Areas We Serve in South Delhi"}</T></h2>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {areasCovered.map((area, index) => (
               <div key={index} className="bg-yellow-50 p-4 rounded-lg border border-yellow-100 text-center">
@@ -84,9 +84,9 @@ export default async function LajpatNagarLocationPage() {
       </section>
 
       {/* Location Information */}
-      <section className="bg-gray-50 py-12">
+      <section className="bg-gray-50 py-8">
         <div className="mx-auto max-w-5xl px-4">
-          <h2 className="text-3xl font-bold text-gray-900 mb-8"><T>{"Visit Our Lajpat Nagar Delhi Store"}</T></h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-5"><T>{"Visit Our Lajpat Nagar Delhi Store"}</T></h2>
           <div className="bg-white p-6 rounded-lg shadow-sm">
             <div className="flex flex-col md:flex-row gap-8">
               <div className="flex-1 space-y-4">
@@ -125,7 +125,7 @@ export default async function LajpatNagarLocationPage() {
               </div>
             </div>
           </div>
-          <div className="mt-8 text-center">
+          <div className="mt-5 text-center">
             <a href="/contact" className="inline-block rounded bg-yellow-600 px-8 py-4 text-lg font-medium text-white hover:bg-yellow-700"><T>{"Get Cash for Gold Today in Lajpat Nagar Delhi"}</T></a>
           </div>
         </div>

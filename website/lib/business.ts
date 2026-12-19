@@ -23,6 +23,7 @@ export async function getBusiness() {
           hours: BUSINESS_HOURS,
           mapUrl: BUSINESS_MAP_URL,
           mapEmbedUrl: BUSINESS_MAP_EMBED_URL,
+          branches: CONTENT_DEFAULTS.business.branches,
         }
       : saved;
 

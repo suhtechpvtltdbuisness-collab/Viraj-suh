@@ -6,6 +6,7 @@ import { ErrorBoundary } from "@/components/ErrorBoundary";
 import GoogleAdsScript from "@/components/analytics/GoogleAdsScript";
 import AnalyticsScripts from "@/components/analytics/AnalyticsScripts";
 import Header from "@/components/sections/Header";
+import CustomBlocks from "@/components/CustomBlocks";
 import Footer from "@/components/sections/Footer";
 import FloatingActions from "@/components/sections/FloatingActions";
 import { Toaster } from "@/components/ui/sonner";
@@ -99,14 +100,17 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const tx = await getT();
-  const [business, banners, services, about, homeChecklist, pages] = await Promise.all([
+  const [business, banners, services, about, homeChecklist, pages, custom] = await Promise.all([
     getBusiness(),
     getContent("banners"),
     getContent("services"),
     getContent("about"),
     getContent("homeChecklist"),
     getContent("pages"),
+    getContent("custom"),
   ]);
+  // A page of its own is rendered on the server, so only its menu entry is sent to every page.
+  const shared = custom.items.filter((i) => i.published).map((i) => (i.place === "own" ? { ...i, body: "" } : i));
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -147,14 +151,14 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData, (_, v) => tx(v)) }}
         />
-        <SiteContentProvider value={{ business, banners, services, about, homeChecklist, pages: { text: pages.text.filter((e) => e.to !== e.from) } }}>
+        <SiteContentProvider value={{ business, banners, services, about, homeChecklist, pages: { text: pages.text.filter((e) => e.to !== e.from) }, custom: { items: shared } }}>
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-yellow-600 focus:px-4 focus:py-2 focus:text-white"
           ><T>{"Skip to main content"}</T></a>
           <Header />
           <ErrorBoundary>
-            <main id="main-content">{children}</main>
+            <main id="main-content">{children}<CustomBlocks /></main>
           </ErrorBoundary>
           <Footer />
           <FloatingActions />

@@ -1,8 +1,11 @@
 import type { ContentKey } from "../../website/shared/content";
+import { cleanHtml } from "./html";
 
 export type Field =
   | { key: string; label: string; type: "text" | "textarea" | "date" | "url" | "email"; hint?: string; optional?: boolean }
-  | { key: string; label: string; type: "toggle"; hint?: string }
+  | { key: string; label: string; type: "toggle"; hint?: string; default?: boolean }
+  | { key: string; label: string; type: "html"; hint?: string }
+  | { key: string; label: string; type: "select"; options: [string, string][]; hint?: string }
   | { key: string; label: string; type: "lines"; hint?: string }
   | { key: string; label: string; type: "group"; item: string; fields: Field[]; fixed?: boolean; hint?: string };
 
@@ -38,17 +41,41 @@ const legal = (title: string, path: string): Section => ({
 });
 
 export const SECTIONS: Record<Exclude<ContentKey, "rates" | "pages">, Section> = {
+  custom: {
+    title: "My pages & blocks", group: "Pages", path: "/",
+    description: "Create a new page, or add a block of your own text and photos to an existing page.",
+    fields: cards("Page or block", [
+      { key: "title", label: "Title", type: "text" },
+      { key: "place", label: "Where should it appear?", type: "select", options: [
+        ["own", "As a new page of its own"], ["/", "Bottom of the Home page"], ["/about", "Bottom of the About page"],
+        ["/services", "Bottom of the Services page"], ["/contact", "Bottom of the Contact page"], ["/faq", "Bottom of the FAQ page"],
+        ["/blog", "Bottom of the Blog page"], ["/news", "Bottom of the News page"], ["/gold-rates-today", "Bottom of the Gold Rates page"],
+        ["all", "Bottom of every page"],
+      ] },
+      { key: "published", label: "Show on website", type: "toggle", default: true },
+      { key: "inMenu", label: "Add to the top menu (new pages only)", type: "toggle" },
+      { key: "body", label: "Content", type: "html" },
+      { key: "slug", label: "Web address (new pages only)", type: "text", optional: true, hint: "Leave empty and it is made from the title." },
+    ]),
+  },
   business: {
-    title: "Business Details", group: "Business", path: "/contact",
-    description: "Phone, address and hours used in the header, footer, contact sections and WhatsApp button.",
+    title: "Contact page & addresses", group: "Business", path: "/contact",
+    description: "Your phone, email and addresses, shown on the Contact page, footer and contact sections.",
     fields: [
       { key: "phone", label: "Phone (for calls and WhatsApp)", type: "text", hint: "With country code, no spaces. Example: +919810100561" },
       { key: "phoneDisplay", label: "Phone (as shown)", type: "text" },
       { key: "email", label: "Email", type: "email" },
-      { key: "address", label: "Address", type: "textarea" },
+      { key: "address", label: "Main address", type: "textarea" },
       { key: "hours", label: "Opening hours", type: "text" },
       { key: "mapUrl", label: "Google Maps link", type: "url" },
       { key: "mapEmbedUrl", label: "Map shown on the website", type: "url", hint: "Ask your developer before changing. It ends with output=embed" },
+      { key: "branches", label: "More addresses", type: "group", item: "Address", fields: [
+        { key: "title", label: "Shop or branch name", type: "text" },
+        { key: "address", label: "Address", type: "textarea" },
+        { key: "phone", label: "Phone (optional)", type: "text", optional: true },
+        { key: "hours", label: "Opening hours (optional)", type: "text", optional: true },
+        { key: "mapUrl", label: "Google Maps link (optional)", type: "url", optional: true, hint: "Left empty, Directions searches for the address." },
+      ] },
     ],
   },
   banners: {
@@ -61,12 +88,12 @@ export const SECTIONS: Record<Exclude<ContentKey, "rates" | "pages">, Section> =
   },
   services: {
     title: "Service Cards", group: "Home page", path: "/#services",
-    description: "The Gold, Silver and Diamond cards.",
+    description: "The Gold, Silver and Diamond cards. You can add or remove cards.",
     fields: cards("Card", [
       { key: "title", label: "Title", type: "text" },
       { key: "description", label: "Description", type: "textarea" },
       { key: "features", label: "Bullet points", type: "lines", hint: "One per line" },
-    ], true),
+    ]),
   },
   about: {
     title: "About Section", group: "Home page", path: "/#about",
@@ -133,6 +160,8 @@ export const isSectionKey = (value: string): value is SectionKey =>
 const RESERVED_SLUGS = ["cash-for-gold-lajpat-nagar-delhi-guide", "how-to-sell-gold-in-lajpat-nagar-howto"];
 const MAX = { text: 300, textarea: 6000 };
 
+const slugify = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
 /** Coerces untrusted input to the section's shape; throws a readable message. */
 export function cleanContent(key: SectionKey, input: unknown) {
   const clean = (fields: Field[], value: unknown, where: string): Record<string, unknown> => {
@@ -141,6 +170,12 @@ export function cleanContent(key: SectionKey, input: unknown) {
       const raw = source[field.key];
       const label = `${where}${field.label}`;
       if (field.type === "toggle") return [field.key, raw === true];
+      if (field.type === "select") return [field.key, field.options.some(([v]) => v === raw) ? raw : field.options[0][0]];
+      if (field.type === "html") {
+        const html = cleanHtml(String(raw ?? ""));
+        if (html.length > 100_000) throw new Error(`${label} is too long`);
+        return [field.key, html];
+      }
       if (field.type === "lines") {
         const lines = (Array.isArray(raw) ? raw : []).map((l) => String(l).trim()).filter(Boolean).slice(0, 30);
         if (!lines.length) throw new Error(`${label}: add at least one line`);
@@ -152,9 +187,9 @@ export function cleanContent(key: SectionKey, input: unknown) {
       }
       const text = String(raw ?? "").trim().slice(0, field.type === "textarea" ? MAX.textarea : MAX.text);
       if (!text && !field.optional) throw new Error(`${label} is required`);
-      if (field.type === "url" && !/^https:\/\/\S+$/.test(text)) throw new Error(`${label} must start with https://`);
-      if (field.type === "email" && !/^\S+@\S+\.\S+$/.test(text)) throw new Error(`${label} is not a valid email`);
-      if (field.type === "date" && !/^\d{4}-\d{2}-\d{2}$/.test(text)) throw new Error(`${label} is not a valid date`);
+      if (text && field.type === "url" && !/^https:\/\/\S+$/.test(text)) throw new Error(`${label} must start with https://`);
+      if (text && field.type === "email" && !/^\S+@\S+\.\S+$/.test(text)) throw new Error(`${label} is not a valid email`);
+      if (text && field.type === "date" && !/^\d{4}-\d{2}-\d{2}$/.test(text)) throw new Error(`${label} is not a valid date`);
       return [field.key, text];
     }));
   };
@@ -167,12 +202,22 @@ export function cleanContent(key: SectionKey, input: unknown) {
   if (key === "blog") {
     const seen = new Set<string>();
     for (const post of data.items as { slug: string; title: string }[]) {
-      post.slug ||= post.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      post.slug ||= slugify(post.title);
       if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(post.slug)) throw new Error(`"${post.title}": the web address may only use small letters, numbers and dashes`);
       if (RESERVED_SLUGS.includes(post.slug)) throw new Error(`"${post.slug}" is used by a fixed page. Choose another web address.`);
       if (seen.has(post.slug)) throw new Error(`Two posts use the web address "${post.slug}"`);
       seen.add(post.slug);
     }
+  }
+  if (key === "custom") {
+    const seen = new Set<string>();
+    (data.items as { title: string; slug: string; place: string }[]).forEach((page, i) => {
+      page.slug ||= slugify(page.title) || `page-${i + 1}`;
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(page.slug)) throw new Error(`"${page.title}": the web address may only use small letters, numbers and dashes`);
+      if (page.place !== "own") return;
+      if (seen.has(page.slug)) throw new Error(`Two pages use the web address "${page.slug}". Change one of them.`);
+      seen.add(page.slug);
+    });
   }
   return data;
 }

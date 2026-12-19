@@ -15,6 +15,7 @@ export async function GET() {
   const paths: string[] = [
     ...SITEMAP_PATHS.filter((path) => !managed.has(path)),
     ...items.filter((post) => post.published).map((post) => `/blog/${post.slug}`),
+    ...(await getContent("custom")).items.filter((p) => p.published && p.place === "own").map((p) => `/p/${p.slug}`),
   ];
 
   const urls = paths.map((path) => {

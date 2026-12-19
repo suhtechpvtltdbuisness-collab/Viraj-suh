@@ -15,11 +15,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function OldGoldExchangePage() {
   return (
-    <main className="min-h-screen bg-white">
-      <section className="mx-auto max-w-5xl px-4 py-12">
+    <main className="bg-white">
+      <section className="mx-auto max-w-5xl px-4 py-8">
         <h1 className="text-3xl font-bold text-gray-900"><T>{"Old Gold Exchange"}</T></h1>
         <p className="mt-4 text-gray-700"><T>{"Exchange or upgrade old gold jewellery after reviewing purity, weight, rate source, deductions, making charges, and any applicable taxes."}</T></p>
-        <h2 className="mt-8 text-2xl font-semibold text-gray-900"><T>{"Exchange or sell?"}</T></h2>
+        <h2 className="mt-5 text-2xl font-semibold text-gray-900"><T>{"Exchange or sell?"}</T></h2>
         <p className="mt-3 text-gray-700"><T>{"Ask the team to show the calculation for both options where available. The final terms depend on the item and the current business policy."}</T></p>
         <div className="mt-6 flex gap-3">
           <a href="/contact" className="rounded bg-yellow-600 px-5 py-3 text-white"><T>{"Get a Quote"}</T></a>

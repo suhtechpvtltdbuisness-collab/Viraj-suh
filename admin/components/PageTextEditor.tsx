@@ -1,6 +1,6 @@
 "use client";
 
-import { Image as ImageIcon, RotateCcw, Save, Type, Upload } from "lucide-react";
+import { Image as ImageIcon, RotateCcw, Save, Trash2, Type, Upload } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
@@ -9,6 +9,7 @@ import { useToast } from "./Toast";
 import { useUnsavedGuard } from "./useUnsavedGuard";
 
 type Entry = { from: string; to: string };
+const REMOVED = "\u200B";
 const isImage = (value: string) => /^\/images\/.+\.(jpe?g|png|webp)$/i.test(value);
 
 const NAMES: Record<string, string> = {
@@ -109,9 +110,9 @@ export default function PageTextEditor({ pages, initial, tab, websiteUrl }: {
     toast("Photo uploaded. Now press Save.");
   };
 
-  const undo = (from: string) => (
+  const undo = (from: string, label = "Use original") => (
     <button className="flex shrink-0 items-center gap-1 text-xs font-semibold text-amber-700" onClick={() => set(from, undefined)}>
-      <RotateCcw className="h-3 w-3" />Use original
+      <RotateCcw className="h-3 w-3" />{label}
     </button>
   );
 
@@ -173,18 +174,27 @@ export default function PageTextEditor({ pages, initial, tab, websiteUrl }: {
           <ul className="space-y-3">
             {shown.map((from) => {
               const value = values[from];
+              if (value === REMOVED) {
+                return (
+                  <li key={from} className="card flex items-center justify-between gap-3 border-red-200 bg-red-50 p-3">
+                    <p className="text-sm text-gray-500"><span className="font-semibold text-red-700">Removed from website: </span><s>{from}</s></p>
+                    {undo(from, "Put back")}
+                  </li>
+                );
+              }
               return (
                 <li key={from} className={`card p-3 ${value !== undefined ? "border-amber-300 bg-amber-50/40" : ""}`}>
                   <textarea className="input" rows={Math.min(6, Math.ceil((value ?? from).length / 80) || 1)} value={value ?? from} aria-label={from}
                     onChange={(e) => set(from, e.target.value === from ? undefined : e.target.value)}
                     // An emptied box would leave the website showing the original, so show that.
                     onBlur={() => { if (value !== undefined && !value.trim()) set(from, undefined); }} />
-                  {value !== undefined && (
-                    <div className="mt-2 flex items-start justify-between gap-3">
-                      <p className="text-xs text-gray-500">Original: {from}</p>
-                      {undo(from)}
-                    </div>
-                  )}
+                  <div className="mt-2 flex items-start gap-3">
+                    <p className="mr-auto text-xs text-gray-500">{value !== undefined && <>Original: {from}</>}</p>
+                    {value !== undefined && undo(from)}
+                    <button className="flex shrink-0 items-center gap-1 text-xs font-semibold text-red-600" onClick={() => set(from, REMOVED)}>
+                      <Trash2 className="h-3 w-3" />Delete line
+                    </button>
+                  </div>
                 </li>
               );
             })}

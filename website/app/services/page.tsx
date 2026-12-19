@@ -44,14 +44,14 @@ const icons = [Coins, Gem, RefreshCw, ShieldCheck, Truck];
 
 export default function ServicesHubPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:py-8">
       <header className="max-w-3xl">
         <p className="mb-3 font-semibold uppercase tracking-[0.18em] text-amber-700"><T>{"Services"}</T></p>
         <h1 className="text-4xl font-bold text-gray-900 sm:text-5xl"><T>{"Jewellery evaluation services in Delhi"}</T></h1>
         <p className="mt-5 text-lg leading-8 text-gray-700"><T>{"Start with the service that matches your item or question. Each guide explains what to confirm about testing, rates, documents, and payment."}</T></p>
       </header>
 
-      <div className="mt-12 grid gap-8 md:grid-cols-2">
+      <div className="mt-6 grid gap-8 md:grid-cols-2">
         {serviceGroups.map((group, groupIndex) => {
           const Icon = icons[groupIndex] ?? Coins;
           return (
@@ -74,7 +74,7 @@ export default function ServicesHubPage() {
         })}
       </div>
 
-      <section className="mt-12 rounded-2xl bg-amber-50 p-7" aria-labelledby="service-next-step">
+      <section className="mt-6 rounded-2xl bg-amber-50 p-7" aria-labelledby="service-next-step">
         <h2 id="service-next-step" className="text-2xl font-bold text-gray-900"><T>{"Need help choosing a service?"}</T></h2>
         <p className="mt-3 max-w-3xl leading-7 text-gray-700"><T>{"Contact the team with the item type and your preferred location. Ask for the current hours, required identification, and whether an appointment is needed."}</T></p>
         <Link href="/contact" className="mt-6 inline-flex rounded-lg bg-amber-600 px-5 py-3 font-semibold text-white hover:bg-amber-700"><T>{"Contact and directions"}</T></Link>

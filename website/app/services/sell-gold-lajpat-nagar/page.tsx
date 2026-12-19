@@ -15,11 +15,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function SellGoldLajpatNagarPage() {
   return (
-    <main className="min-h-screen bg-white">
-      <section className="mx-auto max-w-5xl px-4 py-12">
+    <main className="bg-white">
+      <section className="mx-auto max-w-5xl px-4 py-8">
         <h1 className="text-3xl font-bold text-gray-900"><T>{"Sell Gold in Lajpat Nagar"}</T></h1>
         <p className="mt-4 text-gray-700"><T>{"Looking to sell old gold in Delhi? Visit or contact the Lajpat Nagar team to confirm the current evaluation process, required documents, payment options, and appointment details."}</T></p>
-        <h2 className="mt-8 text-2xl font-semibold text-gray-900"><T>{"Before you visit"}</T></h2>
+        <h2 className="mt-5 text-2xl font-semibold text-gray-900"><T>{"Before you visit"}</T></h2>
         <p className="mt-3 text-gray-700"><T>{"Bring the item and the documents requested by the team. Ask how purity, net weight, rate source, stones, and deductions will be recorded in the quote."}</T></p>
         <div className="mt-6 flex gap-3">
           <a href="/services/cash-for-gold" className="rounded border px-5 py-3"><T>{"Cash for Gold"}</T></a>

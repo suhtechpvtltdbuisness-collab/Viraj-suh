@@ -10,10 +10,10 @@ export default function About() {
 
   return (
     <section
-      className="py-20 bg-gradient-to-b from-amber-50 to-white"
+      className="py-10 bg-gradient-to-b from-amber-50 to-white"
     >
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
+        <div className="text-center mb-8">
           <h2 className="text-4xl md:text-5xl font-bold font-playfair text-gray-800 mb-4"><T>{"About"}</T>{" "}
             <span className="bg-gradient-to-r from-amber-600 to-yellow-600 bg-clip-text text-transparent"><T>{"Viraj Jewellers"}</T></span>
           </h2>
@@ -22,7 +22,7 @@ export default function About() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
+        <div className="grid md:grid-cols-2 gap-12 items-center mb-8">
           <div className="space-y-6">
             <h3 className="text-3xl font-bold text-gray-800 font-playfair">
               <T>{about.processTitle}</T>

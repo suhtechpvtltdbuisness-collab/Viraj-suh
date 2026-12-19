@@ -56,8 +56,8 @@ export default async function HowToSellGoldLajpatNagar() {
   };
 
   return (
-    <main className="min-h-screen bg-white">
-      <article className="mx-auto max-w-3xl px-4 py-12">
+    <main className="bg-white">
+      <article className="mx-auto max-w-3xl px-4 py-8">
         <h1 className="text-3xl font-bold text-gray-900"><T>{"How to Sell Gold in Lajpat Nagar (Step-by-Step)"}</T></h1>
         <p className="mt-4 text-gray-700"><T>{"Follow these steps to prepare for a gold evaluation in Lajpat Nagar. Compare the written calculation and confirm the current terms before deciding."}</T></p>
         <ol className="mt-6 list-decimal space-y-2 pl-6 text-gray-700">
@@ -67,7 +67,7 @@ export default async function HowToSellGoldLajpatNagar() {
           <li><T>{"Review the detailed evaluation and final quote."}</T></li>
           <li><T>{"Confirm the payment method and written transaction record."}</T></li>
         </ol>
-        <div className="mt-8 flex gap-3">
+        <div className="mt-5 flex gap-3">
           <Link className="rounded bg-yellow-600 px-5 py-3 text-white" href="/contact"><T>{"Contact and directions"}</T></Link>
           <Link className="rounded border px-5 py-3" href="/services/cash-for-gold"><T>{"Cash for Gold"}</T></Link>
         </div>

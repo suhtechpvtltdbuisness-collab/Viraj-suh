@@ -35,8 +35,8 @@ export default async function BlogIndexPage() {
   };
 
   return (
-    <main className="min-h-screen bg-white">
-      <section className="mx-auto max-w-5xl px-4 py-12">
+    <main className="bg-white">
+      <section className="mx-auto max-w-5xl px-4 py-8">
         <h1 className="text-3xl font-bold text-gray-900"><T>{"Blog"}</T></h1>
         <ul className="mt-6 space-y-3">
           {posts.map((p) => (

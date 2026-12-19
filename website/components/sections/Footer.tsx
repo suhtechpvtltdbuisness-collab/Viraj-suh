@@ -2,6 +2,7 @@ import T from "@/components/T";
 import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { getBusiness } from "@/lib/business";
+import { directionsUrl } from "@/lib/maps";
 
 const serviceLinks = [
   { name: "All services", href: "/services" },
@@ -24,7 +25,7 @@ export default async function Footer() {
   const business = await getBusiness();
   return (
     <footer className="bg-gradient-to-br from-gray-900 to-gray-800 text-white">
-      <div className="container mx-auto px-4 py-14">
+      <div className="container mx-auto px-4 py-8">
         <div className="grid gap-10 md:grid-cols-3 lg:grid-cols-4">
           <div className="space-y-5">
             <Link href="/" className="inline-flex items-center gap-3">
@@ -72,6 +73,15 @@ export default async function Footer() {
                 <MapPin className="mt-1 h-5 w-5 shrink-0 text-amber-500" aria-hidden="true" />
                 <span><T>{business.address}</T></span>
               </p>
+              {business.branches.map((branch, i) => (
+                <p key={i} className="flex items-start gap-3">
+                  <MapPin className="mt-1 h-5 w-5 shrink-0 text-amber-500" aria-hidden="true" />
+                  <a href={directionsUrl(branch)} target="_blank" rel="noopener noreferrer" className="hover:text-amber-300">
+                    <strong className="block text-white">{branch.title}</strong>{branch.address}
+                    {branch.phone && <span className="block">{branch.phone}</span>}
+                  </a>
+                </p>
+              ))}
               <p className="flex items-center gap-3">
                 <Phone className="h-5 w-5 shrink-0 text-amber-500" aria-hidden="true" />
                 <a href={business.telHref} className="hover:text-amber-300"><T>{business.phoneDisplay}</T></a>
@@ -88,7 +98,7 @@ export default async function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-gray-700 pt-6 text-center text-sm text-gray-400">
+        <div className="mt-6 border-t border-gray-700 pt-6 text-center text-sm text-gray-400">
           <p>© {new Date().getFullYear()}<T>{" Viraj Jewellers. All rights reserved."}</T></p>
           <p className="mt-2"><T>{"Please confirm rates, documents, and payment options with the team before visiting."}</T></p>
         </div>

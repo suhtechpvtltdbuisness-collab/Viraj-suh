@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarClock, Image as ImageIcon, IndianRupee, MessageCircle, Newspaper, Type } from "lucide-react";
+import { ArrowRight, CalendarClock, Image as ImageIcon, IndianRupee, MessageCircle, FilePlus2, Type } from "lucide-react";
 import Link from "next/link";
 import { CountUp, TrendChart } from "@/components/Dashboard";
 import { requireAuth } from "@/lib/auth";
@@ -53,7 +53,7 @@ export default async function DashboardPage() {
           { href: "/rates", icon: IndianRupee, label: "Change gold rate" },
           { href: "/page-text", icon: Type, label: "Change website text" },
           { href: "/page-text?tab=photos", icon: ImageIcon, label: "Change photos" },
-          { href: "/content/news", icon: Newspaper, label: "Add news" },
+          { href: "/content/custom", icon: FilePlus2, label: "Add new page" },
         ].map(({ href, icon: Icon, label }) => (
           <Link key={href} href={href} className="card flex items-center gap-3 p-4 font-semibold transition hover:border-amber-300 hover:shadow-md">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-700"><Icon className="h-5 w-5" /></span>

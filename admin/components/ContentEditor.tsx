@@ -8,6 +8,7 @@ import { resetContent, saveContent } from "@/app/(panel)/actions";
 import { SECTIONS, type Field, type SectionKey } from "@/lib/content-schema";
 import { formatWhen } from "@/lib/leads";
 import Preview from "./Preview";
+import RichEditor from "./RichEditor";
 import { useToast } from "./Toast";
 import { useUnsavedGuard } from "./useUnsavedGuard";
 
@@ -58,7 +59,7 @@ export default function ContentEditor({ sectionKey, initial, updatedAt, websiteU
         <a href={`${websiteUrl}${section.path}`} target="_blank" rel="noreferrer" className="btn-ghost"><ExternalLink className="h-4 w-4" />See on website</a>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
+      <div className={sectionKey === "custom" ? "space-y-6" : "grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]"}>
         <div>
           <div className="card space-y-4 p-5">
             <Fields fields={section.fields} value={data} onChange={setData} />
@@ -115,6 +116,26 @@ function Fields({ fields, value, onChange }: { fields: Field[]; value: Data; onC
           );
         }
 
+        if (field.type === "select") {
+          return (
+            <label key={field.key} className="block">
+              <span className="mb-1 block text-sm font-medium text-gray-700">{field.label}</span>
+              <select className="input" value={String(current ?? field.options[0][0])} onChange={(e) => set(e.target.value)}>
+                {field.options.map(([v, label]) => <option key={v} value={v}>{label}</option>)}
+              </select>
+            </label>
+          );
+        }
+
+        if (field.type === "html") {
+          return (
+            <div key={field.key}>
+              <p className="mb-1 text-sm font-medium text-gray-700">{field.label}</p>
+              <RichEditor value={String(current ?? "")} onChange={set} />
+            </div>
+          );
+        }
+
         const text = field.type === "lines" ? ((current as string[]) ?? []).join("\n") : String(current ?? "");
         return (
           <label key={field.key} className="block">
@@ -135,7 +156,7 @@ function Fields({ fields, value, onChange }: { fields: Field[]; value: Data; onC
 
 const emptyItem = (fields: Field[]): Data =>
   Object.fromEntries(fields.map((f) => [f.key,
-    f.type === "toggle" ? false : f.type === "lines" || f.type === "group" ? [] : f.type === "date" ? new Date().toLocaleDateString("en-CA") : ""]));
+    f.type === "toggle" ? f.default ?? false : f.type === "select" ? f.options[0][0] : f.type === "lines" || f.type === "group" ? [] : f.type === "date" ? new Date().toLocaleDateString("en-CA") : ""]));
 
 function Group({ field, items, onChange }: { field: Extract<Field, { type: "group" }>; items: Data[]; onChange: (next: Data[]) => void }) {
   const [open, setOpen] = useState<number | null>(null);

@@ -1,4 +1,4 @@
-import { ChevronRight, Image as ImageIcon, Type } from "lucide-react";
+import { ChevronRight, FilePlus2, Image as ImageIcon, Type } from "lucide-react";
 import Link from "next/link";
 import { requireAuth } from "@/lib/auth";
 import { SECTIONS } from "@/lib/content-schema";
@@ -21,6 +21,7 @@ export default async function EditWebsitePage() {
 
       <div className="grid gap-3 sm:grid-cols-2">
         {[
+          { href: "/content/custom", icon: FilePlus2, title: "Add a new page or block", text: "Write like in Notepad or paste HTML. Delete it any time." },
           { href: "/page-text", icon: Type, title: "Change any text", text: "Headings, paragraphs and buttons on any page." },
           { href: "/page-text?tab=photos", icon: ImageIcon, title: "Change photos", text: "Logo and pictures shown on the website." },
         ].map(({ href, icon: Icon, title, text }) => (
@@ -39,7 +40,7 @@ export default async function EditWebsitePage() {
         <section key={group}>
           <h2 className="mb-3 font-display text-xl font-bold">{heading}</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {Object.entries(SECTIONS).filter(([, s]) => s.group === group).map(([key, s]) => (
+            {Object.entries(SECTIONS).filter(([, s]) => s.group === group && s !== SECTIONS.custom).map(([key, s]) => (
               <Link key={key} href={`/content/${key}`} className="card p-4 transition hover:border-amber-300 hover:shadow-md">
                 <span className="block font-semibold">{s.title}</span>
                 <span className="text-sm text-gray-500">{s.description}</span>

@@ -15,11 +15,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function ReleasePledgedGoldPage() {
   return (
-    <main className="min-h-screen bg-white">
-      <section className="mx-auto max-w-5xl px-4 py-12">
+    <main className="bg-white">
+      <section className="mx-auto max-w-5xl px-4 py-8">
         <h1 className="text-3xl font-bold text-gray-900"><T>{"Release Pledged Gold"}</T></h1>
         <p className="mt-4 text-gray-700"><T>{"We can explain general settlement steps and documentation questions. Contact the lender and obtain professional advice before making a financial decision; this page is not a loan approval or legal offer."}</T></p>
-        <h2 className="mt-8 text-2xl font-semibold text-gray-900"><T>{"Documents to ask about"}</T></h2>
+        <h2 className="mt-5 text-2xl font-semibold text-gray-900"><T>{"Documents to ask about"}</T></h2>
         <p className="mt-3 text-gray-700"><T>{"Ask the lender about the current outstanding statement, pledge receipt, closure process, NOC, identity documents, and payment instructions."}</T></p>
         <div className="mt-6 flex gap-3">
           <a href="/contact" className="rounded bg-yellow-600 px-5 py-3 text-white"><T>{"Talk to an Expert"}</T></a>

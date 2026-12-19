@@ -41,8 +41,8 @@ const articleLd = {
 export default async function CashForGoldLajpatNagarGuide() {
   const tx = await getT();
   return (
-    <main className="min-h-screen bg-white">
-      <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <main className="bg-white">
+      <article className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
         <h1 className="text-3xl font-bold text-gray-900"><T>{"Cash for Gold in Lajpat Nagar: Complete Guide"}</T></h1>
         <p className="mt-4 text-sm text-gray-500"><T>{"Published and updated: "}</T><time dateTime="2026-07-23"><T>{"23 July 2026"}</T></time>
         </p>
@@ -56,7 +56,7 @@ export default async function CashForGoldLajpatNagarGuide() {
           className="mt-6 h-auto rounded-lg object-cover"
         />
 
-        <div className="prose prose-lg mt-8 max-w-none text-gray-700">
+        <div className="prose prose-lg mt-5 max-w-none text-gray-700">
           <p><T>{"Selling gold is easier when you understand the information behind a quote. The final amount can depend on purity, net weight, the rate source, item condition, stones, deductions, documents, and payment terms. Use this guide to prepare questions before contacting a buyer in Lajpat Nagar."}</T></p>
 
           <h2><T>{"1. Check the rate source and unit"}</T></h2>

@@ -286,9 +286,9 @@ export default function SellGoldPage() {
   ];
 
   return (
-    <div className="py-16 bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50 min-h-screen">
+    <div className="py-8 bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
+        <div className="text-center mb-6">
           <DollarSign className="h-16 w-16 mx-auto mb-6 text-yellow-500" />
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4"><T>{"Sell Your Old Gold"}</T></h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto"><T>{"Use the displayed rates as a reference and confirm the final calculation, documents, and payment method with the team."}</T></p>
@@ -361,7 +361,7 @@ export default function SellGoldPage() {
             </Card>
           </div>
 
-          <div className="lg:col-span-2 space-y-8">
+          <div className="lg:col-span-2 space-y-5">
             <Card className="shadow-lg">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">

@@ -63,9 +63,9 @@ export default async function NoidaLocationPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="bg-white">
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-yellow-50 to-amber-50 py-16">
+      <section className="bg-gradient-to-r from-yellow-50 to-amber-50 py-8">
         <div className="mx-auto max-w-6xl px-4">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4"><T>{"Cash for Gold, Silver & Diamond in Noida"}</T></h1>
           <p className="text-xl text-gray-700 mb-6 max-w-3xl"><T>{"Noida coverage for gold, silver, and diamond evaluation must be confirmed with the team before you rely on this page for a visit."}</T></p>
@@ -85,9 +85,9 @@ export default async function NoidaLocationPage() {
       </section>
 
       {/* Services Grid */}
-      <section className="py-16 bg-white">
+      <section className="py-8 bg-white">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-3xl font-bold text-gray-900 mb-10 text-center"><T>{"Our Services in Noida"}</T></h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-6 text-center"><T>{"Our Services in Noida"}</T></h2>
           <div className="grid md:grid-cols-3 gap-8">
             {services.map((service, index) => (
               <div
@@ -110,7 +110,7 @@ export default async function NoidaLocationPage() {
       </section>
 
       {/* Cash for Gold in Noida - Detailed Section */}
-      <section id="cash-for-gold-noida" className="py-16 bg-gray-50">
+      <section id="cash-for-gold-noida" className="py-8 bg-gray-50">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-3xl font-bold text-gray-900 mb-6"><T>{"Cash for Gold in Noida"}</T></h2>
           <div className="prose max-w-none text-gray-700 space-y-4">
@@ -134,7 +134,7 @@ export default async function NoidaLocationPage() {
       </section>
 
       {/* Cash for Silver in Noida */}
-      <section id="cash-for-silver-noida" className="py-16 bg-white">
+      <section id="cash-for-silver-noida" className="py-8 bg-white">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-3xl font-bold text-gray-900 mb-6"><T>{"Cash for Silver in Noida"}</T></h2>
           <div className="grid md:grid-cols-2 gap-8">
@@ -188,14 +188,14 @@ export default async function NoidaLocationPage() {
       </section>
 
       {/* Diamond Buyers in Noida */}
-      <section id="diamond-buyers-noida" className="py-16 bg-gray-50">
+      <section id="diamond-buyers-noida" className="py-8 bg-gray-50">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-3xl font-bold text-gray-900 mb-6"><T>{"Diamond Buyers in Noida"}</T></h2>
           <div className="prose max-w-none text-gray-700 space-y-4">
             <p className="text-lg">
               <strong><T>{"Viraj Jewellers"}</T></strong><T>{" is listed here as a service-area"}</T>{" "}
               <strong><T>{"Diamond Buyer in Noida"}</T></strong><T>{", offering customers a service page for customers asking about diamond jewellery evaluation. Confirm coverage and current terms with the team."}</T></p>
-            <div className="grid md:grid-cols-2 gap-8 my-8">
+            <div className="grid md:grid-cols-2 gap-8 my-5">
               <div className="bg-white rounded-xl p-6 shadow-sm">
                 <h3 className="text-xl font-bold text-gray-900 mb-4"><T>{"We Purchase"}</T></h3>
                 <ul className="space-y-2 text-gray-700">
@@ -243,7 +243,7 @@ export default async function NoidaLocationPage() {
       </section>
 
       {/* Coverage Areas */}
-      <section className="py-16 bg-white">
+      <section className="py-8 bg-white">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-3xl font-bold text-gray-900 mb-6 text-center"><T>{"Service Coverage Across Noida"}</T></h2>
           <div className="bg-gradient-to-br from-yellow-50 to-amber-50 rounded-xl p-8">
@@ -267,10 +267,10 @@ export default async function NoidaLocationPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 bg-gradient-to-r from-yellow-600 to-amber-600">
+      <section className="py-8 bg-gradient-to-r from-yellow-600 to-amber-600">
         <div className="mx-auto max-w-4xl px-4 text-center text-white">
           <h2 className="text-3xl md:text-4xl font-bold mb-4"><T>{"Ready to Sell Your Gold, Silver, or Diamond in Noida?"}</T></h2>
-          <p className="text-xl mb-8 opacity-90"><T>{"Understand the valuation process and confirm current payment options with the team"}</T></p>
+          <p className="text-xl mb-5 opacity-90"><T>{"Understand the valuation process and confirm current payment options with the team"}</T></p>
           <div className="flex flex-wrap justify-center gap-4">
             <a
               href={business.telHref}
@@ -288,9 +288,9 @@ export default async function NoidaLocationPage() {
       </section>
 
       {/* Location & Contact */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-8 bg-gray-50">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center"><T>{"Visit Our Main Branch"}</T></h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-5 text-center"><T>{"Visit Our Main Branch"}</T></h2>
           <div className="grid md:grid-cols-2 gap-8">
             <div className="space-y-6">
               <div className="flex items-start gap-4">
@@ -336,7 +336,7 @@ export default async function NoidaLocationPage() {
       </section>
 
       {/* Related Links */}
-      <section className="py-12 bg-white border-t">
+      <section className="py-8 bg-white border-t">
         <div className="mx-auto max-w-6xl px-4">
           <h3 className="text-xl font-bold text-gray-900 mb-6"><T>{"Related Services"}</T></h3>
           <div className="grid md:grid-cols-4 gap-4">

@@ -101,9 +101,9 @@ export default function DoorStepService() {
   };
 
   return (
-    <section className="py-16 bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50">
+    <section className="py-8 bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
+        <div className="text-center mb-6">
           <h2 className="text-4xl font-bold text-gray-900 mb-4"><T>{"Door-Step Gold Services"}</T></h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto"><T>{"Ask whether appointment-based home service is available for gold testing, selling, or cash-for-gold enquiries in your area."}</T></p>
         </div>

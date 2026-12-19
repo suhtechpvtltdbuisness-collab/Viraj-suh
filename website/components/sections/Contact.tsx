@@ -44,7 +44,7 @@ export default function Contact() {
     {
       icon: <MapPin className="h-6 w-6 text-amber-600" />,
       title: "Office Address",
-      details: [business.address],
+      details: [business.address, ...business.branches.map((b) => `${b.title}: ${b.address}`)],
       action: "Get Directions"
     }
   ];
@@ -107,10 +107,10 @@ export default function Contact() {
   };
 
   return (
-    <section className="py-20 bg-gradient-to-b from-amber-50 to-amber-100">
+    <section className="py-10 bg-gradient-to-b from-amber-50 to-amber-100">
       <div className="container mx-auto px-4">
         {/* Section Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-8">
           <h2 className="text-4xl md:text-5xl font-bold font-playfair text-gray-800 mb-4"><T>{"Get In "}</T><span className="bg-gradient-to-r from-amber-600 to-yellow-600 bg-clip-text text-transparent"><T>{"Touch"}</T></span>
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed"><T>{"Contact us to confirm the current evaluation process, documents, rate source, and payment options."}</T></p>
@@ -238,7 +238,7 @@ export default function Contact() {
           </Card>
 
           {/* Contact Information */}
-          <div className="space-y-8">
+          <div className="space-y-5">
             {/* Contact Details */}
             <div className="space-y-6">
               {contactInfo.map((info, index) => (

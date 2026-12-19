@@ -49,8 +49,8 @@ export default async function BestGoldBuyerPage() {
 
 
   return (
-    <main className="min-h-screen bg-white">
-      <section className="mx-auto max-w-5xl px-4 py-12">
+    <main className="bg-white">
+      <section className="mx-auto max-w-5xl px-4 py-8">
         <h1 className="text-3xl font-bold text-gray-900"><T>{"How to Choose a Gold Buyer in Lajpat Nagar"}</T></h1>
         <p className="mt-4 text-gray-700"><T>{"Looking for a gold buyer in Lajpat Nagar? Compare testing, rate explanation, documents, payment methods, privacy, and reviews before deciding. Contact Viraj Jewellers to confirm the current process."}</T></p>
 
@@ -60,14 +60,14 @@ export default async function BestGoldBuyerPage() {
           ))}
         </ul>
 
-        <div className="mt-8 flex gap-3">
+        <div className="mt-5 flex gap-3">
           <Link className="rounded bg-yellow-600 px-5 py-3 text-white" href="/contact"><T>{"Call Now"}</T></Link>
           <Link className="rounded border px-5 py-3" href="/services/cash-for-gold"><T>{"Cash for Gold"}</T></Link>
           <Link className="rounded border px-5 py-3" href="/blog/how-to-get-best-price-for-gold-in-delhi"><T>{"Get Best Price Tips"}</T></Link>
         </div>
 
         {/* On-page FAQ content */}
-        <div className="mt-10">
+        <div className="mt-6">
           <h2 className="text-2xl font-semibold text-gray-900"><T>{"FAQs"}</T></h2>
           <div className="mt-4 space-y-4">
             <div>

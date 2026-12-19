@@ -153,11 +153,11 @@ export default function LoanCalculatorPage() {
 
   return (
     <div
-      className="py-16 bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50"
+      className="py-8 bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50"
     >
       <div className="container mx-auto px-4">
         {/* Header */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-6">
           <Calculator className="h-16 w-16 mx-auto mb-6 text-yellow-500" />
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4"><T>{"Cash For Gold Calculator"}</T></h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto"><T>{"Use the calculator as an illustrative estimate for amount, EMI, and repayment questions. It is not a loan approval or offer."}</T></p>
@@ -419,7 +419,7 @@ export default function LoanCalculatorPage() {
         </div>
 
         {/* Disclaimer */}
-        <div className="mt-12 bg-amber-50 border border-amber-200 rounded-lg p-6">
+        <div className="mt-6 bg-amber-50 border border-amber-200 rounded-lg p-6">
           <h4 className="font-bold text-amber-800 mb-3"><T>{"Important Notes:"}</T></h4>
           <ul className="text-sm text-amber-700 space-y-2">
             <li><T>{"• Interest rates are subject to change based on market conditions"}</T></li>

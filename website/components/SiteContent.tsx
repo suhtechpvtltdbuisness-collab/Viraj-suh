@@ -5,7 +5,7 @@ import { CONTENT_DEFAULTS, type ContentMap } from "@/shared/content";
 
 type SiteContent = Pick<
   ContentMap,
-  "business" | "banners" | "services" | "about" | "homeChecklist" | "pages"
+  "business" | "banners" | "services" | "about" | "homeChecklist" | "pages" | "custom"
 >;
 
 const Context = createContext<SiteContent>(CONTENT_DEFAULTS);

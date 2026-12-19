@@ -144,8 +144,8 @@ export default function GoldRatesTodayPage() {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50">
-      <section className="mx-auto max-w-5xl px-4 py-12">
+    <main className="bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50">
+      <section className="mx-auto max-w-5xl px-4 py-8">
         <div className="bg-white rounded-2xl shadow-2xl border border-yellow-200 overflow-hidden">
           {/* Header */}
           <div className="bg-gradient-to-r from-yellow-400 to-amber-500 p-6 text-white">
@@ -213,7 +213,7 @@ export default function GoldRatesTodayPage() {
             </div>
 
             {/* CTA Buttons */}
-            <div className="mt-8 flex flex-col sm:flex-row gap-4">
+            <div className="mt-5 flex flex-col sm:flex-row gap-4">
               <a
                 href="/services/cash-for-gold"
                 className="flex-1 text-center rounded-lg border-2 border-amber-600 px-6 py-4 font-bold text-amber-700 hover:bg-amber-50 transition-all duration-300 hover:scale-105"
@@ -225,7 +225,7 @@ export default function GoldRatesTodayPage() {
             </div>
 
             {/* Additional Info */}
-            <div className="mt-8 grid md:grid-cols-3 gap-4">
+            <div className="mt-5 grid md:grid-cols-3 gap-4">
               <div className="bg-blue-50 rounded-lg p-4 border border-blue-200">
                 <p className="text-blue-900 font-semibold mb-1"><T>{"✓ XRF Testing"}</T></p>
                 <p className="text-blue-700 text-sm"><T>{"On-spot purity verification"}</T></p>

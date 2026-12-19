@@ -41,7 +41,7 @@ export default function Banner() {
   if (!currentBanner) return null;
 
   return (
-    <section className="py-16 bg-gradient-to-r from-yellow-50 via-amber-50 to-orange-50 relative overflow-hidden">
+    <section className="py-8 bg-gradient-to-r from-yellow-50 via-amber-50 to-orange-50 relative overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-10 left-10 w-20 h-20 bg-yellow-400 rounded-full animate-float"></div>
@@ -70,7 +70,7 @@ export default function Banner() {
           </p>
 
           {/* Indicators */}
-          <div className="flex justify-center space-x-3 mt-8">
+          <div className="flex justify-center space-x-3 mt-5">
             {banners.map((_, index) => (
               <button
                 key={index}
@@ -86,7 +86,7 @@ export default function Banner() {
           </div>
 
           {/* Call to Action */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-8">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-5">
             <button 
               onClick={() => {
                 const element = document.getElementById('gold-check');

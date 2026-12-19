@@ -36,7 +36,7 @@ export default function HomePage() {
     <div className="min-h-screen bg-gradient-to-b from-amber-50 to-white">
       <Hero scrollY={scrollY} />
       <Banner />
-      <section className="mx-auto max-w-5xl px-4 py-10" aria-labelledby="local-service-heading">
+      <section className="mx-auto max-w-5xl px-4 py-6" aria-labelledby="local-service-heading">
         <h2 id="local-service-heading" className="text-3xl font-bold text-gray-900"><T>{"Gold Evaluation in Lajpat Nagar, Delhi"}</T></h2>
         <p className="mt-3 text-lg text-gray-700"><T>{"Understand how gold purity, weight, rate source, and payment method affect an evaluation. Contact the Viraj Jewellers team to confirm current details before visiting."}</T></p>
         <div className="mt-6 flex flex-wrap gap-3">

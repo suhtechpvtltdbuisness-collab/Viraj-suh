@@ -14,7 +14,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { trackPhoneClick } from "@/lib/analytics";
-import { useBusiness } from "@/components/SiteContent";
+import { useBusiness, useSiteContent } from "@/components/SiteContent";
 
 type NavItem = { name: string; href: string };
 
@@ -30,6 +30,11 @@ export default function Header() {
   const tx = useT();
   const business = useBusiness();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { custom } = useSiteContent();
+  const menu: NavItem[] = [
+    ...navItems,
+    ...custom.items.filter((i) => i.place === "own" && i.inMenu).map((i) => ({ name: i.title, href: `/p/${i.slug}` })),
+  ];
   const [liveGoldPrice, setLiveGoldPrice] = useState("₹—");
   const [pricesLoading, setPricesLoading] = useState(false);
 
@@ -125,7 +130,7 @@ export default function Header() {
           </Link>
 
           <div className="hidden items-center gap-5 md:flex lg:gap-7">
-            {navItems.map((item) => (
+            {menu.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -156,7 +161,7 @@ export default function Header() {
           <div id="mobile-navigation" className="mt-3 space-y-2 rounded-lg border border-yellow-200 bg-white p-3 shadow-lg md:hidden">
             <div className="rounded bg-yellow-50 p-3 text-sm text-gray-700"><T>{"Gold rate today: "}</T><strong><T>{liveGoldPrice}</T>/g</strong>
             </div>
-            {navItems.map((item) => (
+            {menu.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

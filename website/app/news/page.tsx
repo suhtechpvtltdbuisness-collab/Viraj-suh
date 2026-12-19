@@ -18,11 +18,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function NewsPage() {
   const { items: updates } = await getContent("news");
   return (
-    <main className="min-h-screen bg-white">
-      <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+    <main className="bg-white">
+      <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
         <h1 className="text-3xl font-bold text-gray-900"><T>{"Gold Market and Business Updates"}</T></h1>
         <p className="mt-4 max-w-3xl text-gray-700"><T>{"Practical updates for people researching gold evaluation, local services, and safe selling in Delhi. Verify live rates and service details with the team before visiting."}</T></p>
-        <div className="mt-10 space-y-6">
+        <div className="mt-6 space-y-6">
           {updates.map((update) => (
             <article key={update.title} className="rounded-lg border border-gray-200 bg-gray-50 p-6">
               <p className="text-sm text-gray-500">
@@ -33,7 +33,7 @@ export default async function NewsPage() {
             </article>
           ))}
         </div>
-        <Link href="/blog" className="mt-8 inline-block rounded bg-yellow-600 px-5 py-3 font-medium text-white hover:bg-yellow-700"><T>{"Read gold-selling guides"}</T></Link>
+        <Link href="/blog" className="mt-5 inline-block rounded bg-yellow-600 px-5 py-3 font-medium text-white hover:bg-yellow-700"><T>{"Read gold-selling guides"}</T></Link>
       </section>
     </main>
   );

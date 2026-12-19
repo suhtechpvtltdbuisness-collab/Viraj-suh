@@ -284,3 +284,17 @@ html {
     background-position: 0% 50%;
   }
 }
+
+/* Text written in the admin panel's editor. */
+.rich { line-height: 1.7; overflow-wrap: break-word; }
+.rich h1, .rich h2 { font-size: 1.6rem; font-weight: 700; margin: 1.2rem 0 .5rem; }
+.rich h3, .rich h4 { font-size: 1.25rem; font-weight: 700; margin: 1rem 0 .4rem; }
+.rich p { margin: .6rem 0; }
+.rich ul { list-style: disc; padding-left: 1.5rem; }
+.rich ol { list-style: decimal; padding-left: 1.5rem; }
+.rich a { color: #b45309; text-decoration: underline; }
+.rich img, .rich iframe { max-width: 100%; border-radius: .5rem; }
+.rich img { height: auto; }
+.rich table { border-collapse: collapse; width: 100%; }
+.rich th, .rich td { border: 1px solid #e5e7eb; padding: .4rem .6rem; text-align: left; }
+.rich blockquote { border-left: 4px solid #fcd34d; padding-left: 1rem; }

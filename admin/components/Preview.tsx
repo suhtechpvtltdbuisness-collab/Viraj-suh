@@ -1,11 +1,26 @@
 // A compact, website-styled rendering of what is being edited.
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { SectionKey } from "@/lib/content-schema";
+import { cleanHtml } from "@/lib/html";
 
 type Item = Record<string, any>;
 
 export default function Preview({ sectionKey, data }: { sectionKey: SectionKey; data: Record<string, any> }) {
   const items: Item[] = data.items ?? [];
+
+  if (sectionKey === "custom") {
+    return (
+      <div className="space-y-6">
+        {items.map((item, i) => (
+          <article key={i} className={item.published === false ? "opacity-40" : ""}>
+            <p className="font-display text-2xl font-bold text-gray-900">{item.title}</p>
+            <div className="rich" dangerouslySetInnerHTML={{ __html: cleanHtml(String(item.body ?? "")) }} />
+          </article>
+        ))}
+        {!items.length && <p className="text-sm text-gray-400">Press “Add page or block” to create your first one.</p>}
+      </div>
+    );
+  }
 
   if (sectionKey === "business") {
     const rows = [[MapPin, data.address], [Phone, data.phoneDisplay], [Mail, data.email], [Clock, data.hours]] as const;
@@ -13,6 +28,13 @@ export default function Preview({ sectionKey, data }: { sectionKey: SectionKey; 
       <div className="rounded-xl bg-gradient-to-br from-gray-900 to-gray-800 p-5 text-sm text-gray-300">
         <p className="mb-3 text-lg font-bold text-amber-300">Contact</p>
         {rows.map(([Icon, text], i) => <p key={i} className="mb-2 flex gap-2"><Icon className="h-4 w-4 shrink-0 text-amber-500" />{text}</p>)}
+        {(data.branches as Item[] | undefined)?.map((b, i) => (
+          <div key={i} className="mt-3 border-t border-white/10 pt-3">
+            <p className="font-semibold text-amber-200">{b.title}</p>
+            <p>{b.address}</p>
+            <p>{[b.phone, b.hours].filter(Boolean).join(" · ")}</p>
+          </div>
+        ))}
       </div>
     );
   }

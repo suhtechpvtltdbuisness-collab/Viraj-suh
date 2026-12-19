@@ -15,8 +15,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-white">
-      <section className="mx-auto max-w-5xl px-4 py-12">
+    <main className="bg-white">
+      <section className="mx-auto max-w-5xl px-4 py-8">
         <h1 className="text-3xl font-bold text-gray-900"><T>{"About Viraj Jewellers — Cash for Gold Lajpat Nagar"}</T></h1>
         <p className="mt-4 text-gray-700"><T>{"Viraj Jewellers provides information about gold evaluation in Lajpat Nagar and the steps customers can take before contacting the team. Confirm current testing, rates, payment options, and documentation with the business before visiting."}</T></p>
         <ul className="mt-6 list-disc space-y-2 pl-6 text-gray-700">
@@ -25,7 +25,7 @@ export default function AboutPage() {
           <li><T>{"Bring the documents requested by the team"}</T></li>
           <li><T>{"Review payment and transaction terms before deciding"}</T></li>
         </ul>
-        <div className="mt-8">
+        <div className="mt-5">
           <a
             href="/contact"
             className="rounded bg-yellow-600 px-5 py-3 font-medium text-white hover:bg-yellow-700"
