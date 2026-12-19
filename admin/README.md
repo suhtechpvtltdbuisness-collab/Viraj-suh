@@ -14,6 +14,9 @@ npm run dev                        # http://localhost:3001
 Start `backend/` first: the admin and the website reach the database only through it.
 `ADMIN_API_KEY` must match the one in `backend/.env`.
 
+Without `ADMIN_API_KEY` the panel runs in demo mode: it opens without a login,
+shows empty data and saves nothing. No backend is needed for that.
+
 ## How changes reach the website
 
 - The backend saves content in the `sitecontents` collection and uploaded images in
