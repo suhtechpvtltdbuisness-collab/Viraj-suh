@@ -1,7 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // shared/content.ts and lib/gold-rates.ts live in the website folder.
-  experimental: { externalDir: true },
+  // Content defaults live in the website folder.
+  // Room for a 2 MB image upload.
+  experimental: { externalDir: true, serverActions: { bodySizeLimit: "3mb" } },
   poweredByHeader: false,
   async headers() {
     return [

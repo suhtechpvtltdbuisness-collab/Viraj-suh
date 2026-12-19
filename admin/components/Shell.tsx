@@ -21,6 +21,7 @@ type Item = { href: string; label: string; group: string; icon: typeof Home; lea
 const NAV: Item[] = [
   { href: "/", label: "Dashboard", group: "Overview", icon: LayoutDashboard },
   { href: "/rates", label: "Gold Rates", group: "Overview", icon: IndianRupee },
+  { href: "/page-text", label: "Page Text & Images", group: "Pages", icon: FileText },
   ...LEAD_KEYS.map((key) => ({ href: `/leads/${key}`, label: LEAD_TYPES[key].label, group: "Customers", icon: leadIcons[key], lead: key })),
   ...Object.entries(SECTIONS).map(([key, s]) => ({ href: `/content/${key}`, label: s.title, group: s.group, icon: sectionIcon(key, s.group) })),
 ];

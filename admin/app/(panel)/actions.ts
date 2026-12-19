@@ -1,12 +1,11 @@
 "use server";
 
-import { ObjectId } from "mongodb";
 import { revalidatePath } from "next/cache";
-import { CONTENT_COLLECTION } from "../../../shared/content";
 import { requireAuth } from "@/lib/auth";
 import { cleanContent, isSectionKey } from "@/lib/content-schema";
-import { getDb } from "@/lib/db";
-import { isLeadType, LEAD_TYPES } from "@/lib/leads";
+import catalogue from "../../../website/shared/page-text.json";
+import { api, jsonBody } from "@/lib/api";
+import { isLeadType } from "@/lib/leads";
 
 type Result = { ok: true } | { ok: false; error: string };
 
@@ -22,37 +21,25 @@ async function run(work: () => Promise<void>): Promise<Result> {
   }
 }
 
-async function leadRef(type: string, id: string) {
-  if (!isLeadType(type) || !ObjectId.isValid(id)) throw new Error("Unknown record");
-  const collection = (await getDb()).collection(LEAD_TYPES[type].collection);
-  return { collection, filter: { _id: new ObjectId(id) }, def: LEAD_TYPES[type] };
+function leadPath(type: string, id: string) {
+  if (!isLeadType(type) || !/^[a-f0-9]{24}$/i.test(id)) throw new Error("Unknown record");
+  return `/leads/${type}/${id}`;
 }
 
 export async function updateLead(type: string, id: string, change: { status?: string; notes?: string }) {
   return run(async () => {
-    const { collection, filter, def } = await leadRef(type, id);
-    const set: Record<string, string> = {};
-    if (change.status !== undefined) {
-      if (!def.statuses.includes(change.status)) throw new Error("Unknown status");
-      set.status = change.status;
-    }
-    if (change.notes !== undefined) set.adminNotes = String(change.notes).slice(0, 2000);
-    const result = await collection.updateOne(filter, { $set: set });
-    if (!result.matchedCount) throw new Error("This record no longer exists");
+    await api(leadPath(type, id), jsonBody("PATCH", change));
   });
 }
 
 export async function deleteLead(type: string, id: string) {
   return run(async () => {
-    const { collection, filter } = await leadRef(type, id);
-    await collection.deleteOne(filter);
+    await api(leadPath(type, id), { method: "DELETE" });
   });
 }
 
 async function writeContent(key: string, data: unknown) {
-  await (await getDb())
-    .collection(CONTENT_COLLECTION)
-    .updateOne({ key }, { $set: { key, data, updatedAt: new Date() } }, { upsert: true });
+  await api(`/content/${key}`, jsonBody("PUT", { data }));
 }
 
 export async function saveContent(key: string, input: unknown) {
@@ -65,7 +52,7 @@ export async function saveContent(key: string, input: unknown) {
 export async function resetContent(key: string) {
   return run(async () => {
     if (!isSectionKey(key)) throw new Error("Unknown section");
-    await (await getDb()).collection(CONTENT_COLLECTION).deleteOne({ key });
+    await api(`/content/${key}`, { method: "DELETE" });
   });
 }
 
@@ -87,4 +74,39 @@ export async function saveRates(input: Record<string, unknown>) {
     if (rates.enabled && !rates.price24k) throw new Error("Enter the 24K rate before switching on store rates");
     await writeContent("rates", rates);
   });
+}
+
+const catalogued = new Set(catalogue.flatMap((page) => page.strings));
+const isImagePath = (value: string) => /^\/images\/.+\.(jpe?g|png|webp)$/i.test(value);
+
+export async function savePageText(input: { from: string; to: string }[]) {
+  return run(async () => {
+    const text = (Array.isArray(input) ? input : []).flatMap((entry) => {
+      const from = String(entry?.from ?? "");
+      const to = String(entry?.to ?? "").trim().slice(0, 6000);
+      // Text that has since changed in the website code is dropped.
+      if (!catalogued.has(from) || !to || to === from) return [];
+      if (isImagePath(from) && !/^\/api\/media\/[a-f0-9]{24}$/.test(to)) throw new Error("Upload the replacement image again");
+      return [{ from, to }];
+    });
+    await writeContent("pages", { text });
+  });
+}
+
+export async function uploadImage(form: FormData): Promise<{ ok: true; url: string } | { ok: false; error: string }> {
+  await requireAuth();
+  try {
+    const file = form.get("file");
+    if (!(file instanceof File) || !file.size) throw new Error("Choose an image");
+    if (file.size > 2 * 1024 * 1024) throw new Error("Image must be 2 MB or smaller");
+    const { url } = await api<{ url: string }>("/media", {
+      method: "POST",
+      headers: { "Content-Type": "application/octet-stream" },
+      body: Buffer.from(await file.arrayBuffer()),
+    });
+    return { ok: true, url };
+  } catch (error) {
+    console.error(error);
+    return { ok: false, error: error instanceof Error ? error.message : "Upload failed" };
+  }
 }

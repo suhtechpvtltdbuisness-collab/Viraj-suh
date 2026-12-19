@@ -1,16 +1,10 @@
-import { getDb } from "./db";
+import { api } from "./api";
 import { LEAD_TYPES, type Lead, type LeadType } from "./leads";
 
 export const MAX_LEADS = 1000;
 
 export async function listLeads(type: LeadType, limit = MAX_LEADS): Promise<Lead[]> {
-  const db = await getDb();
-  const docs = await db
-    .collection(LEAD_TYPES[type].collection)
-    .find()
-    .sort({ timestamp: -1 })
-    .limit(limit)
-    .toArray();
+  const docs = await api<Record<string, any>[]>(`/leads/${type}?limit=${limit}`);
 
   return docs.map(({ _id, status, timestamp, adminNotes, __v, ...rest }) => ({
     id: String(_id),

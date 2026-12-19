@@ -4,8 +4,8 @@ import { RefreshCw, Store, Wand2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { saveRates } from "@/app/(panel)/actions";
-import type { GoldRatesResponse } from "../../lib/gold-rates";
-import type { ContentMap } from "../../shared/content";
+import type { GoldRatesResponse } from "../../backend/src/lib/gold-rates";
+import type { ContentMap } from "../../website/shared/content";
 import { formatValue, formatWhen } from "@/lib/leads";
 import { useToast } from "./Toast";
 

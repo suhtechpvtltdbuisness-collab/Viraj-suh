@@ -1,4 +1,4 @@
-import type { ContentKey } from "../../shared/content";
+import type { ContentKey } from "../../website/shared/content";
 
 export type Field =
   | { key: string; label: string; type: "text" | "textarea" | "date" | "url" | "email"; hint?: string; optional?: boolean }
@@ -37,7 +37,7 @@ const legal = (title: string, path: string): Section => ({
   ],
 });
 
-export const SECTIONS: Record<Exclude<ContentKey, "rates">, Section> = {
+export const SECTIONS: Record<Exclude<ContentKey, "rates" | "pages">, Section> = {
   business: {
     title: "Business Details", group: "Business", path: "/contact",
     description: "Phone, address and hours used in the header, footer, contact sections and WhatsApp button.",

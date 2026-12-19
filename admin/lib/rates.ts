@@ -1,14 +1,14 @@
-import { getGoldRates } from "../../lib/gold-rates";
-import { CONTENT_COLLECTION, CONTENT_DEFAULTS } from "../../shared/content";
-import { getDb } from "./db";
+import type { GoldRatesResponse } from "../../backend/src/lib/gold-rates";
+import { CONTENT_DEFAULTS } from "../../website/shared/content";
+import { api, savedContent } from "./api";
 
 export async function savedRates() {
-  const doc = await (await getDb()).collection(CONTENT_COLLECTION).findOne({ key: "rates" });
-  return { ...CONTENT_DEFAULTS.rates, ...(doc?.data as Partial<typeof CONTENT_DEFAULTS.rates>) };
+  const { data } = await savedContent<Partial<typeof CONTENT_DEFAULTS.rates>>("rates");
+  return { ...CONTENT_DEFAULTS.rates, ...data };
 }
 
 export async function marketRates() {
-  return getGoldRates().catch(() => null);
+  return api<GoldRatesResponse | null>("/market-rates").catch(() => null);
 }
 
 /** What visitors currently see on the website. */

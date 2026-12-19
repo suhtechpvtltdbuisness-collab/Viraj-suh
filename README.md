@@ -127,8 +127,20 @@ POST /api/contact
 1. Clone the repository
 ```bash
 git clone <repository-url>
-cd Viraj
+cd Viraj/website
 ```
+
+The project has three apps. Run each one in its own terminal, backend first:
+
+| Folder | What it is | Run | Address |
+|---|---|---|---|
+| `backend/` | Express API and the only app that talks to MongoDB | `npm install && npm run dev` | http://localhost:4000 |
+| `website/` | Public website | `npm install && npm run dev` | http://localhost:3000 |
+| `admin/` | Admin panel ([details](admin/README.md)) | `npm install && npm run dev` | http://localhost:3001 |
+
+Each folder has an example env file. `ADMIN_API_KEY` must be the same in `backend/.env` and `admin/.env.local`; `BACKEND_URL` in the website and admin points at the backend.
+
+The website commands below are run inside `website/`.
 
 2. Install dependencies
 ```bash
