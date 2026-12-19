@@ -14,6 +14,8 @@ const nextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
   swcMinify: true,
+  // Do not keep compiled code on disk between `npm run dev` runs.
+  experimental: { turbopackFileSystemCacheForDev: false },
   productionBrowserSourceMaps: false,
   compiler: {
     removeConsole: process.env.NODE_ENV === "production",
@@ -48,23 +50,13 @@ const nextConfig = {
           { key: "Cache-Control", value: "no-store" },
         ],
       },
-      {
-        source: "/images/:path*",
-        headers: [
-          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
-        ],
-      },
-      // Only for production builds, where every file name contains a content hash.
-      // In development the names repeat, so a cached copy would outlive the code.
+      // Long-lived browser caching is for the live site only. In development the
+      // file names repeat, so a cached copy would outlive the change.
       ...(process.env.NODE_ENV === "production"
-        ? [
-            {
-              source: "/_next/static/:path*",
-              headers: [
-                { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
-              ],
-            },
-          ]
+        ? ["/images/:path*", "/_next/static/:path*"].map((source) => ({
+            source,
+            headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+          }))
         : []),
     ];
   },
