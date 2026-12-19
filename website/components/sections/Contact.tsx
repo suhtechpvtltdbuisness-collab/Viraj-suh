@@ -116,15 +116,15 @@ export default function Contact() {
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed"><T>{"Contact us to confirm the current evaluation process, documents, rate source, and payment options."}</T></p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid lg:grid-cols-2 gap-6">
           {/* Contact Form */}
           <Card className="bg-white border-2 border-amber-200 hover:border-amber-300 transition-colors duration-300 shadow-xl">
             <CardHeader className="bg-gradient-to-r from-amber-500 to-yellow-600 text-white">
               <CardTitle className="text-2xl font-bold"><T>{"Get Free Quote"}</T></CardTitle>
               <p className="text-amber-100"><T>{"Share your question and the team will respond according to current service availability."}</T></p>
             </CardHeader>
-            <CardContent className="p-8">
-              <form onSubmit={handleSubmit} className="space-y-6">
+            <CardContent className="flex flex-1 flex-col p-8">
+              <form onSubmit={handleSubmit} className="flex flex-1 flex-col space-y-6">
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="name"><T>{"Full Name *"}</T></Label>
@@ -191,12 +191,12 @@ export default function Contact() {
                   </Select>
                 </div>
 
-                <div className="space-y-2">
+                <div className="flex flex-1 flex-col space-y-2">
                   <Label htmlFor="message"><T>{"Message *"}</T></Label>
                   <Textarea
                     id="message"
                     placeholder={tx("Any specific requirements or questions...")}
-                    className="border-amber-200 focus:border-amber-500 focus:ring-amber-500 min-h-[100px]"
+                    className="border-amber-200 focus:border-amber-500 focus:ring-amber-500 min-h-[100px] flex-1"
                     value={formData.message}
                     onChange={(e) => handleInputChange('message', e.target.value)}
                     required
@@ -238,7 +238,7 @@ export default function Contact() {
           </Card>
 
           {/* Contact Information */}
-          <div className="space-y-5">
+          <div className="flex flex-col space-y-5">
             {/* Contact Details */}
             <div className="space-y-6">
               {contactInfo.map((info, index) => (
@@ -275,32 +275,8 @@ export default function Contact() {
               ))}
             </div>
 
-            {/* Service Options */}
-            <div className="space-y-4">
-              <h3 className="text-2xl font-bold text-gray-800 mb-6"><T>{"Choose Your Service"}</T></h3>
-              {services.map((service, index) => (
-                <Card key={service.title} className="bg-gradient-to-r from-white to-amber-50 border border-amber-200 hover:border-amber-400 hover:shadow-lg transition-all duration-300 group">
-                  <CardContent className="p-6">
-                    <div className="flex items-start space-x-4">
-                      <div className="bg-amber-100 group-hover:bg-amber-200 rounded-full p-3 transition-colors duration-300">
-                        <T>{service.icon}</T>
-                      </div>
-                      <div className="flex-1">
-                        <h4 className="font-bold text-gray-800 text-lg mb-2"><T>{service.title}</T></h4>
-                        <p className="text-gray-600 mb-2"><T>{service.description}</T></p>
-                        <div className="flex items-center space-x-2 text-amber-700">
-                          <Clock className="h-4 w-4" />
-                          <span className="text-sm font-medium"><T>{service.timing}</T></span>
-                        </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-
             {/* Emergency Contact */}
-            <Card className="bg-gradient-to-r from-red-500 to-red-600 text-white border-none">
+            <Card className="flex flex-1 flex-col justify-center bg-gradient-to-r from-red-500 to-red-600 text-white border-none">
               <CardContent className="p-6 text-center">
                 <h4 className="font-bold text-xl mb-2"><T>{"Need to speak with the team?"}</T></h4>
                 <p className="text-red-100 mb-4"><T>{"Call to confirm current hours, service coverage, and the next available appointment."}</T></p>
@@ -313,6 +289,32 @@ export default function Contact() {
             </Card>
           </div>
         </div>
+
+          {/* Service Options */}
+          <div className="mt-8">
+            <h3 className="text-2xl font-bold text-gray-800 mb-4 text-center"><T>{"Choose Your Service"}</T></h3>
+            <div className="grid gap-4 md:grid-cols-2">
+            {services.map((service, index) => (
+              <Card key={service.title} className="bg-gradient-to-r from-white to-amber-50 border border-amber-200 hover:border-amber-400 hover:shadow-lg transition-all duration-300 group">
+                <CardContent className="p-6">
+                  <div className="flex items-start space-x-4">
+                    <div className="bg-amber-100 group-hover:bg-amber-200 rounded-full p-3 transition-colors duration-300">
+                      <T>{service.icon}</T>
+                    </div>
+                    <div className="flex-1">
+                      <h4 className="font-bold text-gray-800 text-lg mb-2"><T>{service.title}</T></h4>
+                      <p className="text-gray-600 mb-2"><T>{service.description}</T></p>
+                      <div className="flex items-center space-x-2 text-amber-700">
+                        <Clock className="h-4 w-4" />
+                        <span className="text-sm font-medium"><T>{service.timing}</T></span>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+          </div>
       </div>
     </section>
   );
