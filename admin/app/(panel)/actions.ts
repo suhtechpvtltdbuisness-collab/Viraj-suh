@@ -41,6 +41,25 @@ export async function deleteLead(type: string, id: string) {
 
 async function writeContent(key: string, data: unknown) {
   await api(`/content/${key}`, jsonBody("PUT", { data }));
+  await refreshWebsite();
+}
+
+/** Tells the website to drop its cached pages. If this fails the save still stands. */
+async function refreshWebsite() {
+  const url = process.env.NEXT_PUBLIC_WEBSITE_URL;
+  const secret = process.env.REVALIDATE_SECRET;
+  if (!url || !secret) return;
+  try {
+    const res = await fetch(`${url.replace(/\/$/, "")}/api/revalidate`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${secret}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) throw new Error(`Website responded ${res.status}`);
+  } catch (error) {
+    console.error("Could not refresh the website:", error instanceof Error ? error.message : error);
+  }
 }
 
 export async function saveContent(key: string, input: unknown) {
