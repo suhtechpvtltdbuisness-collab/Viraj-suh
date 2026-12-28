@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 // Links copied from view-source contain "&amp;" instead of "&", so the image
 // optimizer receives "amp;w" / "amp;q" and rejects the request. Redirect such
 // URLs to the correctly formed one.
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   // Handled here because next.config redirects ignore letter case, which made
   // /news redirect to itself forever.
   if (request.nextUrl.pathname === "/News") {

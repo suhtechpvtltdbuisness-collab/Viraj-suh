@@ -27,6 +27,11 @@ export const BUSINESS_MAP_EMBED_URL =
   process.env.NEXT_PUBLIC_BUSINESS_MAP_EMBED_URL ||
   "https://www.google.com/maps?q=Viraj+Jewellers+Lajpat+Nagar+New+Delhi&output=embed";
 
+// Public ID, visible in the page source. Meta's script also counts in-app page
+// changes by itself, so do not send PageView again on navigation.
+export const META_PIXEL_ID =
+  process.env.NEXT_PUBLIC_META_PIXEL_ID || "1111862678573689";
+
 export const SOCIAL_IMAGE_PATH = "/images/cash-for-gold-lajpat-nagar.jpg";
 
 export const telHref = `tel:${BUSINESS_PHONE}`;

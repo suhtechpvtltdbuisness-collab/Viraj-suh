@@ -1,6 +1,6 @@
 import { getT } from "@/lib/text";
 import T from "@/components/T";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import GoogleAdsScript from "@/components/analytics/GoogleAdsScript";
@@ -40,6 +40,12 @@ const playfair = Playfair_Display({
   weight: ["400", "700"],
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#f59e0b",
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const tx = await getT();
   return {
@@ -48,8 +54,6 @@ export async function generateMetadata(): Promise<Metadata> {
   description:
     tx("Learn how Viraj Jewellers evaluates gold in Lajpat Nagar, Delhi, including purity testing, rate estimates, documents, and ways to contact the store."),
   applicationName: SITE_NAME,
-  viewport: { width: "device-width", initialScale: 1 },
-  themeColor: "#f59e0b",
   authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
   publisher: SITE_NAME,

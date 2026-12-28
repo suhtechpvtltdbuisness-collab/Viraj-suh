@@ -2,18 +2,17 @@
 const nextConfig = {
   // The application has MongoDB-backed route handlers, so it must run on a
   // server-capable Next.js deployment rather than a static export host.
-  eslint: {
-    ignoreDuringBuilds: false,
-  },
+  // This folder is the app root; ignore lockfiles in parent folders.
+  turbopack: { root: __dirname },
   images: {
     unoptimized: false,
     // Pictures uploaded from the admin panel.
     remotePatterns: [{ protocol: "https", hostname: "ik.imagekit.io" }],
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 90],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
-  swcMinify: true,
   // Do not keep compiled code on disk between `npm run dev` runs.
   experimental: { turbopackFileSystemCacheForDev: false },
   productionBrowserSourceMaps: false,
